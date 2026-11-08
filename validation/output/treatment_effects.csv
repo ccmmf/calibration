@@ -1,0 +1,103 @@
+pair_id,baseline,practice,comparison_factor,sitename,obs_variable,mapping,primary,calibration_role,period,model_date,comparison_unit,obs_effect,obs_effect_se,model_effect_mean,model_effect_q05,model_effect_q95,effect_error,same_sign,obs_in_model90
+1,socs_sys1,socs_sys2,compost,salinas_socs,SOC_stock_Mg_ha,soil,TRUE,fitted,2005-10-01,2005-10-17,Mg C ha-1,7.6925,4.0725,7.6351,4.3047,10.155,-0.057432,TRUE,TRUE
+1,socs_sys1,socs_sys2,compost,salinas_socs,SOC_stock_Mg_ha,soil,TRUE,fitted,2006-10-01,2006-10-17,Mg C ha-1,8.3712,1.7671,7.6752,4.8044,9.619,-0.69608,TRUE,TRUE
+1,socs_sys1,socs_sys2,compost,salinas_socs,SOC_stock_Mg_ha,soil,TRUE,fitted,2007-10-01,2007-10-17,Mg C ha-1,6.1088,2.0859,7.9346,5.7787,9.5613,1.8258,TRUE,TRUE
+1,socs_sys1,socs_sys2,compost,salinas_socs,SOC_stock_Mg_ha,soil,TRUE,fitted,2008-10-01,2008-10-17,Mg C ha-1,6.335,2.8379,8.3888,6.662,10.056,2.0538,TRUE,FALSE
+1,socs_sys1,socs_sys2,compost,salinas_socs,SOC_stock_Mg_ha,soil,TRUE,fitted,2009-10-30,2009-10-30,Mg C ha-1,13.123,3.1943,8.9726,7.4189,10.666,-4.1499,TRUE,FALSE
+1,socs_sys1,socs_sys2,compost,salinas_socs,SOC_stock_Mg_ha,soil,TRUE,fitted,2010-10-01,2010-10-17,Mg C ha-1,9.5025,3.9534,9.4069,7.3938,11.397,-0.095614,TRUE,TRUE
+1,socs_sys1,socs_sys2,compost,salinas_socs,SOC_stock_Mg_ha,soil,TRUE,fitted,2011-08-01,2011-08-17,Mg C ha-1,8.8238,3.1214,9.7833,7.2016,12.069,0.95954,TRUE,TRUE
+1,socs_sys1,socs_sys2,compost,salinas_socs,SOC_stock_Mg_ha,soil_plus_litter,FALSE,fitted,2005-10-01,2005-10-17,Mg C ha-1,7.6925,4.0725,11.583,8.4104,13.479,3.8902,TRUE,FALSE
+1,socs_sys1,socs_sys2,compost,salinas_socs,SOC_stock_Mg_ha,soil_plus_litter,FALSE,fitted,2006-10-01,2006-10-17,Mg C ha-1,8.3712,1.7671,14.196,11.654,16.293,5.8251,TRUE,FALSE
+1,socs_sys1,socs_sys2,compost,salinas_socs,SOC_stock_Mg_ha,soil_plus_litter,FALSE,fitted,2007-10-01,2007-10-17,Mg C ha-1,6.1088,2.0859,16.097,12.689,18.785,9.9883,TRUE,FALSE
+1,socs_sys1,socs_sys2,compost,salinas_socs,SOC_stock_Mg_ha,soil_plus_litter,FALSE,fitted,2008-10-01,2008-10-17,Mg C ha-1,6.335,2.8379,17.65,12.883,21.181,11.315,TRUE,FALSE
+1,socs_sys1,socs_sys2,compost,salinas_socs,SOC_stock_Mg_ha,soil_plus_litter,FALSE,fitted,2009-10-30,2009-10-30,Mg C ha-1,13.123,3.1943,18.968,12.955,23.444,5.8453,TRUE,TRUE
+1,socs_sys1,socs_sys2,compost,salinas_socs,SOC_stock_Mg_ha,soil_plus_litter,FALSE,fitted,2010-10-01,2010-10-17,Mg C ha-1,9.5025,3.9534,20.552,13.346,26.027,11.049,TRUE,FALSE
+1,socs_sys1,socs_sys2,compost,salinas_socs,SOC_stock_Mg_ha,soil_plus_litter,FALSE,fitted,2011-08-01,2011-08-17,Mg C ha-1,8.8238,3.1214,22.597,14.733,28.896,13.773,TRUE,FALSE
+1,socs_sys1,socs_sys2,compost,salinas_socs,SOC_stock_Mg_ha,soil,TRUE,fitted,mean 2005 to 2011,,Mg C ha-1,8.5652,0.89338,8.5423,6.8171,10.161,-0.02284,TRUE,TRUE
+1,socs_sys1,socs_sys2,compost,salinas_socs,SOC_stock_Mg_ha,soil_plus_litter,FALSE,fitted,mean 2005 to 2011,,Mg C ha-1,8.5652,0.89338,17.377,13.082,20.815,8.8123,TRUE,FALSE
+2,socs_sys2,socs_sys4,cover_crop_frequency,salinas_socs,SOC_stock_Mg_ha,soil,TRUE,fitted,2005-10-01,2005-10-17,Mg C ha-1,4.7512,4.8013,1.8343,0.21779,3.7106,-2.917,TRUE,FALSE
+2,socs_sys2,socs_sys4,cover_crop_frequency,salinas_socs,SOC_stock_Mg_ha,soil,TRUE,fitted,2006-10-01,2006-10-17,Mg C ha-1,-0.4525,2.8016,2.6548,1.1842,4.3066,3.1073,FALSE,FALSE
+2,socs_sys2,socs_sys4,cover_crop_frequency,salinas_socs,SOC_stock_Mg_ha,soil,TRUE,fitted,2007-10-01,2007-10-17,Mg C ha-1,1.3575,1.7231,2.2396,0.91383,3.6671,0.88209,TRUE,TRUE
+2,socs_sys2,socs_sys4,cover_crop_frequency,salinas_socs,SOC_stock_Mg_ha,soil,TRUE,fitted,2008-10-01,2008-10-17,Mg C ha-1,4.0725,2.3801,2.8969,1.7011,4.2037,-1.1756,TRUE,TRUE
+2,socs_sys2,socs_sys4,cover_crop_frequency,salinas_socs,SOC_stock_Mg_ha,soil,TRUE,fitted,2009-10-30,2009-10-30,Mg C ha-1,0.22625,4.1121,3.5799,2.4891,4.7928,3.3536,TRUE,FALSE
+2,socs_sys2,socs_sys4,cover_crop_frequency,salinas_socs,SOC_stock_Mg_ha,soil,TRUE,fitted,2010-10-01,2010-10-17,Mg C ha-1,7.24,4.7315,4.4738,3.4558,5.5818,-2.7662,TRUE,FALSE
+2,socs_sys2,socs_sys4,cover_crop_frequency,salinas_socs,SOC_stock_Mg_ha,soil,TRUE,fitted,2011-08-01,2011-08-17,Mg C ha-1,2.4888,3.5892,4.3751,3.4106,5.3687,1.8864,TRUE,FALSE
+2,socs_sys2,socs_sys4,cover_crop_frequency,salinas_socs,SOC_stock_Mg_ha,soil_plus_litter,FALSE,fitted,2005-10-01,2005-10-17,Mg C ha-1,4.7512,4.8013,1.847,0.22755,3.7254,-2.9042,TRUE,FALSE
+2,socs_sys2,socs_sys4,cover_crop_frequency,salinas_socs,SOC_stock_Mg_ha,soil_plus_litter,FALSE,fitted,2006-10-01,2006-10-17,Mg C ha-1,-0.4525,2.8016,2.8538,1.3668,4.5168,3.3063,FALSE,FALSE
+2,socs_sys2,socs_sys4,cover_crop_frequency,salinas_socs,SOC_stock_Mg_ha,soil_plus_litter,FALSE,fitted,2007-10-01,2007-10-17,Mg C ha-1,1.3575,1.7231,2.3553,0.99609,3.805,0.99781,TRUE,TRUE
+2,socs_sys2,socs_sys4,cover_crop_frequency,salinas_socs,SOC_stock_Mg_ha,soil_plus_litter,FALSE,fitted,2008-10-01,2008-10-17,Mg C ha-1,4.0725,2.3801,3.2651,2.0401,4.6056,-0.80739,TRUE,TRUE
+2,socs_sys2,socs_sys4,cover_crop_frequency,salinas_socs,SOC_stock_Mg_ha,soil_plus_litter,FALSE,fitted,2009-10-30,2009-10-30,Mg C ha-1,0.22625,4.1121,3.978,2.8114,5.255,3.7518,TRUE,FALSE
+2,socs_sys2,socs_sys4,cover_crop_frequency,salinas_socs,SOC_stock_Mg_ha,soil_plus_litter,FALSE,fitted,2010-10-01,2010-10-17,Mg C ha-1,7.24,4.7315,4.9929,3.8785,6.1056,-2.2471,TRUE,FALSE
+2,socs_sys2,socs_sys4,cover_crop_frequency,salinas_socs,SOC_stock_Mg_ha,soil_plus_litter,FALSE,fitted,2011-08-01,2011-08-17,Mg C ha-1,2.4888,3.5892,4.806,3.7719,5.8842,2.3173,TRUE,FALSE
+2,socs_sys2,socs_sys4,cover_crop_frequency,salinas_socs,SOC_stock_Mg_ha,soil,TRUE,fitted,mean 2005 to 2011,,Mg C ha-1,2.812,1.0296,3.1506,1.9074,4.4905,0.33867,TRUE,TRUE
+2,socs_sys2,socs_sys4,cover_crop_frequency,salinas_socs,SOC_stock_Mg_ha,soil_plus_litter,FALSE,fitted,mean 2005 to 2011,,Mg C ha-1,2.812,1.0296,3.4426,2.1424,4.83,0.63063,TRUE,TRUE
+3,socs_sys4,socs_sys5,cover_crop_type,salinas_socs,SOC_stock_Mg_ha,soil,TRUE,fitted,2005-10-01,2005-10-17,Mg C ha-1,-1.5837,5.6923,-0.13155,-1.7152,1.4533,1.4522,TRUE,TRUE
+3,socs_sys4,socs_sys5,cover_crop_type,salinas_socs,SOC_stock_Mg_ha,soil,TRUE,fitted,2006-10-01,2006-10-17,Mg C ha-1,1.1312,3.4536,-0.28506,-1.7532,1.1435,-1.4163,FALSE,TRUE
+3,socs_sys4,socs_sys5,cover_crop_type,salinas_socs,SOC_stock_Mg_ha,soil,TRUE,fitted,2007-10-01,2007-10-17,Mg C ha-1,0.22625,2.5697,-0.26008,-1.5862,1.0236,-0.48633,FALSE,TRUE
+3,socs_sys4,socs_sys5,cover_crop_type,salinas_socs,SOC_stock_Mg_ha,soil,TRUE,fitted,2008-10-01,2008-10-17,Mg C ha-1,-2.715,3.7678,-0.29872,-1.5031,0.86407,2.4163,TRUE,FALSE
+3,socs_sys4,socs_sys5,cover_crop_type,salinas_socs,SOC_stock_Mg_ha,soil,TRUE,fitted,2009-10-30,2009-10-30,Mg C ha-1,-1.5837,4.2428,-0.39222,-1.4843,0.65685,1.1915,TRUE,FALSE
+3,socs_sys4,socs_sys5,cover_crop_type,salinas_socs,SOC_stock_Mg_ha,soil,TRUE,fitted,2010-10-01,2010-10-17,Mg C ha-1,-0.22625,7.4342,-0.63851,-1.6446,0.33005,-0.41226,TRUE,TRUE
+3,socs_sys4,socs_sys5,cover_crop_type,salinas_socs,SOC_stock_Mg_ha,soil,TRUE,fitted,2011-08-01,2011-08-17,Mg C ha-1,0.22625,2.9873,-0.53946,-1.4831,0.36873,-0.76571,FALSE,TRUE
+3,socs_sys4,socs_sys5,cover_crop_type,salinas_socs,SOC_stock_Mg_ha,soil_plus_litter,FALSE,fitted,2005-10-01,2005-10-17,Mg C ha-1,-1.5837,5.6923,-0.12222,-1.7081,1.4612,1.4615,TRUE,TRUE
+3,socs_sys4,socs_sys5,cover_crop_type,salinas_socs,SOC_stock_Mg_ha,soil_plus_litter,FALSE,fitted,2006-10-01,2006-10-17,Mg C ha-1,1.1312,3.4536,-0.3098,-1.7784,1.1191,-1.441,FALSE,FALSE
+3,socs_sys4,socs_sys5,cover_crop_type,salinas_socs,SOC_stock_Mg_ha,soil_plus_litter,FALSE,fitted,2007-10-01,2007-10-17,Mg C ha-1,0.22625,2.5697,-0.27286,-1.6012,1.0087,-0.49911,FALSE,TRUE
+3,socs_sys4,socs_sys5,cover_crop_type,salinas_socs,SOC_stock_Mg_ha,soil_plus_litter,FALSE,fitted,2008-10-01,2008-10-17,Mg C ha-1,-2.715,3.7678,-0.32249,-1.5319,0.83543,2.3925,TRUE,FALSE
+3,socs_sys4,socs_sys5,cover_crop_type,salinas_socs,SOC_stock_Mg_ha,soil_plus_litter,FALSE,fitted,2009-10-30,2009-10-30,Mg C ha-1,-1.5837,4.2428,-0.38973,-1.4846,0.65822,1.194,TRUE,FALSE
+3,socs_sys4,socs_sys5,cover_crop_type,salinas_socs,SOC_stock_Mg_ha,soil_plus_litter,FALSE,fitted,2010-10-01,2010-10-17,Mg C ha-1,-0.22625,7.4342,-0.69784,-1.706,0.27069,-0.47159,TRUE,TRUE
+3,socs_sys4,socs_sys5,cover_crop_type,salinas_socs,SOC_stock_Mg_ha,soil_plus_litter,FALSE,fitted,2011-08-01,2011-08-17,Mg C ha-1,0.22625,2.9873,-0.55122,-1.4987,0.35641,-0.77747,FALSE,TRUE
+3,socs_sys4,socs_sys5,cover_crop_type,salinas_socs,SOC_stock_Mg_ha,soil,TRUE,fitted,mean 2005 to 2011,,Mg C ha-1,-0.64643,0.50934,-0.36366,-1.5996,0.83122,0.28277,TRUE,TRUE
+3,socs_sys4,socs_sys5,cover_crop_type,salinas_socs,SOC_stock_Mg_ha,soil_plus_litter,FALSE,fitted,mean 2005 to 2011,,Mg C ha-1,-0.64643,0.50934,-0.38088,-1.6193,0.81217,0.26555,TRUE,TRUE
+4,socs_sys4,socs_sys7,cover_crop_type,salinas_socs,SOC_stock_Mg_ha,soil,TRUE,fitted,2005-10-01,2005-10-17,Mg C ha-1,-4.7512,3.9599,-0.71489,-3.1162,1.8033,4.0364,TRUE,FALSE
+4,socs_sys4,socs_sys7,cover_crop_type,salinas_socs,SOC_stock_Mg_ha,soil,TRUE,fitted,2006-10-01,2006-10-17,Mg C ha-1,0.905,3.069,-0.68478000000000006,-2.9269,1.5416,-1.5898,FALSE,TRUE
+4,socs_sys4,socs_sys7,cover_crop_type,salinas_socs,SOC_stock_Mg_ha,soil,TRUE,fitted,2007-10-01,2007-10-17,Mg C ha-1,-1.81,3.2578,-0.78683,-2.8695,1.1696,1.0232,TRUE,TRUE
+4,socs_sys4,socs_sys7,cover_crop_type,salinas_socs,SOC_stock_Mg_ha,soil,TRUE,fitted,2008-10-01,2008-10-17,Mg C ha-1,0.905,2.9325,-0.64071,-2.5691,1.1,-1.5457,FALSE,TRUE
+4,socs_sys4,socs_sys7,cover_crop_type,salinas_socs,SOC_stock_Mg_ha,soil,TRUE,fitted,2009-10-30,2009-10-30,Mg C ha-1,-3.1675,3.9188,-0.86341,-2.6048,0.71041,2.3041,TRUE,FALSE
+4,socs_sys4,socs_sys7,cover_crop_type,salinas_socs,SOC_stock_Mg_ha,soil,TRUE,fitted,2010-10-01,2010-10-17,Mg C ha-1,0.905,4.1307,-0.95901,-2.6037,0.49162,-1.864,FALSE,FALSE
+4,socs_sys4,socs_sys7,cover_crop_type,salinas_socs,SOC_stock_Mg_ha,soil,TRUE,fitted,2011-08-01,2011-08-17,Mg C ha-1,1.3575,3.8351,-0.98989,-2.5618,0.36233,-2.3474,FALSE,FALSE
+4,socs_sys4,socs_sys7,cover_crop_type,salinas_socs,SOC_stock_Mg_ha,soil_plus_litter,FALSE,fitted,2005-10-01,2005-10-17,Mg C ha-1,-4.7512,3.9599,-0.72049,-3.1241,1.797,4.0308,TRUE,FALSE
+4,socs_sys4,socs_sys7,cover_crop_type,salinas_socs,SOC_stock_Mg_ha,soil_plus_litter,FALSE,fitted,2006-10-01,2006-10-17,Mg C ha-1,0.905,3.069,-0.68764,-2.9289,1.5411,-1.5926,FALSE,TRUE
+4,socs_sys4,socs_sys7,cover_crop_type,salinas_socs,SOC_stock_Mg_ha,soil_plus_litter,FALSE,fitted,2007-10-01,2007-10-17,Mg C ha-1,-1.81,3.2578,-0.84464,-2.9312,1.1127,0.96536,TRUE,TRUE
+4,socs_sys4,socs_sys7,cover_crop_type,salinas_socs,SOC_stock_Mg_ha,soil_plus_litter,FALSE,fitted,2008-10-01,2008-10-17,Mg C ha-1,0.905,2.9325,-0.62558,-2.5555,1.126,-1.5306,FALSE,TRUE
+4,socs_sys4,socs_sys7,cover_crop_type,salinas_socs,SOC_stock_Mg_ha,soil_plus_litter,FALSE,fitted,2009-10-30,2009-10-30,Mg C ha-1,-3.1675,3.9188,-0.86558,-2.6083,0.71058,2.3019,TRUE,FALSE
+4,socs_sys4,socs_sys7,cover_crop_type,salinas_socs,SOC_stock_Mg_ha,soil_plus_litter,FALSE,fitted,2010-10-01,2010-10-17,Mg C ha-1,0.905,4.1307,-1.0046,-2.6519,0.44377,-1.9096,FALSE,FALSE
+4,socs_sys4,socs_sys7,cover_crop_type,salinas_socs,SOC_stock_Mg_ha,soil_plus_litter,FALSE,fitted,2011-08-01,2011-08-17,Mg C ha-1,1.3575,3.8351,-1.0429,-2.6253,0.3226,-2.4004,FALSE,FALSE
+4,socs_sys4,socs_sys7,cover_crop_type,salinas_socs,SOC_stock_Mg_ha,soil,TRUE,fitted,mean 2005 to 2011,,Mg C ha-1,-0.80804,0.92083,-0.80565,-2.7789,1.0142,0.0023897,TRUE,TRUE
+4,socs_sys4,socs_sys7,cover_crop_type,salinas_socs,SOC_stock_Mg_ha,soil_plus_litter,FALSE,fitted,mean 2005 to 2011,,Mg C ha-1,-0.80804,0.92083,-0.82734,-2.8015,0.99326,-0.019307,TRUE,TRUE
+5,socs_sys5,socs_sys7,cover_crop_type,salinas_socs,SOC_stock_Mg_ha,soil,TRUE,fitted,2005-10-01,2005-10-17,Mg C ha-1,-3.1675,5.0048,-0.58334,-3.0326,1.6651,2.5842,TRUE,FALSE
+5,socs_sys5,socs_sys7,cover_crop_type,salinas_socs,SOC_stock_Mg_ha,soil,TRUE,fitted,2006-10-01,2006-10-17,Mg C ha-1,-0.22625,2.8228,-0.39972,-2.7219,1.606,-0.17347,TRUE,TRUE
+5,socs_sys5,socs_sys7,cover_crop_type,salinas_socs,SOC_stock_Mg_ha,soil,TRUE,fitted,2007-10-01,2007-10-17,Mg C ha-1,-2.0362,4.0367,-0.52675,-2.6428,1.2633,1.5095,TRUE,TRUE
+5,socs_sys5,socs_sys7,cover_crop_type,salinas_socs,SOC_stock_Mg_ha,soil,TRUE,fitted,2008-10-01,2008-10-17,Mg C ha-1,3.62,3.6011,-0.34198,-2.2959,1.2808,-3.962,FALSE,FALSE
+5,socs_sys5,socs_sys7,cover_crop_type,salinas_socs,SOC_stock_Mg_ha,soil,TRUE,fitted,2009-10-30,2009-10-30,Mg C ha-1,-1.5838,4.1698,-0.47119,-2.2536,0.97347,1.1126,TRUE,TRUE
+5,socs_sys5,socs_sys7,cover_crop_type,salinas_socs,SOC_stock_Mg_ha,soil,TRUE,fitted,2010-10-01,2010-10-17,Mg C ha-1,1.1313,6.9796,-0.3205,-1.9788,1.016,-1.4518,FALSE,FALSE
+5,socs_sys5,socs_sys7,cover_crop_type,salinas_socs,SOC_stock_Mg_ha,soil,TRUE,fitted,2011-08-01,2011-08-17,Mg C ha-1,1.1312,3.5892,-0.45043,-2.0119,0.80339,-1.5817,FALSE,FALSE
+5,socs_sys5,socs_sys7,cover_crop_type,salinas_socs,SOC_stock_Mg_ha,soil_plus_litter,FALSE,fitted,2005-10-01,2005-10-17,Mg C ha-1,-3.1675,5.0048,-0.59827,-3.0549,1.6438,2.5692,TRUE,FALSE
+5,socs_sys5,socs_sys7,cover_crop_type,salinas_socs,SOC_stock_Mg_ha,soil_plus_litter,FALSE,fitted,2006-10-01,2006-10-17,Mg C ha-1,-0.22625,2.8228,-0.37785,-2.6973,1.6304,-0.1516,TRUE,TRUE
+5,socs_sys5,socs_sys7,cover_crop_type,salinas_socs,SOC_stock_Mg_ha,soil_plus_litter,FALSE,fitted,2007-10-01,2007-10-17,Mg C ha-1,-2.0362,4.0367,-0.57178,-2.6911,1.2089,1.4645,TRUE,TRUE
+5,socs_sys5,socs_sys7,cover_crop_type,salinas_socs,SOC_stock_Mg_ha,soil_plus_litter,FALSE,fitted,2008-10-01,2008-10-17,Mg C ha-1,3.62,3.6011,-0.30309,-2.2563,1.3187,-3.9231,FALSE,FALSE
+5,socs_sys5,socs_sys7,cover_crop_type,salinas_socs,SOC_stock_Mg_ha,soil_plus_litter,FALSE,fitted,2009-10-30,2009-10-30,Mg C ha-1,-1.5838,4.1698,-0.47585,-2.2628,0.97011,1.1079,TRUE,TRUE
+5,socs_sys5,socs_sys7,cover_crop_type,salinas_socs,SOC_stock_Mg_ha,soil_plus_litter,FALSE,fitted,2010-10-01,2010-10-17,Mg C ha-1,1.1313,6.9796,-0.30674,-1.9687,1.0311,-1.438,FALSE,FALSE
+5,socs_sys5,socs_sys7,cover_crop_type,salinas_socs,SOC_stock_Mg_ha,soil_plus_litter,FALSE,fitted,2011-08-01,2011-08-17,Mg C ha-1,1.1312,3.5892,-0.49165,-2.0504,0.76206,-1.6229,FALSE,FALSE
+5,socs_sys5,socs_sys7,cover_crop_type,salinas_socs,SOC_stock_Mg_ha,soil,TRUE,fitted,mean 2005 to 2011,,Mg C ha-1,-0.16161,0.87586,-0.44199,-2.4295,1.2302,-0.28038,TRUE,TRUE
+5,socs_sys5,socs_sys7,cover_crop_type,salinas_socs,SOC_stock_Mg_ha,soil_plus_litter,FALSE,fitted,mean 2005 to 2011,,Mg C ha-1,-0.16161,0.87586,-0.44646,-2.4352,1.2222,-0.28485,TRUE,TRUE
+9,no_compost,compost,compost,modesto_almond_usda,N2O_flux_g_N_ha_d,n2o_0000,TRUE,held_out,2018-12-17,2018-12-17,g N2O-N ha-1 day-1,-0.0066667,0.32221,1.056,0.196,2.728,1.0627,FALSE,FALSE
+9,no_compost,compost,compost,modesto_almond_usda,N2O_flux_g_N_ha_d,n2o_0000,TRUE,held_out,2019-03-13,2019-03-13,g N2O-N ha-1 day-1,0.74667,0.17695,0.872,0.196,2.212,0.12533,TRUE,TRUE
+9,no_compost,compost,compost,modesto_almond_usda,N2O_flux_g_N_ha_d,n2o_0000,TRUE,held_out,2019-03-21,2019-03-21,g N2O-N ha-1 day-1,-3.4833,2.2689,0.4992,0.08,1.288,3.9825,FALSE,FALSE
+9,no_compost,compost,compost,modesto_almond_usda,N2O_flux_g_N_ha_d,n2o_0000,TRUE,held_out,2019-04-22,2019-04-22,g N2O-N ha-1 day-1,-0.046667,0.35116000000000003,9.2864,1.98,22.804,9.3331,FALSE,FALSE
+9,no_compost,compost,compost,modesto_almond_usda,N2O_flux_g_N_ha_d,n2o_0000,TRUE,held_out,2019-05-06,2019-05-06,g N2O-N ha-1 day-1,-0.95333,0.62831,8.3808,1.784,20.156,9.3341,FALSE,FALSE
+9,no_compost,compost,compost,modesto_almond_usda,N2O_flux_g_N_ha_d,n2o_0000,TRUE,held_out,2019-05-23,2019-05-23,g N2O-N ha-1 day-1,1.55,2.7225,2.8448,0.624,6.644,1.2948,TRUE,TRUE
+9,no_compost,compost,compost,modesto_almond_usda,N2O_flux_g_N_ha_d,n2o_0000,TRUE,held_out,2019-06-28,2019-06-28,g N2O-N ha-1 day-1,-1.7267,1.3971,30.102,7.416,66.388,31.829,FALSE,FALSE
+9,no_compost,compost,compost,modesto_almond_usda,N2O_flux_g_N_ha_d,n2o_0000,TRUE,held_out,2019-07-11,2019-07-11,g N2O-N ha-1 day-1,-4.6667,2.6216,2.0496,0.544,4.396,6.7163,FALSE,FALSE
+9,no_compost,compost,compost,modesto_almond_usda,N2O_flux_g_N_ha_d,n2o_0000,TRUE,held_out,2019-08-07,2019-08-07,g N2O-N ha-1 day-1,0.05,0.17356,43.306,11.852,89.056,43.256,TRUE,FALSE
+9,no_compost,compost,compost,modesto_almond_usda,N2O_flux_g_N_ha_d,n2o_daymean,FALSE,held_out,2018-12-17,2018-12-17,g N2O-N ha-1 day-1,-0.0066667,0.32221,0.401,0.0735,1.0485,0.40767,FALSE,FALSE
+9,no_compost,compost,compost,modesto_almond_usda,N2O_flux_g_N_ha_d,n2o_daymean,FALSE,held_out,2019-03-13,2019-03-13,g N2O-N ha-1 day-1,0.74667,0.17695,1.147,0.2275,2.9085,0.40033,TRUE,TRUE
+9,no_compost,compost,compost,modesto_almond_usda,N2O_flux_g_N_ha_d,n2o_daymean,FALSE,held_out,2019-03-21,2019-03-21,g N2O-N ha-1 day-1,-3.4833,2.2689,0.3074,0.0545,0.785,3.7907,FALSE,FALSE
+9,no_compost,compost,compost,modesto_almond_usda,N2O_flux_g_N_ha_d,n2o_daymean,FALSE,held_out,2019-04-22,2019-04-22,g N2O-N ha-1 day-1,-0.046667,0.35116000000000003,9.5672,2.032,23.474,9.6139,FALSE,FALSE
+9,no_compost,compost,compost,modesto_almond_usda,N2O_flux_g_N_ha_d,n2o_daymean,FALSE,held_out,2019-05-06,2019-05-06,g N2O-N ha-1 day-1,-0.95333,0.62831,8.3042,1.8025,19.941,9.2575,FALSE,FALSE
+9,no_compost,compost,compost,modesto_almond_usda,N2O_flux_g_N_ha_d,n2o_daymean,FALSE,held_out,2019-05-23,2019-05-23,g N2O-N ha-1 day-1,1.55,2.7225,4.1304,0.914,9.671,2.5804,TRUE,TRUE
+9,no_compost,compost,compost,modesto_almond_usda,N2O_flux_g_N_ha_d,n2o_daymean,FALSE,held_out,2019-06-28,2019-06-28,g N2O-N ha-1 day-1,-1.7267,1.3971,31.182,7.685,68.728,32.909,FALSE,FALSE
+9,no_compost,compost,compost,modesto_almond_usda,N2O_flux_g_N_ha_d,n2o_daymean,FALSE,held_out,2019-07-11,2019-07-11,g N2O-N ha-1 day-1,-4.6667,2.6216,2.0636,0.526,4.416,6.7303,FALSE,FALSE
+9,no_compost,compost,compost,modesto_almond_usda,N2O_flux_g_N_ha_d,n2o_daymean,FALSE,held_out,2019-08-07,2019-08-07,g N2O-N ha-1 day-1,0.05,0.17356,43.707,11.973,89.824,43.657,TRUE,FALSE
+9,no_compost,compost,compost,modesto_almond_usda,SOC_stock_from_total_C_Mg_ha,soil,TRUE,not_in_calibration,2019-08-07,2019-08-07,Mg C ha-1,22.609,9.2582,0.85244,0.26822,1.6562,-21.757,TRUE,FALSE
+9,no_compost,compost,compost,modesto_almond_usda,SOC_stock_from_total_C_Mg_ha,soil_plus_litter,FALSE,not_in_calibration,2019-08-07,2019-08-07,Mg C ha-1,22.609,9.2582,5.4666,3.0035,7.0511,-17.142,TRUE,FALSE
+9,no_compost,compost,compost,modesto_almond_usda,N2O_flux_g_N_ha_d,n2o_0000,TRUE,held_out,mean 2018 to 2019,,g N2O-N ha-1 day-1,-0.94852,0.6736,10.933,2.7364,23.896,11.881,FALSE,FALSE
+9,no_compost,compost,compost,modesto_almond_usda,N2O_flux_g_N_ha_d,n2o_daymean,FALSE,held_out,mean 2018 to 2019,,g N2O-N ha-1 day-1,-0.94852,0.6736,11.201,2.8063,24.467,12.15,FALSE,FALSE

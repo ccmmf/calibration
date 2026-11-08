@@ -1,0 +1,13 @@
+sitename,treatment_id,phase,run_label,out_dir,member_pattern,start_year,end_year,calibrated
+salinas_socs,socs_sys1,,pass11a_soilonly itr4,akash/cal_val_joint/pass11a_soilonly/output/itr4/out,^ENS-[0-9]+-socs_sys1$,2005,2011,TRUE
+salinas_socs,socs_sys2,,pass11a_soilonly itr4,akash/cal_val_joint/pass11a_soilonly/output/itr4/out,^ENS-[0-9]+-socs_sys2$,2005,2011,TRUE
+salinas_socs,socs_sys3,,pass11a_soilonly itr4,akash/cal_val_joint/pass11a_soilonly/output/itr4/out,^ENS-[0-9]+-socs_sys3$,2005,2011,TRUE
+salinas_socs,socs_sys4,,pass11a_soilonly itr4,akash/cal_val_joint/pass11a_soilonly/output/itr4/out,^ENS-[0-9]+-socs_sys4$,2005,2011,TRUE
+salinas_socs,socs_sys5,,pass11a_soilonly itr4,akash/cal_val_joint/pass11a_soilonly/output/itr4/out,^ENS-[0-9]+-socs_sys5$,2005,2011,TRUE
+salinas_socs,socs_sys6,,pass11a_soilonly itr4,akash/cal_val_joint/pass11a_soilonly/output/itr4/out,^ENS-[0-9]+-socs_sys6$,2005,2011,TRUE
+salinas_socs,socs_sys7,,pass11a_soilonly itr4,akash/cal_val_joint/pass11a_soilonly/output/itr4/out,^ENS-[0-9]+-socs_sys7$,2005,2011,TRUE
+salinas_socs,socs_sys8,,pass11a_soilonly itr4,akash/cal_val_joint/pass11a_soilonly/output/itr4/out,^ENS-[0-9]+-socs_sys8$,2005,2011,TRUE
+modesto_almond_usda,compost,,pass11a_soilonly itr4,akash/cal_val_joint/pass11a_soilonly/output/itr4/out,^ENS-[0-9]+-compost$,2018,2019,TRUE
+modesto_almond_usda,no_compost,,pass11a_soilonly itr4,akash/cal_val_joint/pass11a_soilonly/output/itr4/out,^ENS-[0-9]+-no_compost$,2018,2019,TRUE
+russell_ranch_davis,conv_corn_tomato,corn-tomato,russell-ranch-1992-conv-corn-tomato,adey2/runs/russell-ranch-1992-conv-corn-tomato/output/out,^ENS-[0-9]+-ec0e8b4d92044f52$,1992,2014,FALSE
+russell_ranch_davis,conv_corn_tomato,tomato-corn,russell-ranch-1992-conv-tomato-corn,adey2/runs/russell-ranch-1992-conv-tomato-corn/output/out,^ENS-[0-9]+-ec0e8b4d92044f52$,1992,2014,FALSE
