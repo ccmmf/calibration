@@ -168,12 +168,12 @@ sheep grazing (`delta-grazing-0002`: no dates or stocking, and SIPNET has no gra
 | 8 plantings | one corn (F16) a year. 2019-05-01 and 2020-05-04 are read from the fertilization line of Anthony and Silver 2021 Fig. 2 (to within 1 to 2 days; UAN goes on at planting); 2019 also lies in the record's May-June (`delta-planting-0014`). The product has 2019-05-17 and 2020-04-05, the second a month before the application. The other years take the v5.0 day; the record gives only the year (`delta-planting-0012` to `0018`). The product labels 2016 G2; it is written as corn, assumed, to keep the field's continuous corn. Leaf C is the season's v5.0 F16 planting, 0.0041 to 0.0051 kg C/m2 (2016: the median of the parcel's 7, 0.00497966). Leaf C makes every planting imputed, the 2019 and 2020 dates being derived | 8 imputed |
 | 8 fertilization | UAN, 118 kg N/ha (0.0118 kg N/m2, written as `nh4_n_kg_m2`; SIPNET adds NH4 and NO3 into one pool) on the planting day. The rate is published for 2017-2020 (`delta-fertilization-0013`, `0014`, Anthony and Silver 2021) and carried to 2016 and 2021-2023 | 2 derived, 6 imputed |
 | 8 harvests | 2019-09-11 recorded (`delta-harvest-0016`; the paper delayed the 2019 harvest, so the product's 2019-10-03 is not ruled out); the other years the v5.0 day. Silage (`delta-harvest-0014`): `harvest_fractions(0.892, 0, 0.108, 1)`, the shared lookup's hay row in place of the F16 grain row (0.752), assumed, agreed on calibration#19 (2026-11-17) | 1 assumed, 7 imputed |
-| 2 irrigation | the monitoring product's (irrigation v1.1, `irr_ens_001`), 2021-09-08 and 2022-10-16, 124.14 mm canopy each, kept as decided on 2026-07-16 (Akash and Alexey): the product's zero years are real zeros and these two stay. The record has the field irrigated through spud ditches (`delta-irrigation-0003`) but not on these dates; v5.0 has no irrigation rows for the parcel | imputed |
+| 2 irrigation | the monitoring product's (irrigation v1.1, `irr_ens_001`), 2021-09-08 and 2022-10-16, 124.14 mm canopy each, kept as decided on 2026-07-16: the product's zero years are real zeros and these two stay. The record has the field irrigated through spud ditches (`delta-irrigation-0003`) but not on these dates; v5.0 has no irrigation rows for the parcel | imputed |
 | 75 flood events | every winter flood the record dates, held by the US-Twt rule, 69 mm every 7 d from the first day of the window to its last, `method: "soil"`, "Flood irrigation" in the note: `delta-flooding-0012`, 2017-12-01 to 2018-02-28, a reported duration (Hemes et al. 2019), 13 events, 897 mm; `0013`, 2018-11-01 to 2019-03-31, and `0014`, 2020-11-01 to 2021-03-31, the field's November-March regime (Anthony and Silver 2024 Table 1) after that year's corn, 22 events and 1518 mm each; `0009`, whose December 2019 window dates only the onset, held from 2019-12-01 to 2020-03-31, the 31 March drain of the other recorded winters that run to spring (`0013`, `0014`; decided 2026-11-08), 18 events, 1242 mm. The record gives no onset date, drain or depth for any of them | imputed |
 
-Water follows the 2026-07-16 decision (Akash and Alexey): Bouldin's water comes off a shallow
-water table, and SIPNET does not draw water up from a water table, so a run with neither the
-floods nor the flood configuration goes too dry. The winters the record does not date (2016-17,
+Water follows the 2026-07-16 decision: Bouldin's water comes off a shallow water table, and
+SIPNET does not draw water up from a water table, so a run with neither the floods nor the flood
+configuration goes too dry. The winters the record does not date (2016-17,
 2021-22 and 2022-23, and the undated autumn flooding of `delta-flooding-0008`) have no flood events.
 
 Removed: the product's 2019 G6 cycle (planted 2019-02-05, harvested 2019-05-22 with the corn's
@@ -201,9 +201,9 @@ are built from:
 
 | site | flood dates | source |
 |---|---|---|
-| US-Twt, 2010 to early 2017 | each flood's onset and drain, 7 growing-season and 7 winter floods (the first in place on 2010-01-01) | `us_twt_wtd_water_dates.csv`, from the AmeriFlux WTD record |
+| US-Twt, 2010 to early 2017 | each flood's onset and drain, 7 growing-season and 8 winter floods (the first in place on 2010-01-01, so 14 onsets) | `us_twt_wtd_water_dates.csv`, from the AmeriFlux WTD record |
 | US-Twt, 2017-2023 | the monitoring product's flood applications (irrigation v1.1); the product gives applications, not an onset or a drain | monitoring product |
-| US-Bi2 | the record's four dated winter floods, `delta-flooding-0012`, `0013`, `0009`, `0014`, from the first day to the last | site record |
+| US-Bi2 | the record's four dated winter flood windows, `delta-flooding-0012`, `0013`, `0009`, `0014`, from each window's first day to its last (the record gives no onset or drain; `0009`'s 31 March end is the 2026-11-08 decision, above) | site record |
 | US-Bi1 | none: the record's flash floods (`delta-irrigation-0008`, `0009`) have no dates | |
 
 The events here stand in for the water only. That run setup is not in this repository yet: the
@@ -257,9 +257,9 @@ The monitoring product does record tillage for this parcel (tillage v1.0 has 5 N
 in 2018-2022, v5.0 has 6 in 2017-2022), although the 2026-08-29 merge said it records none.
 Knox's pattern is carried forward instead, as decided then, 2022 included, although the product
 has a G2 grain crop that year and Knox describes only rice. 2016-2023 carry Knox's disking and
-ring rolling every rice year (16 events), not the detections (decided 2026-12-03 on
-calibration#19): Knox describe them as the usual practice, so the missing years take it. Open:
-whether 2022, a grain year in the product, should keep them.
+ring rolling before every planting, 2022 included (16 events), not the detections (decided
+2026-12-03 on calibration#19): Knox describe them as the usual practice, so the missing years
+take it. Open: whether 2022, a grain year in the product, should keep them.
 
 ## Notes
 

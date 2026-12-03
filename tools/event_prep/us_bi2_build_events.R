@@ -19,7 +19,7 @@
 # 343 kg N/ha a year, 343 in 2019; and the 2019 harvest on 2019-10-03. So the G6 cycle and every
 # fertilization product row are dropped, and the product gives only the days the record lacks.
 #
-# Water (decided 2026-07-16, Akash and Alexey): the irrigation product's zeros in the other years
+# Water (decided 2026-07-16): the irrigation product's zeros in the other years
 # are real, its 2021 and 2022 events are kept, and the field's water table is represented by the
 # winter floods and the run's flood configuration, since SIPNET does not draw water up from a water
 # table and a run without them goes too dry. The winters the record dates are written as floods
