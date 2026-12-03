@@ -190,21 +190,29 @@ included, whether or not the site floods. With `FLOODING` on, SIPNET drains each
 `waterDrainFrac` of the soil water above holding capacity, so a high value drains freely and a low
 one holds the water up. A field floods by lowering `waterDrainFrac` while it is flooded and
 restoring it when it drains, with a stop and restart between the segments, so no field stays
-flooded longer than the real one; the same applies to the ensembles. The rule's example was rice
-flooded from planting to harvest, but at US-Twt the WTD record (`us_twt_wtd_water_dates.csv`)
-shows each 2010-2016 growing-season flood starting 32 to 67 d after planting and draining 30 to
-48 d before harvest, as Knox et al. (2016) report (45 to 60 d after planting, 30 to 45 d before
-harvest), so there the segments would follow each flood's onset and drain, as the events already
-do. The events here stand in for the water only. That run setup is not in this repository yet:
-the workflow manifest sets the model options that SIPNET receives, and `runs/template.xml` only
+flooded longer than the real one; the same applies to the ensembles. Each flooded segment starts
+on the day its flood starts and ends on the day it drains, rice growing seasons and winter floods
+alike, not at planting and harvest (decided 2026-12-03 on calibration#19): the floods do not
+follow the crop calendar. At US-Twt the WTD record shows each 2010-2016 growing-season flood
+starting 32 to 67 d after planting and draining 30 to 48 d before harvest, as Knox et al. (2016)
+report (45 to 60 d after planting, 30 to 45 d before harvest); its winter floods and US-Bi2's
+fall between harvest and the next planting. The flood dates are the ones the flood events here
+are built from:
+
+| site | flood dates | source |
+|---|---|---|
+| US-Twt, 2010 to early 2017 | each flood's onset and drain, 7 growing-season and 7 winter floods (the first in place on 2010-01-01) | `us_twt_wtd_water_dates.csv`, from the AmeriFlux WTD record |
+| US-Twt, 2017-2023 | the monitoring product's flood applications (irrigation v1.1); the product gives applications, not an onset or a drain | monitoring product |
+| US-Bi2 | the record's four dated winter floods, `delta-flooding-0012`, `0013`, `0009`, `0014`, from the first day to the last | site record |
+| US-Bi1 | none: the record's flash floods (`delta-irrigation-0008`, `0009`) have no dates | |
+
+The events here stand in for the water only. That run setup is not in this repository yet: the
+workflow manifest sets the model options that SIPNET receives, and `runs/template.xml` only
 records them.
 
-Open: should every site's segments follow its flood windows, rice growing seasons and winter
-floods alike, from each flood's first day (or WTD onset) to its drain as the flood events here
-do, rather than planting and harvest? US-Twt's 2010-2016 growing-season floods (WTD) start after
-planting and drain before harvest, while the product's 2017-2023 floods can start before planting
-and run past harvest; US-Bi2's floods and US-Twt's winter floods fall between harvest and the next
-planting, and US-Bi2's corn is not flooded. Planting to harvest fits none of them.
+Open: for US-Twt 2017-2023 the segments need a start and an end, which the product's applications
+do not give. They come about 7 d apart within a season, with gaps of up to about 20 d, and some
+runs of them span both a winter and the following rice season (2020-01-26 to 2020-10-31).
 
 ### US-Twt, Twitchell rice, parcel 590073, 2010-2023 (403 events)
 
@@ -216,7 +224,7 @@ planting, and US-Bi2's corn is not flooded. Planting to harvest fits none of the
 | 14 flood onsets | dated from the AmeriFlux US-Twt BASE-BADM 7-5 water table record, `us_twt_wtd_water_dates.csv`: 7 growing season and 7 winter onsets, 2010-06-15 to 2016-11-17. The date is derived but the 69 mm is the rule's, so each onset is imputed and its `source` names both | imputed |
 | 179 flood repeats | each WTD flood held from its onset (or, for the winter flood in place on 2010-01-01, from the first day) to its WTD drain by 69 mm every 7 d, the median amount (69.46 mm, rounded) and modal interval of the product's 129 flood events for the parcel in 2017-2023 (70 mm, from the mean, before 2026-11-08). The 2016-11-17 winter flood now runs to its drain on 2017-03-11 (17 events) instead of stopping at 2016-12-31 (7) | imputed |
 | 137 monitoring irrigation | the product's irrigation v1.1 (`irr_ens_001`), 2017-2023: 129 flood events, written as soil irrigation, and 8 canopy events of 157.44 mm. The four in July to October 2017 fall inside the rice season planted 2017-05-20 (the fill) and harvested 2017-11-14, and rice here is grown flooded, so they are read as flood and written as soil irrigation; the four in 2022, when the product has G2, stay canopy | 133 published, 4 assumed (2017) |
-| 28 tillage | Knox's disking (`delta-tillage-0001`, tillage_eff 0.5) and ring rolling (`delta-tillage-0002`, 0.2) at 21 and 7 d before every planting, the monitoring years included (decided 2026-08-29, literature first). Ring rolling in 2017-2023 cited `delta-tillage-0001` before. In 2010-2015 Knox reports the operations and only the offsets are assumed; in 2016-2023 the practice is carried from Knox 2010-2015 into years no site record covers and dated from that year's imputed or monitoring planting; whether it should carry is open (below) | 12 assumed (2010-2015), 16 imputed (2016-2023) |
+| 28 tillage | Knox's disking (`delta-tillage-0001`, tillage_eff 0.5) and ring rolling (`delta-tillage-0002`, 0.2) at 21 and 7 d before every planting, the monitoring years included (decided 2026-08-29, literature first). Ring rolling in 2017-2023 cited `delta-tillage-0001` before. In 2010-2015 Knox reports the operations and only the offsets are assumed; in 2016-2023 the practice is carried from Knox 2010-2015 into years no site record covers and dated from that year's imputed or monitoring planting, carried because Knox describe it as the usual practice (decided 2026-12-03, below) | 12 assumed (2010-2015), 16 imputed (2016-2023) |
 
 Leaf C changed in two places when the means became medians (a median, less swayed by one odd year
 than a mean, for values backfilled from the monitoring product): the US-Bi1 planting from 0.00994096 to
@@ -248,8 +256,10 @@ follow-up.**
 The monitoring product does record tillage for this parcel (tillage v1.0 has 5 NDTI detections
 in 2018-2022, v5.0 has 6 in 2017-2022), although the 2026-08-29 merge said it records none.
 Knox's pattern is carried forward instead, as decided then, 2022 included, although the product
-has a G2 grain crop that year and Knox describes only rice. Whether 2016-2023 should carry Knox's
-disking and ring rolling (16 events), take the detections, or have no tillage is open.
+has a G2 grain crop that year and Knox describes only rice. 2016-2023 carry Knox's disking and
+ring rolling every rice year (16 events), not the detections (decided 2026-12-03 on
+calibration#19): Knox describe them as the usual practice, so the missing years take it. Open:
+whether 2022, a grain year in the product, should keep them.
 
 ## Notes
 
