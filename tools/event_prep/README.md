@@ -202,7 +202,7 @@ are built from:
 | site | flood dates | source |
 |---|---|---|
 | US-Twt, 2010 to early 2017 | each flood's onset and drain, 7 growing-season and 8 winter floods (the first in place on 2010-01-01, so 14 onsets) | `us_twt_wtd_water_dates.csv`, from the AmeriFlux WTD record |
-| US-Twt, 2017-2023 | the monitoring product's flood applications (irrigation v1.1); the product gives applications, not an onset or a drain | monitoring product |
+| US-Twt, 2017-2023 | the monitoring product's flood applications (irrigation v1.1) and, in 2017, its four canopy applications read as flood (2017-07-27 to 2017-10-09); the product gives applications, not an onset or a drain | monitoring product |
 | US-Bi2 | the record's four dated winter flood windows, `delta-flooding-0012`, `0013`, `0009`, `0014`, from each window's first day to its last (the record gives no onset or drain; `0009`'s 31 March end is the 2026-11-08 decision, above) | site record |
 | US-Bi1 | none: the record's flash floods (`delta-irrigation-0008`, `0009`) have no dates | |
 
@@ -211,8 +211,10 @@ workflow manifest sets the model options that SIPNET receives, and `runs/templat
 records them.
 
 Open: for US-Twt 2017-2023 the segments need a start and an end, which the product's applications
-do not give. They come about 7 d apart within a season, with gaps of up to about 20 d, and some
-runs of them span both a winter and the following rice season (2020-01-26 to 2020-10-31).
+do not give. In the 2018-2023 seasons they come about 7 d apart, with gaps of up to about 20 d,
+and some runs of them span both a winter and the following rice season (2020-01-26 to
+2020-10-31). The 2017 applications are 21 to 30 d apart and the winter ones up to about 58 d
+apart, so the rule has to cover both.
 
 ### US-Twt, Twitchell rice, parcel 590073, 2010-2023 (403 events)
 
