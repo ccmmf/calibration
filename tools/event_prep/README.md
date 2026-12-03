@@ -215,9 +215,9 @@ do not give. In the 2018-2023 seasons they come about 7 d apart, with gaps of up
 and some runs of them span both a winter and the following rice season (2020-01-26 to
 2020-10-31). The 2017 applications are 21 to 30 d apart and the winter ones up to about 77 d
 apart (2019-11-10 to 2020-01-26), so the rule has to cover both. In 2019 to 2022 the carried
-disking and ring rolling fall among the product's spring applications, so a rule that joins them
-floods the field through that tillage: it has to end a segment before the tillage or accept the
-overlap.
+tillage falls among the product's spring applications (in 2019 only the ring rolling; the
+disking, 2019-04-03, comes 4 d before the first), so a rule that joins them floods the field
+through that tillage: it has to end a segment before the tillage or accept the overlap.
 
 ### US-Twt, Twitchell rice, parcel 590073, 2010-2023 (403 events)
 
