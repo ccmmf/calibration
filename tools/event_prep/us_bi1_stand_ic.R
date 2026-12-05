@@ -58,6 +58,8 @@ LAI <- round(LEAF / 0.48 * 21.2, 3)
 files <- list.files(ic_dir, pattern = "^IC_site_US-Bi1_[0-9]+\\.nc$", full.names = TRUE)
 if (length(files) != 100L) stop("expected 100 US-Bi1 IC files in ", ic_dir, ", found ", length(files))
 dir.create(out_dir, showWarnings = FALSE, recursive = TRUE)
+# file.copy refuses only the same path string; another spelling of ic_dir would truncate the input
+if (normalizePath(out_dir) == normalizePath(ic_dir)) stop("out_dir must not be ic_dir")
 
 frac <- round(c(coarseRootFrac = COARSE, fineRootFrac = FINE) / (WOOD + COARSE + FINE), 6)
 set_vars <- c(AbvGrndWood = SHOOTS, wood_carbon_content = WOOD, leaf_carbon_content = LEAF, LAI = LAI)

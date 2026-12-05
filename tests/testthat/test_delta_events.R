@@ -103,6 +103,13 @@ test_that("us_bi1_stand_ic.R puts the stand in every member and SIPNET starts it
   }
   # the input is left as it was
   expect_equal(read_nc(file.path(ic, "IC_site_US-Bi1_1.nc"))[["wood_carbon_content"]], 0)
+  # out_dir written as another path to ic_dir is refused and ic_dir stays as it was
+  bare <- tools::md5sum(list.files(ic, full.names = TRUE))
+  status <- suppressWarnings(system2(file.path(R.home("bin"), "Rscript"),
+                    c(file.path(root, "tools", "event_prep", "us_bi1_stand_ic.R"), ic, file.path(ic, ".")),
+                    stdout = FALSE, stderr = FALSE))
+  expect_false(identical(status, 0L))
+  expect_identical(tools::md5sum(names(bare)), bare)
   # a member that already has a plant is not this input, so the script stops
   nc <- ncdf4::nc_open(file.path(ic, "IC_site_US-Bi1_7.nc"), write = TRUE)
   ncdf4::ncvar_put(nc, "wood_carbon_content", 0.2)
