@@ -5,8 +5,14 @@
 # event (us_bi1_build_events.R).
 #
 # usage: us_bi1_stand_ic.R <ic_dir> <out_dir>
-#   ic_dir:  the US-Bi1 IC_site_US-Bi1_<n>.nc files (calval_sa_inputs v0.4 US-Bi1/IC)
-#   out_dir: where the edited copies and stand_params.csv go; ic_dir is not changed
+#   ic_dir:  the bare US-Bi1 IC_site_US-Bi1_<n>.nc files, with no plant (calval_sa_inputs v0.4
+#            US-Bi1/IC as of its 2026-11-30 update)
+#   out_dir: where the stand files and stand_params.csv go; ic_dir is not changed
+#
+# A US-Bi1 run needs the stand files as its IC and the two root fractions below. events.json has
+# no planting, so a run on the bare files has no plant at all. A file without
+# coarse_root_carbon_content is a bare one. Where the stand files are on S3 is in the
+# calval_sa_inputs v0.4 README.
 #
 # Every member gets the same plant pools; soil C, soil N and soil moisture stay as they are.
 # Pools, kg C m-2:
@@ -17,7 +23,8 @@
 #   shoots      0.060  standing stubble after a cut: the median Russell Ranch alfalfa cut, 3699 kg
 #                      dry matter/ha (cal-val-data, 78 records), with 74.4% of the shoots removed,
 #                      leaves 1.27 Mg/ha, about 60 g C m-2 (2026-12-03 call)
-#   of which 90% stem (wood) and 10% leaf (2026-12-03 call)
+#   of which 90% stem (wood) and 10% leaf (2026-12-03 call). AbvGrndWood is the whole 0.060,
+#   since the v0.4 IC files count it as wood plus leaf.
 #
 # PEcAn's write.configs.SIPNET reads aboveground wood, leaf and LAI from these files but not the
 # roots: it sets plantWoodInit = wood / (1 - fineRootFrac - coarseRootFrac) with both fractions

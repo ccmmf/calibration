@@ -73,7 +73,8 @@ test_that("us_bi1_stand_ic.R puts the stand in every member and SIPNET starts it
   skip_if_not_installed("ncdf4")
   ic <- withr::local_tempdir()
   out <- withr::local_tempdir()
-  # bare annual crop members, as calval_sa_inputs v0.4 has them, each with its own soil
+  # bare members with no plant, as calval_sa_inputs v0.4 US-Bi1/IC had them as of its 2026-11-30
+  # update, each with its own soil
   for (m in 1:100) {
     time <- ncdf4::ncdim_def("time", "days since 2017-01-01", 0)
     vars <- lapply(c("LAI", "AbvGrndWood", "leaf_carbon_content", "wood_carbon_content",
@@ -102,12 +103,6 @@ test_that("us_bi1_stand_ic.R puts the stand in every member and SIPNET starts it
   }
   # the input is left as it was
   expect_equal(read_nc(file.path(ic, "IC_site_US-Bi1_1.nc"))[["wood_carbon_content"]], 0)
-  # write.configs.SIPNET: plantWoodInit = wood / (1 - fineRootFrac - coarseRootFrac), and SIPNET
-  # splits it at the start into wood, coarse root and fine root by the same fractions
-  p <- read.csv(file.path(out, "stand_params.csv"))
-  frac <- setNames(p$value, p$parameter)
-  plant_wood <- 1000 * 0.054 / (1 - frac[["fineRootFrac"]] - frac[["coarseRootFrac"]])
-  expect_equal(plant_wood * c(frac[["coarseRootFrac"]], frac[["fineRootFrac"]]), c(300, 100), tolerance = 1e-4)
   # a member that already has a plant is not this input, so the script stops
   nc <- ncdf4::nc_open(file.path(ic, "IC_site_US-Bi1_7.nc"), write = TRUE)
   ncdf4::ncvar_put(nc, "wood_carbon_content", 0.2)
@@ -116,6 +111,16 @@ test_that("us_bi1_stand_ic.R puts the stand in every member and SIPNET starts it
                     c(file.path(root, "tools", "event_prep", "us_bi1_stand_ic.R"), ic, withr::local_tempdir()),
                     stdout = FALSE, stderr = FALSE))
   expect_false(identical(status, 0L))
+  # write.configs.SIPNET takes the pools from prepare_pools and sets plantWoodInit = wood /
+  # (1 - fineRootFrac - coarseRootFrac); SIPNET splits it at the start by the same fractions
+  skip_if_not_installed("PEcAn.data.land")
+  pools <- PEcAn.data.land::prepare_pools(file.path(out, "IC_site_US-Bi1_1.nc"), constants = list(sla = 21.2))
+  expect_equal(vapply(pools[c("wood", "fine.roots", "leaf")], as.vector, 0),
+               c(wood = 0.054, fine.roots = 0.1, leaf = 0.006), tolerance = 1e-6)
+  p <- read.csv(file.path(out, "stand_params.csv"))
+  frac <- setNames(p$value, p$parameter)
+  plant_wood <- 1000 * as.vector(pools$wood) / (1 - frac[["fineRootFrac"]] - frac[["coarseRootFrac"]])
+  expect_equal(plant_wood * c(frac[["coarseRootFrac"]], frac[["fineRootFrac"]]), c(300, 100), tolerance = 1e-4)
 })
 
 test_that("US-Bi2 has one corn cycle a year with 118 kg N/ha of UAN at planting", {

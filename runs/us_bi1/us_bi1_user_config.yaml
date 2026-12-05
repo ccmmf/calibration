@@ -7,9 +7,9 @@ run_LAI_date: "2017-07-01"
 n_ens: 20
 n_met: 10
 ic_ensemble_size: 100
-# The alfalfa stand starts in the IC (tools/event_prep/us_bi1_stand_ic.R), not a planting. Its
-# roots reach SIPNET only if the run also sets coarseRootFrac 0.660793 and fineRootFrac 0.220264
-# (stand_params.csv); nothing here sets them yet. See tools/event_prep/README.md, "The stand".
+# The alfalfa stand is in the IC, not a planting. A run needs the stand files (us_bi1_stand_ic.R)
+# and coarseRootFrac 0.660793, fineRootFrac 0.220264; nothing here sets either yet. On the bare v0.4
+# US-Bi1/IC files the run has no plant at all. See tools/event_prep/README.md, "The stand".
 
 external_paths:
     template_file: "../template.xml"

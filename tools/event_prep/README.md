@@ -9,7 +9,7 @@ derivation is reviewable and re-runnable; previously the files named a generator
 | `pull_inputs.sh` | local copy of the monitoring product | CCMMF S3 (`s3://carb/management/`) |
 | `extract_parcel_csvs.R` | per-parcel `own_*.csv` | the pulled statewide products |
 | `us_bi1_build_events.R` | `runs/us_bi1/events.json` | `cal-val-data` managements (the site record), `us_bi1_cuttings.csv`, monitoring irrigation v1.1 |
-| `us_bi1_stand_ic.R` | the US-Bi1 initial condition with the alfalfa stand in it, and `stand_params.csv` | the US-Bi1 IC files (calval_sa_inputs v0.4 `US-Bi1/IC`), Cela et al. 2013, cal-val-data Russell Ranch alfalfa yields |
+| `us_bi1_stand_ic.R` | the US-Bi1 initial condition with the alfalfa stand in it, and `stand_params.csv` | the bare US-Bi1 IC files, with no plant (calval_sa_inputs v0.4 `US-Bi1/IC` as of its 2026-11-30 update), Cela et al. 2013, cal-val-data Russell Ranch alfalfa yields |
 | `us_bi2_build_events.R` | `runs/us_bi2/events.json` | `cal-val-data` managements (the site record), Anthony and Silver 2021, monitoring planting and harvest v5.0 and irrigation v1.1 |
 | `us_twt_build_events.R` | `runs/us_twt/events.json`, 2010-2023 | `cal-val-data` managements (Knox et al. 2016), `us_twt_wtd_water_dates.csv`, monitoring planting and harvest v1.0, irrigation v1.1, fertilization v1.0 |
 | `delta_inputs.R` | no file: the paths, product readers and writer the three Delta builders share | |
@@ -33,7 +33,7 @@ Rscript tools/event_prep/extract_parcel_csvs.R us_twt 590073
 Rscript tools/event_prep/us_bi1_build_events.R $MG runs/us_bi1/events.json
 Rscript tools/event_prep/us_bi2_build_events.R $MG runs/us_bi2/events.json
 Rscript tools/event_prep/us_twt_build_events.R $MG runs/us_twt/events.json
-Rscript tools/event_prep/us_bi1_stand_ic.R <US-Bi1/IC> <outdir>                # the US-Bi1 stand, below
+Rscript tools/event_prep/us_bi1_stand_ic.R <bare US-Bi1/IC> <outdir>           # the stand files a US-Bi1 run needs, below
 Rscript tools/event_prep/write_events_in.R runs/us_twt/events.json <outdir>   # events.in for SIPNET
 ```
 
@@ -167,9 +167,10 @@ sheep grazing (`delta-grazing-0002`: no dates or stocking, and SIPNET has no gra
 **The stand.** The field had been in alfalfa about three years when the tower went in on
 2016-08-12 (Paw U et al. 2018, Field Campaign Report, Appendix B, p. B-SI-8), so the run starts on
 2017-01-01 with that stand, crowns and roots included, carried by the initial condition rather than
-a planting (decided 2026-12-03 on calibration#19). `us_bi1_stand_ic.R` writes the same plant pools
-into each of the 100 members of the US-Bi1 initial condition (calval_sa_inputs v0.4 `US-Bi1/IC`)
-and leaves their soil C, soil N and soil moisture as they are:
+a planting (decided 2026-12-03 on calibration#19). `us_bi1_stand_ic.R` reads the 100 bare members
+of the US-Bi1 initial condition, with no plant (calval_sa_inputs v0.4 `US-Bi1/IC` as of its
+2026-11-30 update). It writes copies, the stand files, with the same plant pools in each member and
+their soil C, soil N and soil moisture as they were:
 
 | pool | kg C/m2 | basis |
 |---|---|---|
@@ -192,7 +193,13 @@ must therefore set `coarseRootFrac` 0.660793 and `fineRootFrac` 0.220264** (writ
 `stand_params.csv` next to the files), which give `plantWoodInit` 454 g C/m2: 54 wood, 300 coarse
 root and 100 fine root. With the template's 0.2 each, the stand starts with 18 g C/m2 in each root
 pool. The files also carry the root pools, as `coarse_root_carbon_content` and
-`fine_root_carbon_content`, to record the stand.
+`fine_root_carbon_content`, to record the stand. `AbvGrndWood` is the whole stubble, 0.060, because
+the v0.4 files count it as wood plus leaf.
+
+**A US-Bi1 run needs both: the stand files as its initial condition and the two root fractions.**
+`events.json` has no planting, so a run on the bare files has no plant at all and nothing errors.
+A file without `coarse_root_carbon_content` is a bare one. Where the stand files are on S3 is in the
+calval_sa_inputs v0.4 README.
 
 Open: the stubble assumes 74.4% of the shoots removed at a cut, while the cuttings here remove the
 shared lookup's 0.85.
