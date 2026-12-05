@@ -29,12 +29,14 @@
 #
 # PEcAn's write.config.SIPNET takes wood and leaf C from these files (LAI is leaf C times the
 # member's SLA) but not the roots: it sets plantWoodInit = wood / (1 - fineRootFrac -
-# coarseRootFrac) with both fractions from the parameter file (0.2 each in the template). SIPNET uses them only to split plantWoodInit
-# at the start. So the run must also set coarseRootFrac and fineRootFrac to the values written to
-# stand_params.csv; with the template's 0.2 the stand would start with 18 g C m-2 in each root pool.
+# coarseRootFrac) with both fractions from its parameter file: PEcAn.SIPNET's template.param
+# (0.2 each) unless settings$model$default.param names another. SIPNET uses them only to split
+# plantWoodInit at the start. So the run must also set coarseRootFrac and fineRootFrac to the values
+# written to stand_params.csv; with template.param's 0.2 the stand would start with 18 g C m-2 in
+# each root pool.
 # The root pools are still written to the files, as coarse_root_carbon_content and
 # fine_root_carbon_content, so the file records the stand.
-# With the template's fracLeafFall 1, leafOnDay 144 and leafOffDay 285, write.config.SIPNET also
+# With template.param's fracLeafFall 1, leafOnDay 144 and leafOffDay 285, write.config.SIPNET also
 # sets laiInit to 0 on a 1 January start, so the leaf does not reach SIPNET; the stem and roots do.
 
 args <- commandArgs(trailingOnly = TRUE)
@@ -65,7 +67,7 @@ for (f in files) {
   nc <- ncdf4::nc_open(out, write = TRUE)
   have <- names(nc$var)
   stopifnot(all(names(set_vars) %in% have), !any(names(new_vars) %in% have))
-  # the template files start annual crops bare; a plant already here means the input is not that
+  # the bare v0.4 files have no plant; a plant already here means the input is not one of them
   stopifnot(all(vapply(names(set_vars), function(v) ncdf4::ncvar_get(nc, v), 0) == 0))
   for (v in names(set_vars)) ncdf4::ncvar_put(nc, v, set_vars[[v]])
   time_dim <- nc$dim$time

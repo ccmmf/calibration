@@ -9,8 +9,8 @@ n_met: 10
 ic_ensemble_size: 100
 # The alfalfa stand is in the IC, not a planting. A run needs the stand files (us_bi1_stand_ic.R)
 # and coarseRootFrac 0.660793, fineRootFrac 0.220264; nothing here sets either yet. On the bare v0.4
-# US-Bi1/IC files the run has no plant at all. With the template's fracLeafFall 1 and leafOnDay 144
-# the stand's leaf starts at 0 on 1 January. See tools/event_prep/README.md, "The stand".
+# US-Bi1/IC files the run has no plant at all. With PEcAn.SIPNET's template.param (fracLeafFall 1,
+# leafOnDay 144) the leaf starts at 0 on 1 January. See tools/event_prep/README.md, "The stand".
 
 external_paths:
     template_file: "../template.xml"
