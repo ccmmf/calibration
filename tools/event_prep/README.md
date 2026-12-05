@@ -189,15 +189,16 @@ parcel covers only July 2016, at full canopy.
 `write.config.SIPNET` takes wood and leaf C from the initial condition (LAI is leaf C times the
 member's SLA) but not the root pools. It sets `plantWoodInit` to wood / (1 - `fineRootFrac` -
 `coarseRootFrac`), with both fractions from its parameter file, and SIPNET uses them only to split
-`plantWoodInit` at the start. That file is PEcAn.SIPNET's stock parameter file, `template.param_v2`
-for the SIPNET 2 revision `runs/template.xml` sets (`template.param` in older PEcAn.SIPNET), unless
-the settings name another as `model$default.param`; `runs/template.xml` sets neither another file
-nor these parameters.
-**A US-Bi1 run must therefore set `coarseRootFrac` 0.660793 and `fineRootFrac` 0.220264** (written
-to `stand_params.csv` next to the files), which give `plantWoodInit` 454 g C/m2: 54 wood, 300
-coarse root and 100 fine root. With the stock file's 0.2 each, the stand starts with 18 g C/m2 in
-each root pool. The files also carry the root pools, as `coarse_root_carbon_content` and
-`fine_root_carbon_content`, to record the stand. `AbvGrndWood` is the whole stubble, 0.060, because
+`plantWoodInit` at the start. That file is PEcAn.SIPNET's stock parameter file for the run's SIPNET
+revision (`template.param_v2` for SIPNET 2, `template.param` in older PEcAn.SIPNET) unless the
+settings name another as `model$default.param`. **A US-Bi1 run must therefore set `coarseRootFrac`
+0.660793 and `fineRootFrac` 0.220264** (written to `stand_params.csv` next to the files), which give
+`plantWoodInit` 454 g C/m2: 54 wood, 300 coarse root and 100 fine root. With the stock file's 0.2
+each, the stand starts with 18 g C/m2 in each root pool. The fractions have to be set where the
+run's SIPNET parameters are set, which this repository does not control yet: `magic-ensemble`
+replaces `<model>` from the workflow manifest, so a `<default.param>` in `runs/template.xml` would
+be dropped (top-level README, Known gaps). The files also carry the root pools, as
+`coarse_root_carbon_content` and `fine_root_carbon_content`, to record the stand. `AbvGrndWood` is the whole stubble, 0.060, because
 the v0.4 files count it as wood plus leaf.
 
 The leaf may not reach SIPNET either. `write.config.SIPNET` sets `laiInit` to 0 when `fracLeafFall`
