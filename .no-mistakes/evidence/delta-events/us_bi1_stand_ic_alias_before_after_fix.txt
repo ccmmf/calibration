@@ -1,0 +1,16 @@
+== the same alias case on the script before the fix (07662fb) and at HEAD (224a223) ==
+$ Rscript <07662fb us_bi1_stand_ic.R> <tmp>/ic <tmp>/ic/.
+Error in R_nc4_open: NetCDF: Unknown file format
+Error in ncdf4::nc_open(out, write = TRUE) : 
+  Error in nc_open trying to open file <tmp>/ic/./IC_site_US-Bi1_1.nc (return_on_error= FALSE )
+Execution halted
+exit=1
+IC_site_US-Bi1_1.nc: FAILED
+md5sum: WARNING: 1 computed checksum did NOT match
+size of IC_site_US-Bi1_1.nc after: 0 bytes
+
+$ Rscript tools/event_prep/us_bi1_stand_ic.R <tmp>/ic <tmp>/ic/.   (HEAD)
+Error: out_dir must not be ic_dir
+Execution halted
+exit=1
+all 100 inputs byte-identical; IC_site_US-Bi1_1.nc is 596 bytes

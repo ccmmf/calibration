@@ -1,0 +1,10 @@
+write.config.SIPNET (PEcAn.SIPNET 1.10.9000 ) on member 1, SLA 21.2, start 2017-01-01
+1_stand_file+stock_template.param                            plantWoodInit   90.00  coarseRootFrac 0.200000  fineRootFrac 0.200000  laiInit 0.0000
+                                                             -> SIPNET start: wood   54.0  coarse root   18.0  fine root   18.0  g C/m2
+2_stand_file+default.param_with_stand_params.csv             plantWoodInit  454.00  coarseRootFrac 0.660793  fineRootFrac 0.220264  laiInit 0.0000
+                                                             -> SIPNET start: wood   54.0  coarse root  300.0  fine root  100.0  g C/m2
+3_bare_v0.4_file+stand_params                                plantWoodInit    0.00  coarseRootFrac 0.660793  fineRootFrac 0.220264  laiInit 0.0000
+                                                             -> SIPNET start: wood    0.0  coarse root    0.0  fine root    0.0  g C/m2
+same stand file, a start inside leafOnDay..leafOffDay (2017-07-01), to show the leaf is zeroed only by the 1 January start:
+4_stand_file+stand_params_start_2017-07-01                   plantWoodInit  454.00  coarseRootFrac 0.660793  fineRootFrac 0.220264  laiInit 0.1272
+                                                             -> SIPNET start: wood   54.0  coarse root  300.0  fine root  100.0  g C/m2

@@ -1,0 +1,10 @@
+$ CCMMF_WORK=<tmp>/work Rscript tools/event_prep/us_bi1_build_events.R <tmp>/managements.csv <tmp>/events.json
+wrote 57 events -> <tmp>/events.json
+            
+             assumed imputed
+  harvest          1      38
+  irrigation       0      18
+exit=0
+
+$ cmp <tmp>/events.json runs/us_bi1/events.json
+identical: the builder reproduces the committed runs/us_bi1/events.json byte for byte

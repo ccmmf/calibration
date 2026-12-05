@@ -1,0 +1,65 @@
+$ ls <tmp>/ic_bare | wc -l
+100
+$ Rscript tools/event_prep/us_bi1_stand_ic.R <tmp>/ic_bare <tmp>/stand
+wrote 100 files and stand_params.csv to <tmp>/stand
+      parameter    value
+ coarseRootFrac 0.660793
+   fineRootFrac 0.220264
+exit=0
+
+$ ls <tmp>/stand | wc -l
+101
+$ cat <tmp>/stand/stand_params.csv
+"parameter","value","note"
+"coarseRootFrac",0.660793,"with wood_carbon_content 0.054 kg C m-2, gives plantWoodInit 454 g C m-2 split 54 wood, 300 coarse root, 100 fine root"
+"fineRootFrac",0.220264,"with wood_carbon_content 0.054 kg C m-2, gives plantWoodInit 454 g C m-2 split 54 wood, 300 coarse root, 100 fine root"
+
+--- bare input member 1 (after the run) ---
+IC_site_US-Bi1_1.nc 
+  LAI                                    0
+  AbvGrndWood                            0
+  leaf_carbon_content                    0
+  wood_carbon_content                    0
+  soil_organic_carbon_content            10.1
+  soil_nitrogen_content                  1.001
+  SoilMoistFrac                          0.201
+  litter_carbon_content                  0.1
+--- stand member 1 ---
+IC_site_US-Bi1_1.nc 
+  LAI                                    0.265
+  AbvGrndWood                            0.06
+  leaf_carbon_content                    0.006
+  wood_carbon_content                    0.054
+  soil_organic_carbon_content            10.1
+  soil_nitrogen_content                  1.001
+  SoilMoistFrac                          0.201
+  litter_carbon_content                  0.1
+  coarse_root_carbon_content   kg C m-2  0.3
+  fine_root_carbon_content     kg C m-2  0.1
+  : us_bi1_stand = Alfalfa stand at 2017-01-01 written by calibration
+  tools/event_prep/us_bi1_stand_ic.R: coarse root 0.300, fine root 0.100, wood 0.054, leaf 0.006 kg
+  C m-2. write.config.SIPNET does not read the root pools, so a run needs coarseRootFrac 0.660793
+  and fineRootFrac 0.220264.
+--- stand member 100 ---
+IC_site_US-Bi1_100.nc 
+  LAI                                    0.265
+  AbvGrndWood                            0.06
+  leaf_carbon_content                    0.006
+  wood_carbon_content                    0.054
+  soil_organic_carbon_content            20
+  soil_nitrogen_content                  1.1
+  SoilMoistFrac                          0.3
+  litter_carbon_content                  0.1
+  coarse_root_carbon_content   kg C m-2  0.3
+  fine_root_carbon_content     kg C m-2  0.1
+  : us_bi1_stand = Alfalfa stand at 2017-01-01 written by calibration
+  tools/event_prep/us_bi1_stand_ic.R: coarse root 0.300, fine root 0.100, wood 0.054, leaf 0.006 kg
+  C m-2. write.config.SIPNET does not read the root pools, so a run needs coarseRootFrac 0.660793
+  and fineRootFrac 0.220264.
+
+--- every stand member: plant pools identical, soil kept from its own input ---
+members with coarse 0.300, fine 0.100, wood 0.054, leaf 0.006, AbvGrndWood 0.060: 100 of 100
+members whose soil C, soil N, soil moisture and litter equal their own bare input: 100 of 100
+
+$ md5sum of the 100 inputs before vs after the run
+inputs byte-identical after the run (ic_dir is not changed)

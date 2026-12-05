@@ -1,0 +1,3 @@
+"parameter","value","note"
+"coarseRootFrac",0.660793,"with wood_carbon_content 0.054 kg C m-2, gives plantWoodInit 454 g C m-2 split 54 wood, 300 coarse root, 100 fine root"
+"fineRootFrac",0.220264,"with wood_carbon_content 0.054 kg C m-2, gives plantWoodInit 454 g C m-2 split 54 wood, 300 coarse root, 100 fine root"

@@ -1,0 +1,24 @@
+US-Twt 2022 tillage, planting and harvest events in runs/us_twt/events.json:
+  2022-03-18 tillage             tillage_eff 0.5  imputed
+  2022-04-01 tillage             tillage_eff 0.2  imputed
+  2022-04-08 planting  G2                         published
+  2022-10-25 harvest                              published
+
+2022 tillage notes:
+  2022-03-18: Knox's disking before planting (2010-2015, no dates) is carried into 2022, which no
+    site record covers, so the event is imputed; dated 21 d before that year's planting with
+    tillage_eff 0.5. The monitoring product's tillage detections for this parcel are not used.
+  2022-04-01: Knox's ring rolling before planting (2010-2015, no dates) is carried into 2022, which
+    no site record covers, so the event is imputed; dated 7 d before that year's planting with
+    tillage_eff 0.2. The monitoring product's tillage detections for this parcel are not used.
+
+what SIPNET gets for 2022 (write.events.SIPNET events.in, till/plant/harv lines):
+  2022  77  till  0.5
+  2022  91  till  0.2
+  2022  98  plant  11.51624 3.454872 2.303248 5.75812
+  2022  298 harv   0.8 0 0.2 1
+
+till lines per year 2016-2023:
+
+2010 2011 2012 2013 2014 2015 2016 2017 2018 2019 2020 2021 2022 2023 
+   2    2    2    2    2    2    2    2    2    2    2    2    2    2 

@@ -1,0 +1,15 @@
+✔ | F W  S  OK | Context
+
+✔ |        450 | delta_events [5.6s]
+
+══ Results ═════════════════════════════════════════════════════════════════════
+Duration: 5.6 s
+
+[ FAIL 0 | WARN 0 | SKIP 0 | PASS 450 ]
+
+failed: 0  skipped: 0  errors: 0 
+
+real	0m6.511s
+user	0m6.223s
+sys	0m0.453s
+exit=0

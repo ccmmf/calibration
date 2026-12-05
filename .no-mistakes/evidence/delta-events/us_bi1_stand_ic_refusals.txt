@@ -1,0 +1,81 @@
+== argument and input refusals ==
+$ Rscript tools/event_prep/us_bi1_stand_ic.R <tmp>/ic1   (one argument)
+Error: usage: us_bi1_stand_ic.R <ic_dir> <out_dir>
+Execution halted
+exit=1
+$ Rscript tools/event_prep/us_bi1_stand_ic.R <tmp>/ic99 <tmp>/out99   (99 members)
+Error: expected 100 US-Bi1 IC files in <tmp>/ic99, found 99
+Execution halted
+exit=1
+files written to out99: 0
+
+$ Rscript tools/event_prep/us_bi1_stand_ic.R <tmp>/icplant <tmp>/outplant   (member 7 already has wood 0.2)
+Error: all(vapply(names(set_vars), function(v) ncdf4::ncvar_get(nc,  .... is not TRUE
+Execution halted
+exit=1
+stand_params.csv written to outplant: no
+
+$ Rscript tools/event_prep/us_bi1_stand_ic.R <tmp>/stand <tmp>/outagain   (the stand files as input)
+Error: !any(names(new_vars) %in% have) is not TRUE
+Execution halted
+exit=1
+stand_params.csv written to outagain: no
+
+== out_dir names ic_dir: each must be refused before anything is written, ic_dir left as it was ==
+$ Rscript tools/event_prep/us_bi1_stand_ic.R <tmp>/a <tmp>/a   (same string)
+Error: out_dir must not be ic_dir
+Execution halted
+exit=1
+ic_dir unchanged: yes (100 files, md5 match, nothing added)
+
+$ Rscript tools/event_prep/us_bi1_stand_ic.R <tmp>/b <tmp>/b/.   (ic_dir/.)
+Error: out_dir must not be ic_dir
+Execution halted
+exit=1
+ic_dir unchanged: yes (100 files, md5 match, nothing added)
+
+$ Rscript tools/event_prep/us_bi1_stand_ic.R <tmp>/c <tmp>/c/   (trailing slash)
+Error: out_dir must not be ic_dir
+Execution halted
+exit=1
+ic_dir unchanged: yes (100 files, md5 match, nothing added)
+
+$ Rscript tools/event_prep/us_bi1_stand_ic.R d ./d   (relative, run from <tmp>)
+Error: out_dir must not be ic_dir
+Execution halted
+exit=1
+ic_dir unchanged: yes (100 files, md5 match, nothing added)
+
+$ Rscript tools/event_prep/us_bi1_stand_ic.R e <tmp>/e   (relative ic_dir, absolute out_dir)
+Error: out_dir must not be ic_dir
+Execution halted
+exit=1
+ic_dir unchanged: yes (100 files, md5 match, nothing added)
+
+$ Rscript tools/event_prep/us_bi1_stand_ic.R <tmp>/f <tmp>/f/../f   (via ..)
+Error: out_dir must not be ic_dir
+Execution halted
+exit=1
+ic_dir unchanged: yes (100 files, md5 match, nothing added)
+
+$ Rscript tools/event_prep/us_bi1_stand_ic.R <tmp>/g <tmp>/g_link   (symlink to ic_dir)
+Error: out_dir must not be ic_dir
+Execution halted
+exit=1
+ic_dir unchanged: yes (100 files, md5 match, nothing added)
+
+$ Rscript tools/event_prep/us_bi1_stand_ic.R <tmp>/h_link <tmp>/h   (symlinked ic_dir, real out_dir)
+Error: out_dir must not be ic_dir
+Execution halted
+exit=1
+ic_dir unchanged: yes (100 files, md5 match, nothing added)
+
+== control: a different out_dir next to ic_dir still works ==
+$ Rscript tools/event_prep/us_bi1_stand_ic.R <tmp>/k <tmp>/k/../k_out   (sibling via ..)
+wrote 100 files and stand_params.csv to <tmp>/k/../k_out
+      parameter    value
+ coarseRootFrac 0.660793
+   fineRootFrac 0.220264
+exit=0
+ic_dir unchanged: yes (100 files, md5 match, nothing added)
+files in k_out: 101
