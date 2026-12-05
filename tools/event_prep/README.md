@@ -198,8 +198,8 @@ each, the stand starts with 18 g C/m2 in each root pool. The fractions have to b
 run's SIPNET parameters are set, which this repository does not control yet: `magic-ensemble`
 replaces `<model>` from the workflow manifest, so a `<default.param>` in `runs/template.xml` would
 be dropped (top-level README, Known gaps). The files also carry the root pools, as
-`coarse_root_carbon_content` and `fine_root_carbon_content`, to record the stand. `AbvGrndWood` is the whole stubble, 0.060, because
-the v0.4 files count it as wood plus leaf.
+`coarse_root_carbon_content` and `fine_root_carbon_content`, to record the stand.
+`AbvGrndWood` is the whole stubble, 0.060, because the v0.4 files count it as wood plus leaf.
 
 The leaf may not reach SIPNET either. `write.config.SIPNET` sets `laiInit` to 0 when `fracLeafFall`
 is above 0.5 and the start day is outside `leafOnDay` to `leafOffDay`. With the stock file's 1,
