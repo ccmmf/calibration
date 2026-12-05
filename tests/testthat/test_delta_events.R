@@ -38,13 +38,10 @@ test_that("every Delta event says where it came from and stays in its run window
   }
 })
 
-test_that("US-Bi1 is one alfalfa stand: a single planting and 39 cuttings that leave it alive", {
+test_that("US-Bi1 is one alfalfa stand: no planting and 39 cuttings that leave it alive", {
   ev <- read_events("us_bi1")$events
-  expect_equal(dates(of_type(ev, "planting")), "2017-01-01")
-  # an assumed date with the monitoring product's leaf C: the weaker part makes it imputed
-  expect_equal(field(of_type(ev, "planting"), "provenance_class"), "imputed")
-  # backfilled leaf C is a median, not a mean
-  expect_match(field(of_type(ev, "planting"), "prior_filled"), "^leaf_c_kg_m2<-median of")
+  # the stand is in the initial condition (us_bi1_stand_ic.R); a planting would add a seedling to it
+  expect_length(of_type(ev, "planting"), 0L)
   cuts <- read.csv(file.path(root, "tools", "event_prep", "us_bi1_cuttings.csv"), colClasses = "character")
   # every date says what it is read from
   expect_equal(names(cuts), c("date", "basis", "note"))
@@ -64,14 +61,61 @@ test_that("US-Bi1 is one alfalfa stand: a single planting and 39 cuttings that l
 
   ln <- sipnet_lines("us_bi1")
   expect_true(all(vapply(lines_of(ln, "irrig"), function(l) l$values[2], 0) == 1))
-  plant <- lines_of(ln, "plant")
-  expect_length(plant, 1L)
-  expect_equal(c(plant[[1]]$year, plant[[1]]$doy), c(2017L, 1L))
+  expect_length(lines_of(ln, "plant"), 0L)
   harv <- lines_of(ln, "harv")
   expect_length(harv, 39L)
   for (h in harv) expect_equal(h$values, c(0.85, 0, 0, 0))
   # nothing goes to litter: a non-zero third or fourth field would end the stand
   expect_false(any(vapply(harv, function(h) any(h$values[3:4] != 0), TRUE)))
+})
+
+test_that("us_bi1_stand_ic.R puts the stand in every member and SIPNET starts it with the right pools", {
+  skip_if_not_installed("ncdf4")
+  ic <- withr::local_tempdir()
+  out <- withr::local_tempdir()
+  # bare annual crop members, as calval_sa_inputs v0.4 has them, each with its own soil
+  for (m in 1:100) {
+    time <- ncdf4::ncdim_def("time", "days since 2017-01-01", 0)
+    vars <- lapply(c("LAI", "AbvGrndWood", "leaf_carbon_content", "wood_carbon_content",
+                     "soil_organic_carbon_content"), ncdf4::ncvar_def, units = "", dim = list(time))
+    nc <- ncdf4::nc_create(file.path(ic, sprintf("IC_site_US-Bi1_%d.nc", m)), vars)
+    for (v in vars) ncdf4::ncvar_put(nc, v, if (v$name == "soil_organic_carbon_content") m else 0)
+    ncdf4::nc_close(nc)
+  }
+  status <- system2(file.path(R.home("bin"), "Rscript"),
+                    c(file.path(root, "tools", "event_prep", "us_bi1_stand_ic.R"), ic, out),
+                    stdout = FALSE, stderr = FALSE)
+  expect_equal(status, 0L)
+  read_nc <- function(f) {
+    nc <- ncdf4::nc_open(f)
+    on.exit(ncdf4::nc_close(nc))
+    vapply(names(nc$var), function(v) as.numeric(ncdf4::ncvar_get(nc, v)), 0)
+  }
+  got <- lapply(file.path(out, sprintf("IC_site_US-Bi1_%d.nc", 1:100)), read_nc)
+  for (m in 1:100) {
+    expect_equal(got[[m]][c("leaf_carbon_content", "wood_carbon_content", "AbvGrndWood",
+                            "coarse_root_carbon_content", "fine_root_carbon_content")],
+                 c(leaf_carbon_content = 0.006, wood_carbon_content = 0.054, AbvGrndWood = 0.06,
+                   coarse_root_carbon_content = 0.3, fine_root_carbon_content = 0.1),
+                 tolerance = 1e-6)  # the variables are single precision
+    expect_equal(got[[m]][["soil_organic_carbon_content"]], m)
+  }
+  # the input is left as it was
+  expect_equal(read_nc(file.path(ic, "IC_site_US-Bi1_1.nc"))[["wood_carbon_content"]], 0)
+  # write.configs.SIPNET: plantWoodInit = wood / (1 - fineRootFrac - coarseRootFrac), and SIPNET
+  # splits it at the start into wood, coarse root and fine root by the same fractions
+  p <- read.csv(file.path(out, "stand_params.csv"))
+  frac <- setNames(p$value, p$parameter)
+  plant_wood <- 1000 * 0.054 / (1 - frac[["fineRootFrac"]] - frac[["coarseRootFrac"]])
+  expect_equal(plant_wood * c(frac[["coarseRootFrac"]], frac[["fineRootFrac"]]), c(300, 100), tolerance = 1e-4)
+  # a member that already has a plant is not this input, so the script stops
+  nc <- ncdf4::nc_open(file.path(ic, "IC_site_US-Bi1_7.nc"), write = TRUE)
+  ncdf4::ncvar_put(nc, "wood_carbon_content", 0.2)
+  ncdf4::nc_close(nc)
+  status <- suppressWarnings(system2(file.path(R.home("bin"), "Rscript"),
+                    c(file.path(root, "tools", "event_prep", "us_bi1_stand_ic.R"), ic, withr::local_tempdir()),
+                    stdout = FALSE, stderr = FALSE))
+  expect_false(identical(status, 0L))
 })
 
 test_that("US-Bi2 has one corn cycle a year with 118 kg N/ha of UAN at planting", {

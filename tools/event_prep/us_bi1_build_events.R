@@ -5,15 +5,15 @@
 # usage: us_bi1_build_events.R <managements.csv> <out.json> [member]
 #   managements.csv: cal-val-data data/managements.csv (develop), the site record
 #   member: the monitoring product's irrigation member, irr_ens_NNN (1 by default)
-# Reads $CCMMF_WORK/us_bi1_events/own_planting.csv and own_irrigation.csv (extract_parcel_csvs.R
-# us_bi1 328163) and us_bi1_cuttings.csv next to this script.
+# Reads $CCMMF_WORK/us_bi1_events/own_irrigation.csv (extract_parcel_csvs.R us_bi1 328163) and
+# us_bi1_cuttings.csv next to this script.
 #
 # The monitoring product plants P1 every spring and harvests it once a year with only
 # frac_above_removed (0.75), which write.events.SIPNET completes as 0.75 0 0.25 1: the stand
 # is killed and replanted every year. The field was one stand that had been in alfalfa about
 # three years when the tower went in on 2016-08-12 (Paw U et al. 2018), cut about six times a
-# year (delta-harvest-0010). So: one planting at the start of the run and cuttings that leave
-# the stubble and roots alive.
+# year (delta-harvest-0010). So: no planting, since the stand is already there at the start in
+# the initial condition (us_bi1_stand_ic.R), and cuttings that leave the stubble and roots alive.
 
 script_file <- gsub("~+~", " ", sub("^--file=", "", grep("^--file=", commandArgs(trailingOnly = FALSE), value = TRUE)),
                     fixed = TRUE)
@@ -30,7 +30,6 @@ RUN_START <- "2017-01-01"; RUN_END <- "2023-12-31"
 CUT <- harvest_fractions(above_removed = 0.85, below_removed = 0, above_to_litter = 0, below_to_litter = 0)
 CUT_NOTE <- paste("Alfalfa cutting: the shared harvest lookup's P1 share (0.85) removed, the stubble and",
                   "roots left alive so the stand regrows.")
-STAND_SOURCE <- "Paw U et al. 2018, Field Campaign Report, Appendix B, p. B-SI-8"
 WANG <- "Wang 2024, UC Berkeley PhD dissertation, Fig. 3.1 (US-Bi1 tower NDVI)"
 HEMES <- "10.1016/j.agrformet.2019.01.017 (Hemes et al. 2019), Fig. S2 (daily NEE)"
 BADM <- "10.17190/AMF/1480317 (AmeriFlux US-Bi1 BADM); cal-val-data delta-harvest-0012"
@@ -44,27 +43,13 @@ stopifnot(rec["delta-harvest-0012", "sites.name"] == SITE,
           grepl("six cuttings per year", rec["delta-harvest-0010", "notes"]),
           rec["delta-grazing-0002", "reported_material"] == "sheep grazing")
 
-## ------------------------------------------------------------- planting
-# One planting on the first day of the run. It sets the stand's state at the start rather than
-# recording an operation: the stand went in about 2013, so its roots here are seedling scale and
-# 2017 behaves as spin-up. Starting from an initial condition with a plant instead is open
-# (organization#298).
-plant <- parcel_csv(LABEL, "planting")
-p1 <- plant[plant$code == CROP & plant$season == 2, ]
-leaf <- first_available(list("the parcel's monitoring P1 plantings" = as.numeric(p1$C_LEAF)))
-if (is.null(leaf)) stop("no P1 plantings for parcel ", PARCEL, " in the monitoring product")
-events <- list(set_provenance(list(
-  event_type = "planting", date = RUN_START, crop_code = CROP, crop_display = "Alfalfa",
-  leaf_c_kg_m2 = round(median(leaf$value), 8),
-  prior_filled = sprintf("leaf_c_kg_m2<-median of %s (%d, planting v1.0)", leaf$from, leaf$n)),
-  "imputed", source = paste0(STAND_SOURCE, "; monitoring_product:planting/v1.0"),
-  note = paste(
-    "Sets the state of the alfalfa stand at the start of the run; it is not a planting operation.",
-    "The field had been in alfalfa about three years when the tower went in on 2016-08-12",
-    sprintf("(%s), so the stand dates from about 2013 and is kept for the whole run:", STAND_SOURCE),
-    "the monitoring product's yearly P1 plantings are not used. The roots start at seedling scale,",
-    "so 2017 behaves as spin-up. The date is assumed; leaf C is the median, less swayed by one odd year than a mean, of",
-    sprintf("%s (%d, 2018-2023), the weaker part, so the event is imputed.", leaf$from, leaf$n))))
+## ------------------------------------------------------------- the stand
+# No planting. The stand went in about 2013 (Paw U et al. 2018, Field Campaign Report, Appendix B,
+# p. B-SI-8), so the run starts with a three year old stand, crowns and roots included, and the
+# initial condition carries it (us_bi1_stand_ic.R; decided 2026-12-03 on calibration#19). A
+# planting cannot: write.events.SIPNET builds every pool of a planting from its leaf C, which gives
+# seedling roots, and a planting here would add that seedling on top of the stand.
+events <- list()
 
 ## ------------------------------------------------------------- cuttings
 cuts <- read.csv(file.path(here, "us_bi1_cuttings.csv"), colClasses = "character")
@@ -114,7 +99,8 @@ write_events(SITE, list(
   parcel_id = PARCEL, crop = CROP, irrigation_member = args$irrigation_member,
   generator = "tools/event_prep/us_bi1_build_events.R",
   note = paste(
-    "One alfalfa stand for the whole run: a planting on the first day sets its state, and the",
+    "One alfalfa stand for the whole run. It is already there at the start, carried by the initial",
+    "condition (tools/event_prep/us_bi1_stand_ic.R), so there is no planting, and the",
     sprintf("%d cuttings each remove 0.85 of the shoots and leave the stubble and roots alive.", nrow(cuts)),
     "Cutting dates are read from the tower NDVI (Wang 2024 Fig. 3.1) and daily NEE (Hemes et al.",
     "2019 Fig. S2), except the recorded 2020-06-04 mowing. No tillage and no fertilization: the",

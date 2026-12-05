@@ -6,20 +6,9 @@
   "crop": "P1",
   "irrigation_member": "irr_ens_001",
   "generator": "tools/event_prep/us_bi1_build_events.R",
-  "note": "One alfalfa stand for the whole run: a planting on the first day sets its state, and the 39 cuttings each remove 0.85 of the shoots and leave the stubble and roots alive. Cutting dates are read from the tower NDVI (Wang 2024 Fig. 3.1) and daily NEE (Hemes et al. 2019 Fig. S2), except the recorded 2020-06-04 mowing. No tillage and no fertilization: the stand is not tilled and the site record gives no fertilizer. Winter sheep grazing (delta-grazing-0002) is left out: the record has no dates or stocking and SIPNET has no grazing event. Irrigation is on the monitoring product's days and amounts, as soil irrigation, since the site record has the water coming from the ditches. See tools/event_prep/README.md."
+  "note": "One alfalfa stand for the whole run. It is already there at the start, carried by the initial condition (tools/event_prep/us_bi1_stand_ic.R), so there is no planting, and the 39 cuttings each remove 0.85 of the shoots and leave the stubble and roots alive. Cutting dates are read from the tower NDVI (Wang 2024 Fig. 3.1) and daily NEE (Hemes et al. 2019 Fig. S2), except the recorded 2020-06-04 mowing. No tillage and no fertilization: the stand is not tilled and the site record gives no fertilizer. Winter sheep grazing (delta-grazing-0002) is left out: the record has no dates or stocking and SIPNET has no grazing event. Irrigation is on the monitoring product's days and amounts, as soil irrigation, since the site record has the water coming from the ditches. See tools/event_prep/README.md."
  },
  "events": [
-  {
-   "event_type": "planting",
-   "date": "2017-01-01",
-   "crop_code": "P1",
-   "crop_display": "Alfalfa",
-   "leaf_c_kg_m2": 0.00896323,
-   "prior_filled": "leaf_c_kg_m2<-median of the parcel's monitoring P1 plantings (6, planting v1.0)",
-   "source": "Paw U et al. 2018, Field Campaign Report, Appendix B, p. B-SI-8; monitoring_product:planting/v1.0",
-   "provenance_class": "imputed",
-   "provenance_note": "Sets the state of the alfalfa stand at the start of the run; it is not a planting operation. The field had been in alfalfa about three years when the tower went in on 2016-08-12 (Paw U et al. 2018, Field Campaign Report, Appendix B, p. B-SI-8), so the stand dates from about 2013 and is kept for the whole run: the monitoring product's yearly P1 plantings are not used. The roots start at seedling scale, so 2017 behaves as spin-up. The date is assumed; leaf C is the median, less swayed by one odd year than a mean, of the parcel's monitoring P1 plantings (6, 2018-2023), the weaker part, so the event is imputed."
-  },
   {
    "event_type": "harvest",
    "date": "2017-04-23",

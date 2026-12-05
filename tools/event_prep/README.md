@@ -8,7 +8,8 @@ derivation is reviewable and re-runnable; previously the files named a generator
 |---|---|---|
 | `pull_inputs.sh` | local copy of the monitoring product | CCMMF S3 (`s3://carb/management/`) |
 | `extract_parcel_csvs.R` | per-parcel `own_*.csv` | the pulled statewide products |
-| `us_bi1_build_events.R` | `runs/us_bi1/events.json` | `cal-val-data` managements (the site record), `us_bi1_cuttings.csv`, monitoring planting v1.0 and irrigation v1.1 |
+| `us_bi1_build_events.R` | `runs/us_bi1/events.json` | `cal-val-data` managements (the site record), `us_bi1_cuttings.csv`, monitoring irrigation v1.1 |
+| `us_bi1_stand_ic.R` | the US-Bi1 initial condition with the alfalfa stand in it, and `stand_params.csv` | the US-Bi1 IC files (calval_sa_inputs v0.4 `US-Bi1/IC`), Cela et al. 2013, cal-val-data Russell Ranch alfalfa yields |
 | `us_bi2_build_events.R` | `runs/us_bi2/events.json` | `cal-val-data` managements (the site record), Anthony and Silver 2021, monitoring planting and harvest v5.0 and irrigation v1.1 |
 | `us_twt_build_events.R` | `runs/us_twt/events.json`, 2010-2023 | `cal-val-data` managements (Knox et al. 2016), `us_twt_wtd_water_dates.csv`, monitoring planting and harvest v1.0, irrigation v1.1, fertilization v1.0 |
 | `delta_inputs.R` | no file: the paths, product readers and writer the three Delta builders share | |
@@ -32,6 +33,7 @@ Rscript tools/event_prep/extract_parcel_csvs.R us_twt 590073
 Rscript tools/event_prep/us_bi1_build_events.R $MG runs/us_bi1/events.json
 Rscript tools/event_prep/us_bi2_build_events.R $MG runs/us_bi2/events.json
 Rscript tools/event_prep/us_twt_build_events.R $MG runs/us_twt/events.json
+Rscript tools/event_prep/us_bi1_stand_ic.R <US-Bi1/IC> <outdir>                # the US-Bi1 stand, below
 Rscript tools/event_prep/write_events_in.R runs/us_twt/events.json <outdir>   # events.in for SIPNET
 ```
 
@@ -106,7 +108,7 @@ How the generators here follow it:
 | generator | step 1 | step 2 | step 3 |
 |---|---|---|---|
 | `russell_split_phases.R` | the Century package: `plot_system.csv` for missing plantings and harvests (the 1993 sudangrass uniformity crop included), its corn and tomato hand harvest samples for those crops' harvest fractions (the tomato's green fruit left in the field), the cutting and cover crop samples, the package's per-system medians for dates it does not give, its records for fertilization gaps, single applications missing from a season that has others (copied within the treatments that share synthetic N management) and 2014 fertilization, its logged herbicide incorporation passes, and its metadata for the irrigation method (furrow flood) and the 1993 and 2012 hay cuts; Tautges et al. 2019 for the corn and wheat N rates where the log has none, the wheat irrigation of every irrigated system, every corn and tomato season's irrigation amount (its "mm" read as inches), the organic 2008 sudangrass compost year the package lacks (annual compost; the nearest recorded year is copied), the tillage operations, the month of the wheat straw disking and the four fallow diskings of the wheat-fallow systems. Its fixes to package records are rows in `russell_source_corrections.csv`, with the evidence (see `runs/russell_ranch/events_treatments/README.md`) | the monitoring product within 25 km of Russell Ranch: tillage timing and intensity (`russell_monitoring_tillage.R`; it shows one pass in most gaps after a wheat harvest, two in 9 of 722, so the fallow diskings take only its intensity, and their even spacing through the fallow is an assumption); the irrigated corn and tomato seasons as a lower bound that rules out reading the paper's irrigation as centimetres, and their median last irrigation before harvest, which ends the corn and tomato schedule (it starts at planting); the sudangrass (F16) and alfalfa (P1) irrigation, which the paper does not give (`russell_monitoring_irrigation.R`); the shared harvest lookup the monitoring harvest product carries, for wheat, alfalfa and hay (`russell_harvest_lookup.csv`) | planting amounts: the generator's priors (ccmmf/scenarios `data/management_priors.yaml`, a processing tomato baseline from the UC Davis Cost Study 2023), a filled planting taking their median in its phase, as agreed on calibration#10; the monitoring planting medians near the site are close (0.0038 to 0.0053 kg C/m2 leaf C against 0.0034) |
-| `us_bi1_build_events.R` | the stand's age (Paw U et al. 2018), so one stand for the run; the recorded 2020-06-04 mowing; about six cuttings a year (`delta-harvest-0010`); cutting dates read from the tower NDVI (Wang 2024 Fig. 3.1) and daily NEE (Hemes et al. 2019 Fig. S2) | the planting leaf C (median of the parcel's P1 plantings); the irrigation days and amounts, written as soil irrigation because the site record has the water coming from the ditches; the shared harvest lookup's P1 share for the cuttings, with nothing sent to litter (calibration#10) | |
+| `us_bi1_build_events.R` | the stand's age (Paw U et al. 2018), so one stand for the run, already there at the start (`us_bi1_stand_ic.R`); the recorded 2020-06-04 mowing; about six cuttings a year (`delta-harvest-0010`); cutting dates read from the tower NDVI (Wang 2024 Fig. 3.1) and daily NEE (Hemes et al. 2019 Fig. S2) | the irrigation days and amounts, written as soil irrigation because the site record has the water coming from the ditches; the shared harvest lookup's P1 share for the cuttings, with nothing sent to litter (calibration#10) | |
 | `us_bi2_build_events.R` | the site record: corn every year, UAN 118 kg N/ha once at planting, the 2019-09-11 harvest, silage, the dated winter flood windows; the 2019 and 2020 planting and fertilization days from Anthony and Silver 2021 Fig. 2 | the parcel's v5.0 planting and harvest days and planting leaf C where the record gives none; its 2021 and 2022 irrigation (v1.1); the US-Twt flood rule (69 mm every 7 d) that holds each winter flood; the shared harvest lookup's hay row for silage | |
 | `us_twt_build_events.R` | Knox et al. 2016 for 2010-2015 and their medians for 2016; its rice harvest practice (straw left) and 2013-2015 fertilizer regime, carried into the 2017-2023 rice years; its disking and ring rolling, placed before every planting; the AmeriFlux WTD flood onsets and drains, 2010 to March 2017 | 2017-2023 dates for parcel 590073, and the 2022 grain crop as the product has it; the flood rate and interval (69 mm every 7 d) that holds each WTD flood; leaf C at the Knox plantings | |
 
@@ -115,7 +117,7 @@ definition (there, the monitoring product for the field and season counts as `pu
 
 - A value from the monitoring product is `imputed` where the site record has the operation but
   not its date or amount (US-Bi2 planting and harvest days and its 2021 and 2022 irrigation, leaf C
-  at the US-Bi1, US-Bi2 and Knox plantings, US-Bi1 irrigation), and `published` only where no site
+  at the US-Bi2 and Knox plantings, US-Bi1 irrigation), and `published` only where no site
   record covers the season (US-Twt 2017-2023).
 - A date read from a figure is `derived` when it dates an operation the record has (the UAN
   application on the fertilization line of Anthony and Silver 2021 Fig. 2, the US-Twt flood
@@ -136,11 +138,10 @@ Harvests carry `harvest_lookup_row` and `harvest_fraction_note` for the fraction
 What each file rests on, event by event. Counts are the committed files, built from
 cal-val-data develop 8f88e95 and member 1 of the monitoring product.
 
-### US-Bi1, Bouldin alfalfa, parcel 328163, 2017-2023 (58 events)
+### US-Bi1, Bouldin alfalfa, parcel 328163, 2017-2023 (57 events)
 
 | events | what | class |
 |---|---|---|
-| 1 planting | 2017-01-01, P1, leaf C 0.00896323 kg C/m2, the median of the parcel's 6 P1 plantings in the monitoring product (planting v1.0, 2018-2023; the parcel's seventh planting, 2016, is F16). It sets the state of a stand that went in about 2013 (in alfalfa about three years when the tower went in on 2016-08-12; Paw U et al. 2018, Field Campaign Report, Appendix B, p. B-SI-8) and is not an operation: the roots start at seedling scale, so 2017 behaves as spin-up. Starting instead from an initial condition with a plant is still open. The date is assumed; leaf C from the monitoring product is the weaker part, so the event is imputed | imputed |
 | 39 cuttings | `us_bi1_cuttings.csv`, 6 a year and 3 in 2022, each `harvest_fractions(0.85, 0, 0, 0)`. 36 dated from the tower NDVI cycles in Wang 2024 (UC Berkeley PhD dissertation) Fig. 3.1, p. 52, to within about 3 to 5 days; 2017-04-23 and 2017-05-22 from the daily NEE in Hemes et al. 2019 Fig. S2a (accepted manuscript p. 45), which the NDVI record (from 2017-06-05) does not cover; 2020-06-04 recorded ("Mowed five days ago, baling today" on 2020-06-09, AmeriFlux BADM, `delta-harvest-0012`). The table's `note` column gives, for each date, the figure, panel and feature it is read from and how it was checked | 38 imputed, 1 assumed (2020-06-04) |
 | 18 irrigation | the monitoring product's days and amounts (irrigation v1.1, `irr_ens_001`), 142.86 mm each, written as soil irrigation (method 1). The site record has the field irrigated mainly below the surface from the adjacent ditches, with sporadic flash floods (`delta-irrigation-0008`, `0009`), and no dates or amounts, so the product's method, canopy, is not used | imputed |
 
@@ -156,10 +157,45 @@ re-digitized; the two Hemes dates were rechecked by digitizing Fig. S2a.
 
 Removed: the old file's 7 P1 plantings and 7 harvests (the product's six, 2018-2023, and a 2017
 fill), which kept only the removed share (0.75) and so reached SIPNET as `harv 0.75 0 0.25 1`,
-killing the stand every year. Not written:
+killing the stand every year; and the 2017-01-01 planting that replaced them (leaf C 0.00896323
+kg C/m2, the median of the parcel's 6 P1 plantings), whose roots started at seedling scale, since
+`write.events.SIPNET` builds every pool of a planting from its leaf C. Not written:
 tillage (none), fertilization (none in the site record; the fertilization product's organic
 amendments on P1 in some members, such as `ens_002` on 2020-11-15, are not used) and the winter
 sheep grazing (`delta-grazing-0002`: no dates or stocking, and SIPNET has no grazing event).
+
+**The stand.** The field had been in alfalfa about three years when the tower went in on
+2016-08-12 (Paw U et al. 2018, Field Campaign Report, Appendix B, p. B-SI-8), so the run starts on
+2017-01-01 with that stand, crowns and roots included, carried by the initial condition rather than
+a planting (decided 2026-12-03 on calibration#19). `us_bi1_stand_ic.R` writes the same plant pools
+into each of the 100 members of the US-Bi1 initial condition (calval_sa_inputs v0.4 `US-Bi1/IC`)
+and leaves their soil C, soil N and soil moisture as they are:
+
+| pool | kg C/m2 | basis |
+|---|---|---|
+| coarse root | 0.300 | crowns and taproots: Cela et al. 2013 Table 1, taproot plus crown biomass at 0-30 cm (lateral roots left out) times its C content in the four three year old irrigated fields: 102, 245, 362 and 422 g C/m2, median 304 |
+| fine root | 0.100 | the roots split 75% coarse and 25% fine |
+| wood (stem) | 0.054 | standing stubble after a cut, 90% of it: the median Russell Ranch alfalfa cut, 3699 kg dry matter/ha (cal-val-data, 78 `alfalfa_dry_yield_kg_ha` records), with 74.4% of the shoots removed, leaves 1.27 Mg/ha, about 60 g C/m2 |
+| leaf | 0.006 | the other 10% of the stubble; LAI 0.265 with the alfalfa prior's median SLA (21.2 m2/kg) and 48% C |
+
+Crowns and taproots go in coarse root, not wood, because a SIPNET harvest takes its aboveground
+fraction from leaf and wood together, so crowns in wood would lose 85% at every cutting. The
+total below ground, 0.4 kg C/m2, is of the same order as in Rains et al. 1981 (Proc. 11th
+California Alfalfa Symposium, pp. 44-48), whose three year old Davis stand had perennial
+structures above 6000 kg/ha, about 0.28 kg C/m2. Nothing checks the leaf: MODIS LAI for the
+parcel covers only July 2016, at full canopy.
+
+`write.configs.SIPNET` reads wood, leaf and LAI from the initial condition but not the root pools.
+It sets `plantWoodInit` to wood / (1 - `fineRootFrac` - `coarseRootFrac`), with both fractions from
+the parameter file, and SIPNET uses them only to split `plantWoodInit` at the start. **A US-Bi1 run
+must therefore set `coarseRootFrac` 0.660793 and `fineRootFrac` 0.220264** (written to
+`stand_params.csv` next to the files), which give `plantWoodInit` 454 g C/m2: 54 wood, 300 coarse
+root and 100 fine root. With the template's 0.2 each, the stand starts with 18 g C/m2 in each root
+pool. The files also carry the root pools, as `coarse_root_carbon_content` and
+`fine_root_carbon_content`, to record the stand.
+
+Open: the stubble assumes 74.4% of the shoots removed at a cut, while the cuttings here remove the
+shared lookup's 0.85.
 
 ### US-Bi2, Bouldin corn, parcel 565118, 2016-2023 (101 events)
 
@@ -231,9 +267,8 @@ through that tillage: it has to end a segment before the tillage or accept the o
 | 137 monitoring irrigation | the product's irrigation v1.1 (`irr_ens_001`), 2017-2023: 129 flood events, written as soil irrigation, and 8 canopy events of 157.44 mm. The four in July to October 2017 fall inside the rice season planted 2017-05-20 (the fill) and harvested 2017-11-14, and rice here is grown flooded, so they are read as flood and written as soil irrigation; the four in 2022, when the product has G2, stay canopy | 133 published, 4 assumed (2017) |
 | 28 tillage | Knox's disking (`delta-tillage-0001`, tillage_eff 0.5) and ring rolling (`delta-tillage-0002`, 0.2) at 21 and 7 d before every planting, the monitoring years included (decided 2026-08-29, literature first). Ring rolling in 2017-2023 cited `delta-tillage-0001` before. In 2010-2015 Knox reports the operations and only the offsets are assumed; in 2016-2023 the practice is carried from Knox 2010-2015 into years no site record covers and dated from that year's imputed or monitoring planting, carried because Knox describe it as the usual practice (decided 2026-12-03, below) | 12 assumed (2010-2015), 16 imputed (2016-2023) |
 
-Leaf C changed in two places when the means became medians (a median, less swayed by one odd year
-than a mean, for values backfilled from the monitoring product): the US-Bi1 planting from 0.00994096 to
-0.00896323 kg C/m2 and the US-Twt 2017 fill from 0.02618692 to 0.02455947 kg C/m2. The flood rule
+Leaf C backfilled from the monitoring product is a median, less swayed by one odd year than a
+mean: the US-Twt 2017 fill is 0.02455947 kg C/m2, where the mean gave 0.02618692. The flood rule
 moved to the median too: 69.46 mm, which rounds to
 69 mm where the mean (69.65 mm) gave 70, so every rule flood event at US-Twt and US-Bi2 is 69 mm.
 
@@ -264,7 +299,8 @@ Knox's pattern is carried forward instead, as decided then, 2022 included, altho
 has a G2 grain crop that year and Knox describes only rice. 2016-2023 carry Knox's disking and
 ring rolling before every planting, 2022 included (16 events), not the detections (decided
 2026-12-03 on calibration#19): Knox describe them as the usual practice, so the missing years
-take it. Open: whether 2022, a grain year in the product, should keep them.
+take it. 2022 keeps them although the product has wheat (G2) that year: a wheat seedbed is also
+disked and rolled, so the one rule holds every year.
 
 ## Notes
 
