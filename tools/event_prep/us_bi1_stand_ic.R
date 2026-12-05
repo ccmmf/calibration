@@ -19,12 +19,13 @@
 #   coarse root 0.300  crowns and taproots: the median of the four three year old fields in Cela
 #                      et al. 2013 Table 1 (taproot plus crown biomass x its C, 0-30 cm, lateral
 #                      roots left out): 102, 245, 362 and 422 g C m-2, median 304
-#   fine root   0.100  the roots split 75% coarse and 25% fine (2026-12-03 call)
+#   fine root   0.100  the roots split 75% coarse and 25% fine (decided 2026-12-03 on
+#                      calibration#19)
 #   shoots      0.060  standing stubble after a cut: the median Russell Ranch alfalfa cut, 3699 kg
 #                      dry matter/ha (cal-val-data, 78 records), with 74.4% of the shoots removed,
-#                      leaves 1.27 Mg/ha, about 60 g C m-2 (2026-12-03 call)
-#   of which 90% stem (wood) and 10% leaf (2026-12-03 call). AbvGrndWood is the whole 0.060,
-#   since the v0.4 IC files count it as wood plus leaf.
+#                      leaves 1.27 Mg/ha, about 60 g C m-2 (decided 2026-12-03 on calibration#19)
+#   of which 90% stem (wood) and 10% leaf (decided 2026-12-03 on calibration#19). AbvGrndWood is
+#   the whole 0.060, since the v0.4 IC files count it as wood plus leaf.
 #
 # PEcAn's write.configs.SIPNET reads aboveground wood, leaf and LAI from these files but not the
 # roots: it sets plantWoodInit = wood / (1 - fineRootFrac - coarseRootFrac) with both fractions

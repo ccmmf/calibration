@@ -175,9 +175,9 @@ their soil C, soil N and soil moisture as they were:
 | pool | kg C/m2 | basis |
 |---|---|---|
 | coarse root | 0.300 | crowns and taproots: Cela et al. 2013 Table 1, taproot plus crown biomass at 0-30 cm (lateral roots left out) times its C content in the four three year old irrigated fields: 102, 245, 362 and 422 g C/m2, median 304 |
-| fine root | 0.100 | the roots split 75% coarse and 25% fine |
-| wood (stem) | 0.054 | standing stubble after a cut, 90% of it: the median Russell Ranch alfalfa cut, 3699 kg dry matter/ha (cal-val-data, 78 `alfalfa_dry_yield_kg_ha` records), with 74.4% of the shoots removed, leaves 1.27 Mg/ha, about 60 g C/m2 |
-| leaf | 0.006 | the other 10% of the stubble; LAI 0.265 with the alfalfa prior's median SLA (21.2 m2/kg) and 48% C |
+| fine root | 0.100 | the roots split 75% coarse and 25% fine, decided 2026-12-03 on calibration#19 |
+| wood (stem) | 0.054 | standing stubble after a cut, 90% of it, decided 2026-12-03 on calibration#19: the median Russell Ranch alfalfa cut, 3699 kg dry matter/ha (cal-val-data, 78 `alfalfa_dry_yield_kg_ha` records), with 74.4% of the shoots removed, leaves 1.27 Mg/ha, about 60 g C/m2 |
+| leaf | 0.006 | the other 10% of the stubble, decided 2026-12-03 on calibration#19; LAI 0.265 with the alfalfa prior's median SLA (21.2 m2/kg) and 48% C |
 
 Crowns and taproots go in coarse root, not wood, because a SIPNET harvest takes its aboveground
 fraction from leaf and wood together, so crowns in wood would lose 85% at every cutting. The
@@ -354,13 +354,14 @@ scripts:
 | prefix | what | latest | relation to event_prep |
 |---|---|---|---|
 | `management/<product>/vN.M` | upstream monitoring product | per product: planting, harvest, tillage and irrigation `v5.0`, fertilization `v2.0` | **input** -- what `pull_inputs.sh` reads |
-| `calval_sa_inputs/vN.M` | staged IC / met / events for the SA runs | **`v0.3`** (2026-08-20) | **output** -- where the results get published |
+| `calval_sa_inputs/vN.M` | staged IC / met / events for the SA runs | **`v0.4`** (generated 2026-10-22, updated in place 2026-11-30) | **output** -- where the results get published |
 
-So `v0.3` is the latest *staged run inputs*, not a monitoring product version, and it is
+So `v0.4` is the latest *staged run inputs*, not a monitoring product version, and it is
 downstream of everything here: `management/` -> these scripts -> `runs/*/events.json` ->
-`calval_sa_inputs/v0.3/<site>/`. Bumping `calval_sa_inputs` does not change what to pull, and
-the product versions below are unrelated to it. The v0.3 README on S3 records the same chain
-under "Event provenance".
+`calval_sa_inputs/v0.4/<site>/`. Bumping `calval_sa_inputs` does not change what to pull, and
+the product versions below are unrelated to it. Its `US-Bi1/IC` was bare at the 2026-11-30
+update (see "The stand" above). The v0.4 README on S3 describes what it holds, including where the
+US-Bi1 stand files are.
 
 See what exists before pulling anything:
 
