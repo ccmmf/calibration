@@ -27,13 +27,15 @@
 #   of which 90% stem (wood) and 10% leaf (decided 2026-12-03 on calibration#19). AbvGrndWood is
 #   the whole 0.060, since the v0.4 IC files count it as wood plus leaf.
 #
-# PEcAn's write.configs.SIPNET reads aboveground wood, leaf and LAI from these files but not the
-# roots: it sets plantWoodInit = wood / (1 - fineRootFrac - coarseRootFrac) with both fractions
-# from the parameter file (0.2 each in the template). SIPNET uses them only to split plantWoodInit
+# PEcAn's write.config.SIPNET takes wood and leaf C from these files (LAI is leaf C times the
+# member's SLA) but not the roots: it sets plantWoodInit = wood / (1 - fineRootFrac -
+# coarseRootFrac) with both fractions from the parameter file (0.2 each in the template). SIPNET uses them only to split plantWoodInit
 # at the start. So the run must also set coarseRootFrac and fineRootFrac to the values written to
 # stand_params.csv; with the template's 0.2 the stand would start with 18 g C m-2 in each root pool.
 # The root pools are still written to the files, as coarse_root_carbon_content and
 # fine_root_carbon_content, so the file records the stand.
+# With the template's fracLeafFall 1, leafOnDay 144 and leafOffDay 285, write.config.SIPNET also
+# sets laiInit to 0 on a 1 January start, so the leaf does not reach SIPNET; the stem and roots do.
 
 args <- commandArgs(trailingOnly = TRUE)
 if (length(args) != 2L) stop("usage: us_bi1_stand_ic.R <ic_dir> <out_dir>")
@@ -53,6 +55,7 @@ files <- list.files(ic_dir, pattern = "^IC_site_US-Bi1_[0-9]+\\.nc$", full.names
 if (length(files) != 100L) stop("expected 100 US-Bi1 IC files in ", ic_dir, ", found ", length(files))
 dir.create(out_dir, showWarnings = FALSE, recursive = TRUE)
 
+frac <- round(c(coarseRootFrac = COARSE, fineRootFrac = FINE) / (WOOD + COARSE + FINE), 6)
 set_vars <- c(AbvGrndWood = SHOOTS, wood_carbon_content = WOOD, leaf_carbon_content = LEAF, LAI = LAI)
 new_vars <- c(coarse_root_carbon_content = COARSE, fine_root_carbon_content = FINE)
 
@@ -70,19 +73,19 @@ for (f in files) {
     nc <- ncdf4::ncvar_add(nc, ncdf4::ncvar_def(v, "kg C m-2", list(time_dim), missval = -999, prec = "double"))
     ncdf4::ncvar_put(nc, v, new_vars[[v]])
   }
-  ncdf4::ncatt_put(nc, 0, "us_bi1_stand", paste(
+  ncdf4::ncatt_put(nc, 0, "us_bi1_stand", sprintf(paste(
     "Alfalfa stand at 2017-01-01 written by calibration tools/event_prep/us_bi1_stand_ic.R:",
-    "coarse root 0.300, fine root 0.100, wood 0.054, leaf 0.006 kg C m-2. Set coarseRootFrac and",
-    "fineRootFrac from stand_params.csv; write.configs.SIPNET does not read the root pools."))
+    "coarse root %.3f, fine root %.3f, wood %.3f, leaf %.3f kg C m-2. write.config.SIPNET does not",
+    "read the root pools, so a run needs coarseRootFrac %.6f and fineRootFrac %.6f."),
+    COARSE, FINE, WOOD, LEAF, frac[["coarseRootFrac"]], frac[["fineRootFrac"]]))
   ncdf4::nc_close(nc)
 }
 
-total <- WOOD + COARSE + FINE
 params <- data.frame(
-  parameter = c("coarseRootFrac", "fineRootFrac"),
-  value = round(c(COARSE, FINE) / total, 6),
+  parameter = names(frac),
+  value = unname(frac),
   note = sprintf("with wood_carbon_content %.3f kg C m-2, gives plantWoodInit %.0f g C m-2 split %.0f wood, %.0f coarse root, %.0f fine root",
-                 WOOD, 1000 * total, 1000 * WOOD, 1000 * COARSE, 1000 * FINE))
+                 WOOD, 1000 * (WOOD + COARSE + FINE), 1000 * WOOD, 1000 * COARSE, 1000 * FINE))
 utils::write.csv(params, file.path(out_dir, "stand_params.csv"), row.names = FALSE)
 message("wrote ", length(files), " files and stand_params.csv to ", out_dir)
 print(params[, 1:2], row.names = FALSE)

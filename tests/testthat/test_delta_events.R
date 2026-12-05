@@ -111,7 +111,7 @@ test_that("us_bi1_stand_ic.R puts the stand in every member and SIPNET starts it
                     c(file.path(root, "tools", "event_prep", "us_bi1_stand_ic.R"), ic, withr::local_tempdir()),
                     stdout = FALSE, stderr = FALSE))
   expect_false(identical(status, 0L))
-  # write.configs.SIPNET takes the pools from prepare_pools and sets plantWoodInit = wood /
+  # write.config.SIPNET takes the pools from prepare_pools and sets plantWoodInit = wood /
   # (1 - fineRootFrac - coarseRootFrac); SIPNET splits it at the start by the same fractions
   skip_if_not_installed("PEcAn.data.land")
   pools <- PEcAn.data.land::prepare_pools(file.path(out, "IC_site_US-Bi1_1.nc"), constants = list(sla = 21.2))
