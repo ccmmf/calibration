@@ -25,7 +25,7 @@ CCMMF_WORK=${CCMMF_WORK:-$CCMMF_ROOT/work}
 # Pinned versions: these are the ones that reproduce the committed runs/*/events.json.
 PLANTING_VERSION=${PLANTING_VERSION:-v1.0}
 HARVEST_VERSION=${HARVEST_VERSION:-v1.0}
-IRRIGATION_VERSION=${IRRIGATION_VERSION:-v1.1}
+IRRIGATION_VERSION=${IRRIGATION_VERSION:-v5.5}   # the Geo release; not on S3, see below
 FERTILIZATION_VERSION=${FERTILIZATION_VERSION:-v1.0}
 # US-Bi2 takes its planting and harvest days from v5.0 (us_bi2_build_events.R), which has 2017.
 US_BI2_VERSION=v5.0   # pinned: us_bi2_build_events.R reads v5.0's schema (parcel_id, crop_code)
@@ -40,8 +40,9 @@ if [ "${1:-}" = "--list" ]; then
   done
   cat <<'EOF'
 
-Pinned by this script: planting v1.0, harvest v1.0, irrigation v1.1,
-fertilization v1.0, and planting and harvest v5.0 for US-Bi2. A newer version is
+Pinned by this script: planting v1.0, harvest v1.0, fertilization v1.0, and
+planting and harvest v5.0 for US-Bi2. Irrigation is v5.5, the Geo release
+(inventory_v5.5), which is not on S3: see the README. A newer version is
 not automatically a drop-in replacement -- fertilization v2.0 changes both the
 event dates and the N speciation. Only move the pin after re-running the
 builders and diffing runs/*/events.json.
@@ -81,6 +82,12 @@ s3 sync "s3://$S3_BUCKET/management/fertilization/$FERTILIZATION_VERSION/" \
 # Shard names are NOMINAL ranges and they overlap; a parcel inside a shard's
 # named range is not necessarily in that shard. Take every shard whose range
 # covers the parcel and let the reader filter.
+if [ "$IRRIGATION_VERSION" = "v5.5" ]; then
+  say "irrigation v5.5 is the Geo release, not on S3: on Geo set"
+  say "  IRRIGATION_DIR=/projectnb/dietzelab/ccmmf/management/inventory_v5.5/irrigation_event_files_v5.5/irrigation_all"
+  say "  before extract_parcel_csvs.R; elsewhere copy the parcels' rows to $MGMT/irrigation/v5.5/"
+  shards=""
+else
 say "irrigation $IRRIGATION_VERSION -> $MGMT/irrigation/$IRRIGATION_VERSION (matching shards only)"
 mkdir -p "$MGMT/irrigation/$IRRIGATION_VERSION"
 shards=$(s3 ls "s3://$S3_BUCKET/management/irrigation/$IRRIGATION_VERSION/" \
@@ -96,6 +103,7 @@ for f in $shards; do
     fi
   done
 done
+fi
 
 echo
 say "done. next: extract_parcel_csvs.R to build the per-parcel CSVs the Delta builders read:"

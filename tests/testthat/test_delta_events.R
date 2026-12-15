@@ -56,7 +56,9 @@ test_that("US-Bi1 is one alfalfa stand: no planting and 39 cuttings that leave i
   expect_length(c(of_type(ev, "tillage"), of_type(ev, "fertilization")), 0L)
   # the water comes up from the ditches, so the product's irrigation goes on as soil, not canopy
   irr <- of_type(ev, "irrigation")
-  expect_length(irr, 18L)
+  # irrigation v5.5, irr_ens_001: 8 to 11 applications a year, about 93 to 129 cm
+  expect_length(irr, 66L)
+  expect_true(all(table(substr(dates(irr), 1, 4)) %in% 8:11))
   expect_true(all(field(irr, "method") == "soil"))
 
   ln <- sipnet_lines("us_bi1")
@@ -156,11 +158,15 @@ test_that("US-Bi2 has one corn cycle a year with 118 kg N/ha of UAN at planting"
   expect_equal(as.vector(table(vapply(lines_of(ln, "plant"), `[[`, 0L, "year"))), rep(1L, 8))
 })
 
-test_that("US-Bi2 gets its water: the product's 2021 and 2022 irrigation and the record's winter floods", {
+test_that("US-Bi2 gets its water: the product's summer irrigation and the record's winter floods", {
   ev <- read_events("us_bi2")$events
   irr <- of_type(ev, "irrigation")
-  product <- Filter(function(e) startsWith(e$source, "monitoring_product:irrigation/v1.1"), irr)
-  expect_equal(dates(product), c("2021-09-08", "2022-10-16"))
+  product <- Filter(function(e) startsWith(e$source, "monitoring_product:irrigation/v5.5"), irr)
+  # irrigation v5.5 waters the corn three or four times every year, as given (canopy)
+  per_year <- table(substr(dates(product), 1, 4))
+  expect_equal(names(per_year), as.character(2016:2023))
+  expect_true(all(per_year %in% 3:4))
+  expect_true(all(field(product, "method") == "canopy"))
   floods <- Filter(function(e) startsWith(e$source, "calval:managements/delta-flooding-"), irr)
   expect_equal(length(product) + length(floods), length(irr))
   expect_true(all(field(irr, "provenance_class") == "imputed"))
@@ -177,12 +183,15 @@ test_that("US-Bi2 gets its water: the product's 2021 and 2022 irrigation and the
     got <- dates(Filter(function(e) e$source == paste0("calval:managements/", id), floods))
     expect_equal(got, format(seq(as.Date(windows[[id]][1]), as.Date(windows[[id]][2]), by = 7)), info = id)
   }
-  # the floods fall in the fallow: the last crop event before each is a harvest
+  # the floods fall in the fallow and the product's water in the season: the last crop event before
+  # each flood is a harvest, and before each product application a planting. The one exception is
+  # 2019-09-20, after the record's 2019-09-11 harvest but inside the product's own season, which
+  # runs to its 2019-10-03 harvest; the water is kept as given.
   crop <- Filter(function(e) e$event_type %in% c("planting", "harvest"), ev)
-  for (d in dates(floods)) {
-    before <- Filter(function(e) e$date < d, crop)
-    expect_equal(before[[length(before)]]$event_type, "harvest", info = d)
-  }
+  last_crop_event <- function(d) { before <- Filter(function(e) e$date < d, crop); before[[length(before)]]$event_type }
+  for (d in dates(floods)) expect_equal(last_crop_event(d), "harvest", info = d)
+  after_harvest <- Filter(function(d) last_crop_event(d) == "harvest", dates(product))
+  expect_equal(after_harvest, "2019-09-20")
   # held by the same rule as US-Twt's floods
   twt_rule <- Filter(function(e) e$provenance_class == "imputed" && grepl("^Flood irrigation", e$provenance_note),
                      of_type(read_events("us_twt")$events, "irrigation"))
@@ -196,16 +205,14 @@ test_that("US-Twt flood water reaches SIPNET as soil irrigation, never canopy", 
   flood <- grepl("^Flood irrigation", field(irr, "provenance_note"))
   expect_false("flood" %in% method)
   expect_true(all(method[flood] == "soil"))
-  # the only canopy events are the monitoring product's own, which it does not call flood, outside
-  # a rice season: its four 2017 canopy events fall inside the rice season and are read as flood
+  # the only canopy events are the monitoring product's own, outside a rice season: its six 2022
+  # applications, when the field was in G2. Irrigation v5.5 calls every rice season application
+  # flood, so none is read as flood from canopy.
   expect_true(all(!flood[method == "canopy"]))
-  expect_true(all(startsWith(field(irr, "source")[method == "canopy"], "monitoring_product:irrigation/v1.1")))
-  expect_equal(sum(method == "canopy"), 4L)
+  expect_true(all(startsWith(field(irr, "source")[method == "canopy"], "monitoring_product:irrigation/v5.5")))
+  expect_equal(sum(method == "canopy"), 6L)
   expect_true(all(substr(dates(irr)[method == "canopy"], 1, 4) == "2022"))
-  rice_canopy <- grepl("inside the rice season", field(irr, "provenance_note"))
-  expect_equal(sum(rice_canopy), 4L)
-  expect_true(all(method[rice_canopy] == "soil" & flood[rice_canopy]))
-  expect_true(all(field(irr, "provenance_class")[rice_canopy] == "assumed"))
+  expect_false(any(grepl("inside the rice season", field(irr, "provenance_note"))))
 
   ln <- sipnet_lines("us_twt")
   codes <- vapply(lines_of(ln, "irrig"), function(l) l$values[2], 0)
@@ -223,9 +230,9 @@ test_that("US-Twt floods follow the WTD onsets and are held to their drains", {
   expect_length(onsets, 14L)
   # a WTD date carrying the rule's 69 mm: imputed, and its source names both
   expect_true(all(field(onsets, "provenance_class") == "imputed"))
-  expect_true(all(grepl("; monitoring_product:irrigation/v1.1", field(onsets, "source"), fixed = TRUE)))
+  expect_true(all(grepl("; monitoring_product:irrigation/v5.5", field(onsets, "source"), fixed = TRUE)))
   expect_false("derived" %in% field(irr, "provenance_class"))
-  rule <- Filter(function(e) e$provenance_class == "imputed" && startsWith(e$source, "monitoring_product:irrigation/v1.1"), irr)
+  rule <- Filter(function(e) e$provenance_class == "imputed" && startsWith(e$source, "monitoring_product:irrigation/v5.5"), irr)
   # each flood: weekly from its onset (or the first day of the run) to the last week before its drain
   d <- as.Date(dates(c(onsets, rule)))
   for (i in seq_len(nrow(wtd))) {
@@ -235,7 +242,7 @@ test_that("US-Twt floods follow the WTD onsets and are held to their drains", {
   }
   # the 2016 winter flood is no longer cut at the end of 2016
   expect_equal(max(d), as.Date("2017-03-09"))
-  # the median of the monitoring product's 2017-2023 flood amounts (69.46 mm), rounded
+  # the median of the monitoring product's 2017-2023 flood amounts (68.8 mm in irrigation v5.5), rounded
   expect_equal(unique(vapply(c(onsets, rule), `[[`, 0, "amount_mm")), 69)
 })
 

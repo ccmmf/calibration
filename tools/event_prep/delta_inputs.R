@@ -44,7 +44,7 @@ site_record <- function(path, ids) {
 }
 
 #' The per-parcel monitoring product CSVs extract_parcel_csvs.R writes (planting and harvest
-#' v1.0, irrigation v1.1)
+#' v1.0, irrigation v5.5 by default)
 parcel_csv <- function(label, what) {
   f <- file.path(CCMMF_WORK, paste0(label, "_events"), paste0("own_", what, ".csv"))
   if (!file.exists(f)) stop(f, " not found; run extract_parcel_csvs.R first (README)")
@@ -57,6 +57,20 @@ irrigation_member_rows <- function(irr, member, start, end) {
   if (!member %in% irr$ens_id) stop("irrigation member ", member, " is not in the product")
   irr[irr$ens_id == member & irr$date >= start & irr$date <= end, , drop = FALSE]
 }
+
+#' The irrigation release a parcel CSV was extracted from
+#'
+#' extract_parcel_csvs.R records it in an irrigation_version column, so the source written into
+#' each event names the release the rows came from, not whatever the environment says now.
+irrigation_version <- function(irr) {
+  v <- unique(irr$irrigation_version)
+  if (is.null(v)) stop("own_irrigation.csv has no irrigation_version column; re-run extract_parcel_csvs.R")
+  if (length(v) != 1L) stop("own_irrigation.csv mixes irrigation releases: ", paste(v, collapse = ", "))
+  v
+}
+
+#' The source string of a monitoring product irrigation event
+irrigation_source <- function(irr, member) sprintf("monitoring_product:irrigation/%s:%s", irrigation_version(irr), member)
 
 #' One fertilization member's rows for a parcel (fertilization v1.0)
 fertilization_member_rows <- function(parcel, member) {

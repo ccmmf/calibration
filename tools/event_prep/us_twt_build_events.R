@@ -243,7 +243,7 @@ for (i in which(in_monitoring(fert$date) & !rice_fert)) {
                                           args$fertilization_member, PARCEL, substr(r$date, 1, 4), r$crop_code),
                      source = fert_src))
 }
-irr_src <- paste0("monitoring_product:irrigation/v1.1:", args$irrigation_member)
+irr_src <- irrigation_source(irr, args$irrigation_member)
 # rice seasons of the monitoring years: each R1 planting to the next harvest
 rice_plant <- sort(c(plant$date[in_monitoring(plant$date) & plant$code == CROP], p17))
 all_harv <- sort(c(harv$date[in_monitoring(harv$date)], h17))

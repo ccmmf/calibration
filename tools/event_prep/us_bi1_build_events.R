@@ -86,7 +86,7 @@ for (i in seq_len(nrow(irr))) {
   r <- irr[i, ]
   events[[length(events) + 1L]] <- set_provenance(list(
     event_type = "irrigation", date = r$date, amount_mm = round(as.numeric(r$amount_mm), 4), method = "soil"),
-    "imputed", source = paste0("monitoring_product:irrigation/v1.1:", args$irrigation_member),
+    "imputed", source = irrigation_source(irr, args$irrigation_member),
     note = paste(
       sprintf("Date and amount from the monitoring product for this parcel, which gives the method as %s.", r$method),
       "The site record (delta-irrigation-0008, 0009) has the field irrigated mainly below the surface",

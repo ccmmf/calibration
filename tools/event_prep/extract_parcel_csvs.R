@@ -23,7 +23,7 @@ CCMMF_WORK         <- Sys.getenv("CCMMF_WORK", file.path(CCMMF_ROOT, "work"))
 
 PLANTING_VERSION     <- Sys.getenv("PLANTING_VERSION", "v1.0")
 HARVEST_VERSION      <- Sys.getenv("HARVEST_VERSION", "v1.0")
-IRRIGATION_VERSION   <- Sys.getenv("IRRIGATION_VERSION", "v1.1")
+IRRIGATION_VERSION   <- Sys.getenv("IRRIGATION_VERSION", "v5.5")
 
 MGMT  <- file.path(PRODUCTS_INVENTORY, "management")
 EVDIR <- file.path(CCMMF_WORK, paste0(LABEL, "_events"))
@@ -49,12 +49,14 @@ harv  <- read_years(file.path(MGMT, "harvest",  HARVEST_VERSION))
 
 # Irrigation shards are keyed on parcel_id and their named ranges overlap, so a
 # parcel is not guaranteed to be in the shard whose name brackets it. Read every
-# shard present and filter.
-idir <- file.path(MGMT, "irrigation", IRRIGATION_VERSION)
+# shard present and filter. v5.5 is the Geo release (inventory_v5.5), not on S3: on Geo point
+# IRRIGATION_DIR at its irrigation_event_files_v5.5/irrigation_all (README).
+idir <- Sys.getenv("IRRIGATION_DIR", file.path(MGMT, "irrigation", IRRIGATION_VERSION))
 ifiles <- list.files(idir, pattern = "\\.parquet$", full.names = TRUE)
-if (!length(ifiles)) stop("no irrigation shards under ", idir, " -- run pull_inputs.sh first")
+if (!length(ifiles)) stop("no irrigation shards under ", idir, " -- run pull_inputs.sh first, or set IRRIGATION_DIR")
 irr <- do.call(rbind, lapply(ifiles, function(x)
   open_dataset(x) |> filter(parcel_id == PARCEL) |> collect() |> as.data.frame()))
+irr$irrigation_version <- rep(IRRIGATION_VERSION, nrow(irr))
 
 # The Delta builders (parcel_csv, irrigation_member_rows in delta_inputs.R)
 # read a `date` column of plain YYYY-MM-DD and an `ens_id` on irrigation.
@@ -70,5 +72,5 @@ write.csv(irr,   file.path(EVDIR, "own_irrigation.csv"), row.names = FALSE)
 cat("parcel ", PARCEL, " -> ", EVDIR, "\n", sep = "")
 cat("  own_planting.csv   ", nrow(plant), " rows\n", sep = "")
 cat("  own_harvest.csv    ", nrow(harv),  " rows\n", sep = "")
-cat("  own_irrigation.csv ", nrow(irr),   " rows",
+cat("  own_irrigation.csv ", nrow(irr),   " rows, irrigation ", IRRIGATION_VERSION,
     if (nrow(irr)) paste0(" (", length(unique(irr$ens_id)), " ensemble members)") else "", "\n", sep = "")

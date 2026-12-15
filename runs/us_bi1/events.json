@@ -24,6 +24,15 @@
    "provenance_note": "No record dates this cutting; dated from the jump in daily NEE in Hemes et al. 2019 Fig. S2, so the event is imputed. The site record gives about six cuttings a year (delta-harvest-0010). Hemes et al. 2019 accepted manuscript Fig. S2a (p. 45), Bouldin alfalfa daily NEE: NEE jumps from about +1 (2017-04-17 to 04-20) to about +7.8 g C m-2 d-1 (04-23 to 04-26), the release that follows a cutting. Read in the organization#298 research and rechecked on 2026-11-08 by digitizing the figure's embedded image (about 3 days per pixel). The NDVI record (Wang 2024 Fig. 3.1) starts on 2017-06-05, so it does not cover this cutting."
   },
   {
+   "event_type": "irrigation",
+   "date": "2017-05-13",
+   "amount_mm": 117.9724,
+   "method": "soil",
+   "source": "monitoring_product:irrigation/v5.5:irr_ens_001",
+   "provenance_class": "imputed",
+   "provenance_note": "Date and amount from the monitoring product for this parcel, which gives the method as canopy. The site record (delta-irrigation-0008, 0009) has the field irrigated mainly below the surface from the adjacent ditches, with sporadic flash floods, and gives no dates or amounts, so the water goes on as soil irrigation (method 1), not canopy."
+  },
+  {
    "event_type": "harvest",
    "date": "2017-05-22",
    "crop_display": "Alfalfa",
@@ -36,6 +45,24 @@
    "source": "10.1016/j.agrformet.2019.01.017 (Hemes et al. 2019), Fig. S2 (daily NEE)",
    "provenance_class": "imputed",
    "provenance_note": "No record dates this cutting; dated from the jump in daily NEE in Hemes et al. 2019 Fig. S2, so the event is imputed. The site record gives about six cuttings a year (delta-harvest-0010). Hemes et al. 2019 accepted manuscript Fig. S2a (p. 45), Bouldin alfalfa daily NEE: NEE jumps from about -7.1 (2017-05-19) to +6.7 to +7.8 g C m-2 d-1 (05-22 to 05-29), the release that follows a cutting. Read in the organization#298 research and rechecked on 2026-11-08 by digitizing the figure's embedded image (about 3 days per pixel). The NDVI record (Wang 2024 Fig. 3.1) starts on 2017-06-05, so it does not cover this cutting."
+  },
+  {
+   "event_type": "irrigation",
+   "date": "2017-06-04",
+   "amount_mm": 120.0742,
+   "method": "soil",
+   "source": "monitoring_product:irrigation/v5.5:irr_ens_001",
+   "provenance_class": "imputed",
+   "provenance_note": "Date and amount from the monitoring product for this parcel, which gives the method as canopy. The site record (delta-irrigation-0008, 0009) has the field irrigated mainly below the surface from the adjacent ditches, with sporadic flash floods, and gives no dates or amounts, so the water goes on as soil irrigation (method 1), not canopy."
+  },
+  {
+   "event_type": "irrigation",
+   "date": "2017-06-22",
+   "amount_mm": 116.1897,
+   "method": "soil",
+   "source": "monitoring_product:irrigation/v5.5:irr_ens_001",
+   "provenance_class": "imputed",
+   "provenance_note": "Date and amount from the monitoring product for this parcel, which gives the method as canopy. The site record (delta-irrigation-0008, 0009) has the field irrigated mainly below the surface from the adjacent ditches, with sporadic flash floods, and gives no dates or amounts, so the water goes on as soil irrigation (method 1), not canopy."
   },
   {
    "event_type": "harvest",
@@ -53,10 +80,10 @@
   },
   {
    "event_type": "irrigation",
-   "date": "2017-07-16",
-   "amount_mm": 142.8579,
+   "date": "2017-07-08",
+   "amount_mm": 115.6121,
    "method": "soil",
-   "source": "monitoring_product:irrigation/v1.1:irr_ens_001",
+   "source": "monitoring_product:irrigation/v5.5:irr_ens_001",
    "provenance_class": "imputed",
    "provenance_note": "Date and amount from the monitoring product for this parcel, which gives the method as canopy. The site record (delta-irrigation-0008, 0009) has the field irrigated mainly below the surface from the adjacent ditches, with sporadic flash floods, and gives no dates or amounts, so the water goes on as soil irrigation (method 1), not canopy."
   },
@@ -76,19 +103,19 @@
   },
   {
    "event_type": "irrigation",
-   "date": "2017-08-03",
-   "amount_mm": 142.8579,
+   "date": "2017-07-25",
+   "amount_mm": 120.5018,
    "method": "soil",
-   "source": "monitoring_product:irrigation/v1.1:irr_ens_001",
+   "source": "monitoring_product:irrigation/v5.5:irr_ens_001",
    "provenance_class": "imputed",
    "provenance_note": "Date and amount from the monitoring product for this parcel, which gives the method as canopy. The site record (delta-irrigation-0008, 0009) has the field irrigated mainly below the surface from the adjacent ditches, with sporadic flash floods, and gives no dates or amounts, so the water goes on as soil irrigation (method 1), not canopy."
   },
   {
    "event_type": "irrigation",
-   "date": "2017-08-24",
-   "amount_mm": 142.8579,
+   "date": "2017-08-11",
+   "amount_mm": 114.8722,
    "method": "soil",
-   "source": "monitoring_product:irrigation/v1.1:irr_ens_001",
+   "source": "monitoring_product:irrigation/v5.5:irr_ens_001",
    "provenance_class": "imputed",
    "provenance_note": "Date and amount from the monitoring product for this parcel, which gives the method as canopy. The site record (delta-irrigation-0008, 0009) has the field irrigated mainly below the surface from the adjacent ditches, with sporadic flash floods, and gives no dates or amounts, so the water goes on as soil irrigation (method 1), not canopy."
   },
@@ -108,10 +135,19 @@
   },
   {
    "event_type": "irrigation",
-   "date": "2017-09-17",
-   "amount_mm": 142.8579,
+   "date": "2017-08-30",
+   "amount_mm": 115.8487,
    "method": "soil",
-   "source": "monitoring_product:irrigation/v1.1:irr_ens_001",
+   "source": "monitoring_product:irrigation/v5.5:irr_ens_001",
+   "provenance_class": "imputed",
+   "provenance_note": "Date and amount from the monitoring product for this parcel, which gives the method as canopy. The site record (delta-irrigation-0008, 0009) has the field irrigated mainly below the surface from the adjacent ditches, with sporadic flash floods, and gives no dates or amounts, so the water goes on as soil irrigation (method 1), not canopy."
+  },
+  {
+   "event_type": "irrigation",
+   "date": "2017-09-22",
+   "amount_mm": 114.9357,
+   "method": "soil",
+   "source": "monitoring_product:irrigation/v5.5:irr_ens_001",
    "provenance_class": "imputed",
    "provenance_note": "Date and amount from the monitoring product for this parcel, which gives the method as canopy. The site record (delta-irrigation-0008, 0009) has the field irrigated mainly below the surface from the adjacent ditches, with sporadic flash floods, and gives no dates or amounts, so the water goes on as soil irrigation (method 1), not canopy."
   },
@@ -131,10 +167,10 @@
   },
   {
    "event_type": "irrigation",
-   "date": "2017-11-20",
-   "amount_mm": 142.8579,
+   "date": "2017-10-24",
+   "amount_mm": 115.0759,
    "method": "soil",
-   "source": "monitoring_product:irrigation/v1.1:irr_ens_001",
+   "source": "monitoring_product:irrigation/v5.5:irr_ens_001",
    "provenance_class": "imputed",
    "provenance_note": "Date and amount from the monitoring product for this parcel, which gives the method as canopy. The site record (delta-irrigation-0008, 0009) has the field irrigated mainly below the surface from the adjacent ditches, with sporadic flash floods, and gives no dates or amounts, so the water goes on as soil irrigation (method 1), not canopy."
   },
@@ -153,6 +189,15 @@
    "provenance_note": "No record dates this cutting; dated from the fall in the tower NDVI cycle in Wang 2024 Fig. 3.1, to within about 3 to 5 days, so the event is imputed. The site record gives about six cuttings a year (delta-harvest-0010). Wang 2024 Fig. 3.1 (dissertation p. 52), 2018 panel: NDVI falls from about 0.61 (last high value, 2018-04-23) to 0.31 (2018-04-27); the cutting is dated within that fall. Digitized from the figure image in the organization#298 research (2026-11-03); the fall checked by eye against the figure on 2026-11-08, the date not re-digitized."
   },
   {
+   "event_type": "irrigation",
+   "date": "2018-05-08",
+   "amount_mm": 119.3767,
+   "method": "soil",
+   "source": "monitoring_product:irrigation/v5.5:irr_ens_001",
+   "provenance_class": "imputed",
+   "provenance_note": "Date and amount from the monitoring product for this parcel, which gives the method as canopy. The site record (delta-irrigation-0008, 0009) has the field irrigated mainly below the surface from the adjacent ditches, with sporadic flash floods, and gives no dates or amounts, so the water goes on as soil irrigation (method 1), not canopy."
+  },
+  {
    "event_type": "harvest",
    "date": "2018-05-25",
    "crop_display": "Alfalfa",
@@ -165,6 +210,24 @@
    "source": "Wang 2024, UC Berkeley PhD dissertation, Fig. 3.1 (US-Bi1 tower NDVI)",
    "provenance_class": "imputed",
    "provenance_note": "No record dates this cutting; dated from the fall in the tower NDVI cycle in Wang 2024 Fig. 3.1, to within about 3 to 5 days, so the event is imputed. The site record gives about six cuttings a year (delta-harvest-0010). Wang 2024 Fig. 3.1 (dissertation p. 52), 2018 panel: NDVI falls from about 0.64 (last high value, 2018-05-23) to 0.30 (2018-05-28); the cutting is dated within that fall. Digitized from the figure image in the organization#298 research (2026-11-03); the fall checked by eye against the figure on 2026-11-08, the date not re-digitized."
+  },
+  {
+   "event_type": "irrigation",
+   "date": "2018-05-30",
+   "amount_mm": 117.5448,
+   "method": "soil",
+   "source": "monitoring_product:irrigation/v5.5:irr_ens_001",
+   "provenance_class": "imputed",
+   "provenance_note": "Date and amount from the monitoring product for this parcel, which gives the method as canopy. The site record (delta-irrigation-0008, 0009) has the field irrigated mainly below the surface from the adjacent ditches, with sporadic flash floods, and gives no dates or amounts, so the water goes on as soil irrigation (method 1), not canopy."
+  },
+  {
+   "event_type": "irrigation",
+   "date": "2018-06-18",
+   "amount_mm": 120.5604,
+   "method": "soil",
+   "source": "monitoring_product:irrigation/v5.5:irr_ens_001",
+   "provenance_class": "imputed",
+   "provenance_note": "Date and amount from the monitoring product for this parcel, which gives the method as canopy. The site record (delta-irrigation-0008, 0009) has the field irrigated mainly below the surface from the adjacent ditches, with sporadic flash floods, and gives no dates or amounts, so the water goes on as soil irrigation (method 1), not canopy."
   },
   {
    "event_type": "harvest",
@@ -181,6 +244,24 @@
    "provenance_note": "No record dates this cutting; dated from the fall in the tower NDVI cycle in Wang 2024 Fig. 3.1, to within about 3 to 5 days, so the event is imputed. The site record gives about six cuttings a year (delta-harvest-0010). Wang 2024 Fig. 3.1 (dissertation p. 52), 2018 panel: NDVI falls from about 0.59 (last high value, 2018-06-21) to 0.30 (2018-06-25); the cutting is dated within that fall. Digitized from the figure image in the organization#298 research (2026-11-03); the fall checked by eye against the figure on 2026-11-08, the date not re-digitized."
   },
   {
+   "event_type": "irrigation",
+   "date": "2018-07-05",
+   "amount_mm": 118.2418,
+   "method": "soil",
+   "source": "monitoring_product:irrigation/v5.5:irr_ens_001",
+   "provenance_class": "imputed",
+   "provenance_note": "Date and amount from the monitoring product for this parcel, which gives the method as canopy. The site record (delta-irrigation-0008, 0009) has the field irrigated mainly below the surface from the adjacent ditches, with sporadic flash floods, and gives no dates or amounts, so the water goes on as soil irrigation (method 1), not canopy."
+  },
+  {
+   "event_type": "irrigation",
+   "date": "2018-07-21",
+   "amount_mm": 120.4828,
+   "method": "soil",
+   "source": "monitoring_product:irrigation/v5.5:irr_ens_001",
+   "provenance_class": "imputed",
+   "provenance_note": "Date and amount from the monitoring product for this parcel, which gives the method as canopy. The site record (delta-irrigation-0008, 0009) has the field irrigated mainly below the surface from the adjacent ditches, with sporadic flash floods, and gives no dates or amounts, so the water goes on as soil irrigation (method 1), not canopy."
+  },
+  {
    "event_type": "harvest",
    "date": "2018-07-27",
    "crop_display": "Alfalfa",
@@ -193,6 +274,24 @@
    "source": "Wang 2024, UC Berkeley PhD dissertation, Fig. 3.1 (US-Bi1 tower NDVI)",
    "provenance_class": "imputed",
    "provenance_note": "No record dates this cutting; dated from the fall in the tower NDVI cycle in Wang 2024 Fig. 3.1, to within about 3 to 5 days, so the event is imputed. The site record gives about six cuttings a year (delta-harvest-0010). Wang 2024 Fig. 3.1 (dissertation p. 52), 2018 panel: NDVI falls from about 0.65 (last high value, 2018-07-20) to 0.37 (2018-07-30); the cutting is dated within that fall. The curve has a gap in the record on 07-26 and 07-27 and the cut falls inside it. Digitized from the figure image in the organization#298 research (2026-11-03); the fall checked by eye against the figure on 2026-11-08, the date not re-digitized."
+  },
+  {
+   "event_type": "irrigation",
+   "date": "2018-08-07",
+   "amount_mm": 117.7165,
+   "method": "soil",
+   "source": "monitoring_product:irrigation/v5.5:irr_ens_001",
+   "provenance_class": "imputed",
+   "provenance_note": "Date and amount from the monitoring product for this parcel, which gives the method as canopy. The site record (delta-irrigation-0008, 0009) has the field irrigated mainly below the surface from the adjacent ditches, with sporadic flash floods, and gives no dates or amounts, so the water goes on as soil irrigation (method 1), not canopy."
+  },
+  {
+   "event_type": "irrigation",
+   "date": "2018-08-27",
+   "amount_mm": 118.4154,
+   "method": "soil",
+   "source": "monitoring_product:irrigation/v5.5:irr_ens_001",
+   "provenance_class": "imputed",
+   "provenance_note": "Date and amount from the monitoring product for this parcel, which gives the method as canopy. The site record (delta-irrigation-0008, 0009) has the field irrigated mainly below the surface from the adjacent ditches, with sporadic flash floods, and gives no dates or amounts, so the water goes on as soil irrigation (method 1), not canopy."
   },
   {
    "event_type": "harvest",
@@ -209,6 +308,24 @@
    "provenance_note": "No record dates this cutting; dated from the fall in the tower NDVI cycle in Wang 2024 Fig. 3.1, to within about 3 to 5 days, so the event is imputed. The site record gives about six cuttings a year (delta-harvest-0010). Wang 2024 Fig. 3.1 (dissertation p. 52), 2018 panel: NDVI falls from about 0.64 (last high value, 2018-09-13) to 0.31 (2018-09-17); the cutting is dated within that fall. Digitized from the figure image in the organization#298 research (2026-11-03); the fall checked by eye against the figure on 2026-11-08, the date not re-digitized."
   },
   {
+   "event_type": "irrigation",
+   "date": "2018-09-19",
+   "amount_mm": 115.4208,
+   "method": "soil",
+   "source": "monitoring_product:irrigation/v5.5:irr_ens_001",
+   "provenance_class": "imputed",
+   "provenance_note": "Date and amount from the monitoring product for this parcel, which gives the method as canopy. The site record (delta-irrigation-0008, 0009) has the field irrigated mainly below the surface from the adjacent ditches, with sporadic flash floods, and gives no dates or amounts, so the water goes on as soil irrigation (method 1), not canopy."
+  },
+  {
+   "event_type": "irrigation",
+   "date": "2018-10-21",
+   "amount_mm": 117.0229,
+   "method": "soil",
+   "source": "monitoring_product:irrigation/v5.5:irr_ens_001",
+   "provenance_class": "imputed",
+   "provenance_note": "Date and amount from the monitoring product for this parcel, which gives the method as canopy. The site record (delta-irrigation-0008, 0009) has the field irrigated mainly below the surface from the adjacent ditches, with sporadic flash floods, and gives no dates or amounts, so the water goes on as soil irrigation (method 1), not canopy."
+  },
+  {
    "event_type": "harvest",
    "date": "2018-10-24",
    "crop_display": "Alfalfa",
@@ -221,15 +338,6 @@
    "source": "Wang 2024, UC Berkeley PhD dissertation, Fig. 3.1 (US-Bi1 tower NDVI)",
    "provenance_class": "imputed",
    "provenance_note": "No record dates this cutting; dated from the fall in the tower NDVI cycle in Wang 2024 Fig. 3.1, to within about 3 to 5 days, so the event is imputed. The site record gives about six cuttings a year (delta-harvest-0010). Wang 2024 Fig. 3.1 (dissertation p. 52), 2018 panel: NDVI falls from about 0.65 (last high value, 2018-10-23) to 0.37 (2018-10-28); the cutting is dated within that fall. Digitized from the figure image in the organization#298 research (2026-11-03); the fall checked by eye against the figure on 2026-11-08, the date not re-digitized."
-  },
-  {
-   "event_type": "irrigation",
-   "date": "2018-10-27",
-   "amount_mm": 142.8579,
-   "method": "soil",
-   "source": "monitoring_product:irrigation/v1.1:irr_ens_001",
-   "provenance_class": "imputed",
-   "provenance_note": "Date and amount from the monitoring product for this parcel, which gives the method as canopy. The site record (delta-irrigation-0008, 0009) has the field irrigated mainly below the surface from the adjacent ditches, with sporadic flash floods, and gives no dates or amounts, so the water goes on as soil irrigation (method 1), not canopy."
   },
   {
    "event_type": "harvest",
@@ -246,6 +354,24 @@
    "provenance_note": "No record dates this cutting; dated from the fall in the tower NDVI cycle in Wang 2024 Fig. 3.1, to within about 3 to 5 days, so the event is imputed. The site record gives about six cuttings a year (delta-harvest-0010). Wang 2024 Fig. 3.1 (dissertation p. 52), 2019 panel: NDVI falls from about 0.66 (last high value, 2019-04-29) to 0.36 (2019-05-04); the cutting is dated within that fall. Digitized from the figure image in the organization#298 research (2026-11-03); the fall checked by eye against the figure on 2026-11-08, the date not re-digitized."
   },
   {
+   "event_type": "irrigation",
+   "date": "2019-05-01",
+   "amount_mm": 115.8286,
+   "method": "soil",
+   "source": "monitoring_product:irrigation/v5.5:irr_ens_001",
+   "provenance_class": "imputed",
+   "provenance_note": "Date and amount from the monitoring product for this parcel, which gives the method as canopy. The site record (delta-irrigation-0008, 0009) has the field irrigated mainly below the surface from the adjacent ditches, with sporadic flash floods, and gives no dates or amounts, so the water goes on as soil irrigation (method 1), not canopy."
+  },
+  {
+   "event_type": "irrigation",
+   "date": "2019-06-04",
+   "amount_mm": 114.8522,
+   "method": "soil",
+   "source": "monitoring_product:irrigation/v5.5:irr_ens_001",
+   "provenance_class": "imputed",
+   "provenance_note": "Date and amount from the monitoring product for this parcel, which gives the method as canopy. The site record (delta-irrigation-0008, 0009) has the field irrigated mainly below the surface from the adjacent ditches, with sporadic flash floods, and gives no dates or amounts, so the water goes on as soil irrigation (method 1), not canopy."
+  },
+  {
    "event_type": "harvest",
    "date": "2019-06-09",
    "crop_display": "Alfalfa",
@@ -258,6 +384,24 @@
    "source": "Wang 2024, UC Berkeley PhD dissertation, Fig. 3.1 (US-Bi1 tower NDVI)",
    "provenance_class": "imputed",
    "provenance_note": "No record dates this cutting; dated from the fall in the tower NDVI cycle in Wang 2024 Fig. 3.1, to within about 3 to 5 days, so the event is imputed. The site record gives about six cuttings a year (delta-harvest-0010). Wang 2024 Fig. 3.1 (dissertation p. 52), 2019 panel: NDVI falls from about 0.69 (last high value, 2019-06-07) to 0.36 (2019-06-11); the cutting is dated within that fall. Digitized from the figure image in the organization#298 research (2026-11-03); the fall checked by eye against the figure on 2026-11-08, the date not re-digitized."
+  },
+  {
+   "event_type": "irrigation",
+   "date": "2019-06-22",
+   "amount_mm": 121.8911,
+   "method": "soil",
+   "source": "monitoring_product:irrigation/v5.5:irr_ens_001",
+   "provenance_class": "imputed",
+   "provenance_note": "Date and amount from the monitoring product for this parcel, which gives the method as canopy. The site record (delta-irrigation-0008, 0009) has the field irrigated mainly below the surface from the adjacent ditches, with sporadic flash floods, and gives no dates or amounts, so the water goes on as soil irrigation (method 1), not canopy."
+  },
+  {
+   "event_type": "irrigation",
+   "date": "2019-07-10",
+   "amount_mm": 115.0915,
+   "method": "soil",
+   "source": "monitoring_product:irrigation/v5.5:irr_ens_001",
+   "provenance_class": "imputed",
+   "provenance_note": "Date and amount from the monitoring product for this parcel, which gives the method as canopy. The site record (delta-irrigation-0008, 0009) has the field irrigated mainly below the surface from the adjacent ditches, with sporadic flash floods, and gives no dates or amounts, so the water goes on as soil irrigation (method 1), not canopy."
   },
   {
    "event_type": "harvest",
@@ -274,6 +418,24 @@
    "provenance_note": "No record dates this cutting; dated from the fall in the tower NDVI cycle in Wang 2024 Fig. 3.1, to within about 3 to 5 days, so the event is imputed. The site record gives about six cuttings a year (delta-harvest-0010). Wang 2024 Fig. 3.1 (dissertation p. 52), 2019 panel: NDVI falls from about 0.65 (last high value, 2019-07-24) to 0.30 (2019-07-28); the cutting is dated within that fall. Digitized from the figure image in the organization#298 research (2026-11-03); the fall checked by eye against the figure on 2026-11-08, the date not re-digitized."
   },
   {
+   "event_type": "irrigation",
+   "date": "2019-07-27",
+   "amount_mm": 118.3769,
+   "method": "soil",
+   "source": "monitoring_product:irrigation/v5.5:irr_ens_001",
+   "provenance_class": "imputed",
+   "provenance_note": "Date and amount from the monitoring product for this parcel, which gives the method as canopy. The site record (delta-irrigation-0008, 0009) has the field irrigated mainly below the surface from the adjacent ditches, with sporadic flash floods, and gives no dates or amounts, so the water goes on as soil irrigation (method 1), not canopy."
+  },
+  {
+   "event_type": "irrigation",
+   "date": "2019-08-14",
+   "amount_mm": 118.1616,
+   "method": "soil",
+   "source": "monitoring_product:irrigation/v5.5:irr_ens_001",
+   "provenance_class": "imputed",
+   "provenance_note": "Date and amount from the monitoring product for this parcel, which gives the method as canopy. The site record (delta-irrigation-0008, 0009) has the field irrigated mainly below the surface from the adjacent ditches, with sporadic flash floods, and gives no dates or amounts, so the water goes on as soil irrigation (method 1), not canopy."
+  },
+  {
    "event_type": "harvest",
    "date": "2019-08-15",
    "crop_display": "Alfalfa",
@@ -288,6 +450,15 @@
    "provenance_note": "No record dates this cutting; dated from the fall in the tower NDVI cycle in Wang 2024 Fig. 3.1, to within about 3 to 5 days, so the event is imputed. The site record gives about six cuttings a year (delta-harvest-0010). Wang 2024 Fig. 3.1 (dissertation p. 52), 2019 panel: NDVI falls from about 0.60 (last high value, 2019-08-14) to 0.40 (2019-08-17); the cutting is dated within that fall. Digitized from the figure image in the organization#298 research (2026-11-03); the fall checked by eye against the figure on 2026-11-08, the date not re-digitized."
   },
   {
+   "event_type": "irrigation",
+   "date": "2019-09-02",
+   "amount_mm": 117.7545,
+   "method": "soil",
+   "source": "monitoring_product:irrigation/v5.5:irr_ens_001",
+   "provenance_class": "imputed",
+   "provenance_note": "Date and amount from the monitoring product for this parcel, which gives the method as canopy. The site record (delta-irrigation-0008, 0009) has the field irrigated mainly below the surface from the adjacent ditches, with sporadic flash floods, and gives no dates or amounts, so the water goes on as soil irrigation (method 1), not canopy."
+  },
+  {
    "event_type": "harvest",
    "date": "2019-09-21",
    "crop_display": "Alfalfa",
@@ -300,6 +471,15 @@
    "source": "Wang 2024, UC Berkeley PhD dissertation, Fig. 3.1 (US-Bi1 tower NDVI)",
    "provenance_class": "imputed",
    "provenance_note": "No record dates this cutting; dated from the fall in the tower NDVI cycle in Wang 2024 Fig. 3.1, to within about 3 to 5 days, so the event is imputed. The site record gives about six cuttings a year (delta-harvest-0010). Wang 2024 Fig. 3.1 (dissertation p. 52), 2019 panel: NDVI falls from about 0.70 (last high value, 2019-09-20) to 0.38 (2019-09-25); the cutting is dated within that fall. Digitized from the figure image in the organization#298 research (2026-11-03); the fall checked by eye against the figure on 2026-11-08, the date not re-digitized."
+  },
+  {
+   "event_type": "irrigation",
+   "date": "2019-09-28",
+   "amount_mm": 117.0703,
+   "method": "soil",
+   "source": "monitoring_product:irrigation/v5.5:irr_ens_001",
+   "provenance_class": "imputed",
+   "provenance_note": "Date and amount from the monitoring product for this parcel, which gives the method as canopy. The site record (delta-irrigation-0008, 0009) has the field irrigated mainly below the surface from the adjacent ditches, with sporadic flash floods, and gives no dates or amounts, so the water goes on as soil irrigation (method 1), not canopy."
   },
   {
    "event_type": "harvest",
@@ -318,9 +498,18 @@
   {
    "event_type": "irrigation",
    "date": "2019-11-01",
-   "amount_mm": 142.8579,
+   "amount_mm": 115.8662,
    "method": "soil",
-   "source": "monitoring_product:irrigation/v1.1:irr_ens_001",
+   "source": "monitoring_product:irrigation/v5.5:irr_ens_001",
+   "provenance_class": "imputed",
+   "provenance_note": "Date and amount from the monitoring product for this parcel, which gives the method as canopy. The site record (delta-irrigation-0008, 0009) has the field irrigated mainly below the surface from the adjacent ditches, with sporadic flash floods, and gives no dates or amounts, so the water goes on as soil irrigation (method 1), not canopy."
+  },
+  {
+   "event_type": "irrigation",
+   "date": "2020-04-20",
+   "amount_mm": 117.5174,
+   "method": "soil",
+   "source": "monitoring_product:irrigation/v5.5:irr_ens_001",
    "provenance_class": "imputed",
    "provenance_note": "Date and amount from the monitoring product for this parcel, which gives the method as canopy. The site record (delta-irrigation-0008, 0009) has the field irrigated mainly below the surface from the adjacent ditches, with sporadic flash floods, and gives no dates or amounts, so the water goes on as soil irrigation (method 1), not canopy."
   },
@@ -339,6 +528,24 @@
    "provenance_note": "No record dates this cutting; dated from the fall in the tower NDVI cycle in Wang 2024 Fig. 3.1, to within about 3 to 5 days, so the event is imputed. The site record gives about six cuttings a year (delta-harvest-0010). Wang 2024 Fig. 3.1 (dissertation p. 52), 2020 panel: NDVI falls from about 0.69 (last high value, 2020-04-24) to 0.37 (2020-04-28); the cutting is dated within that fall. Digitized from the figure image in the organization#298 research (2026-11-03); the fall checked by eye against the figure on 2026-11-08, the date not re-digitized."
   },
   {
+   "event_type": "irrigation",
+   "date": "2020-05-12",
+   "amount_mm": 117.3326,
+   "method": "soil",
+   "source": "monitoring_product:irrigation/v5.5:irr_ens_001",
+   "provenance_class": "imputed",
+   "provenance_note": "Date and amount from the monitoring product for this parcel, which gives the method as canopy. The site record (delta-irrigation-0008, 0009) has the field irrigated mainly below the surface from the adjacent ditches, with sporadic flash floods, and gives no dates or amounts, so the water goes on as soil irrigation (method 1), not canopy."
+  },
+  {
+   "event_type": "irrigation",
+   "date": "2020-06-03",
+   "amount_mm": 116.8996,
+   "method": "soil",
+   "source": "monitoring_product:irrigation/v5.5:irr_ens_001",
+   "provenance_class": "imputed",
+   "provenance_note": "Date and amount from the monitoring product for this parcel, which gives the method as canopy. The site record (delta-irrigation-0008, 0009) has the field irrigated mainly below the surface from the adjacent ditches, with sporadic flash floods, and gives no dates or amounts, so the water goes on as soil irrigation (method 1), not canopy."
+  },
+  {
    "event_type": "harvest",
    "date": "2020-06-04",
    "crop_display": "Alfalfa",
@@ -351,6 +558,15 @@
    "source": "10.17190/AMF/1480317 (AmeriFlux US-Bi1 BADM); cal-val-data delta-harvest-0012",
    "provenance_class": "assumed",
    "provenance_note": "The date is recorded: mowing the site record fixes from 'Mowed five days ago, baling today' on 2020-06-09. The fractions are the shared lookup's P1 share (0.85, IPCC) with nothing sent to litter so the stand regrows, so the event is assumed. AmeriFlux US-Bi1 BADM (10.17190/AMF/1480317), crop height comment on 2020-06-09: 'Mowed five days ago, baling today' (delta-harvest-0012). Wang 2024 Fig. 3.1, 2020 panel: NDVI falls from about 0.70 (2020-06-03) to 0.38 (2020-06-07)."
+  },
+  {
+   "event_type": "irrigation",
+   "date": "2020-06-21",
+   "amount_mm": 118.5973,
+   "method": "soil",
+   "source": "monitoring_product:irrigation/v5.5:irr_ens_001",
+   "provenance_class": "imputed",
+   "provenance_note": "Date and amount from the monitoring product for this parcel, which gives the method as canopy. The site record (delta-irrigation-0008, 0009) has the field irrigated mainly below the surface from the adjacent ditches, with sporadic flash floods, and gives no dates or amounts, so the water goes on as soil irrigation (method 1), not canopy."
   },
   {
    "event_type": "harvest",
@@ -368,10 +584,19 @@
   },
   {
    "event_type": "irrigation",
-   "date": "2020-07-19",
-   "amount_mm": 142.8579,
+   "date": "2020-07-07",
+   "amount_mm": 117.6059,
    "method": "soil",
-   "source": "monitoring_product:irrigation/v1.1:irr_ens_001",
+   "source": "monitoring_product:irrigation/v5.5:irr_ens_001",
+   "provenance_class": "imputed",
+   "provenance_note": "Date and amount from the monitoring product for this parcel, which gives the method as canopy. The site record (delta-irrigation-0008, 0009) has the field irrigated mainly below the surface from the adjacent ditches, with sporadic flash floods, and gives no dates or amounts, so the water goes on as soil irrigation (method 1), not canopy."
+  },
+  {
+   "event_type": "irrigation",
+   "date": "2020-07-24",
+   "amount_mm": 116.042,
+   "method": "soil",
+   "source": "monitoring_product:irrigation/v5.5:irr_ens_001",
    "provenance_class": "imputed",
    "provenance_note": "Date and amount from the monitoring product for this parcel, which gives the method as canopy. The site record (delta-irrigation-0008, 0009) has the field irrigated mainly below the surface from the adjacent ditches, with sporadic flash floods, and gives no dates or amounts, so the water goes on as soil irrigation (method 1), not canopy."
   },
@@ -391,10 +616,19 @@
   },
   {
    "event_type": "irrigation",
-   "date": "2020-08-17",
-   "amount_mm": 142.8579,
+   "date": "2020-08-10",
+   "amount_mm": 114.9019,
    "method": "soil",
-   "source": "monitoring_product:irrigation/v1.1:irr_ens_001",
+   "source": "monitoring_product:irrigation/v5.5:irr_ens_001",
+   "provenance_class": "imputed",
+   "provenance_note": "Date and amount from the monitoring product for this parcel, which gives the method as canopy. The site record (delta-irrigation-0008, 0009) has the field irrigated mainly below the surface from the adjacent ditches, with sporadic flash floods, and gives no dates or amounts, so the water goes on as soil irrigation (method 1), not canopy."
+  },
+  {
+   "event_type": "irrigation",
+   "date": "2020-08-29",
+   "amount_mm": 116.3882,
+   "method": "soil",
+   "source": "monitoring_product:irrigation/v5.5:irr_ens_001",
    "provenance_class": "imputed",
    "provenance_note": "Date and amount from the monitoring product for this parcel, which gives the method as canopy. The site record (delta-irrigation-0008, 0009) has the field irrigated mainly below the surface from the adjacent ditches, with sporadic flash floods, and gives no dates or amounts, so the water goes on as soil irrigation (method 1), not canopy."
   },
@@ -414,10 +648,10 @@
   },
   {
    "event_type": "irrigation",
-   "date": "2020-09-25",
-   "amount_mm": 142.8579,
+   "date": "2020-09-23",
+   "amount_mm": 116.4185,
    "method": "soil",
-   "source": "monitoring_product:irrigation/v1.1:irr_ens_001",
+   "source": "monitoring_product:irrigation/v5.5:irr_ens_001",
    "provenance_class": "imputed",
    "provenance_note": "Date and amount from the monitoring product for this parcel, which gives the method as canopy. The site record (delta-irrigation-0008, 0009) has the field irrigated mainly below the surface from the adjacent ditches, with sporadic flash floods, and gives no dates or amounts, so the water goes on as soil irrigation (method 1), not canopy."
   },
@@ -436,6 +670,24 @@
    "provenance_note": "No record dates this cutting; dated from the fall in the tower NDVI cycle in Wang 2024 Fig. 3.1, to within about 3 to 5 days, so the event is imputed. The site record gives about six cuttings a year (delta-harvest-0010). Wang 2024 Fig. 3.1 (dissertation p. 52), 2020 panel: NDVI falls from about 0.70 (last high value, 2020-10-07) to 0.51 (2020-10-12); the cutting is dated within that fall. Digitized from the figure image in the organization#298 research (2026-11-03); the fall checked by eye against the figure on 2026-11-08, the date not re-digitized."
   },
   {
+   "event_type": "irrigation",
+   "date": "2020-10-25",
+   "amount_mm": 115.8212,
+   "method": "soil",
+   "source": "monitoring_product:irrigation/v5.5:irr_ens_001",
+   "provenance_class": "imputed",
+   "provenance_note": "Date and amount from the monitoring product for this parcel, which gives the method as canopy. The site record (delta-irrigation-0008, 0009) has the field irrigated mainly below the surface from the adjacent ditches, with sporadic flash floods, and gives no dates or amounts, so the water goes on as soil irrigation (method 1), not canopy."
+  },
+  {
+   "event_type": "irrigation",
+   "date": "2021-04-07",
+   "amount_mm": 118.6893,
+   "method": "soil",
+   "source": "monitoring_product:irrigation/v5.5:irr_ens_001",
+   "provenance_class": "imputed",
+   "provenance_note": "Date and amount from the monitoring product for this parcel, which gives the method as canopy. The site record (delta-irrigation-0008, 0009) has the field irrigated mainly below the surface from the adjacent ditches, with sporadic flash floods, and gives no dates or amounts, so the water goes on as soil irrigation (method 1), not canopy."
+  },
+  {
    "event_type": "harvest",
    "date": "2021-04-27",
    "crop_display": "Alfalfa",
@@ -448,6 +700,24 @@
    "source": "Wang 2024, UC Berkeley PhD dissertation, Fig. 3.1 (US-Bi1 tower NDVI)",
    "provenance_class": "imputed",
    "provenance_note": "No record dates this cutting; dated from the fall in the tower NDVI cycle in Wang 2024 Fig. 3.1, to within about 3 to 5 days, so the event is imputed. The site record gives about six cuttings a year (delta-harvest-0010). Wang 2024 Fig. 3.1 (dissertation p. 52), 2021 panel: NDVI falls from about 0.67 (last high value, 2021-04-25) to 0.39 (2021-04-29); the cutting is dated within that fall. Digitized from the figure image in the organization#298 research (2026-11-03); the fall checked by eye against the figure on 2026-11-08, the date not re-digitized."
+  },
+  {
+   "event_type": "irrigation",
+   "date": "2021-05-01",
+   "amount_mm": 117.0799,
+   "method": "soil",
+   "source": "monitoring_product:irrigation/v5.5:irr_ens_001",
+   "provenance_class": "imputed",
+   "provenance_note": "Date and amount from the monitoring product for this parcel, which gives the method as canopy. The site record (delta-irrigation-0008, 0009) has the field irrigated mainly below the surface from the adjacent ditches, with sporadic flash floods, and gives no dates or amounts, so the water goes on as soil irrigation (method 1), not canopy."
+  },
+  {
+   "event_type": "irrigation",
+   "date": "2021-05-19",
+   "amount_mm": 116.8221,
+   "method": "soil",
+   "source": "monitoring_product:irrigation/v5.5:irr_ens_001",
+   "provenance_class": "imputed",
+   "provenance_note": "Date and amount from the monitoring product for this parcel, which gives the method as canopy. The site record (delta-irrigation-0008, 0009) has the field irrigated mainly below the surface from the adjacent ditches, with sporadic flash floods, and gives no dates or amounts, so the water goes on as soil irrigation (method 1), not canopy."
   },
   {
    "event_type": "harvest",
@@ -465,10 +735,19 @@
   },
   {
    "event_type": "irrigation",
-   "date": "2021-06-21",
-   "amount_mm": 142.8579,
+   "date": "2021-06-06",
+   "amount_mm": 117.8265,
    "method": "soil",
-   "source": "monitoring_product:irrigation/v1.1:irr_ens_001",
+   "source": "monitoring_product:irrigation/v5.5:irr_ens_001",
+   "provenance_class": "imputed",
+   "provenance_note": "Date and amount from the monitoring product for this parcel, which gives the method as canopy. The site record (delta-irrigation-0008, 0009) has the field irrigated mainly below the surface from the adjacent ditches, with sporadic flash floods, and gives no dates or amounts, so the water goes on as soil irrigation (method 1), not canopy."
+  },
+  {
+   "event_type": "irrigation",
+   "date": "2021-06-23",
+   "amount_mm": 118.9621,
+   "method": "soil",
+   "source": "monitoring_product:irrigation/v5.5:irr_ens_001",
    "provenance_class": "imputed",
    "provenance_note": "Date and amount from the monitoring product for this parcel, which gives the method as canopy. The site record (delta-irrigation-0008, 0009) has the field irrigated mainly below the surface from the adjacent ditches, with sporadic flash floods, and gives no dates or amounts, so the water goes on as soil irrigation (method 1), not canopy."
   },
@@ -488,10 +767,10 @@
   },
   {
    "event_type": "irrigation",
-   "date": "2021-07-13",
-   "amount_mm": 142.8579,
+   "date": "2021-07-09",
+   "amount_mm": 117.4366,
    "method": "soil",
-   "source": "monitoring_product:irrigation/v1.1:irr_ens_001",
+   "source": "monitoring_product:irrigation/v5.5:irr_ens_001",
    "provenance_class": "imputed",
    "provenance_note": "Date and amount from the monitoring product for this parcel, which gives the method as canopy. The site record (delta-irrigation-0008, 0009) has the field irrigated mainly below the surface from the adjacent ditches, with sporadic flash floods, and gives no dates or amounts, so the water goes on as soil irrigation (method 1), not canopy."
   },
@@ -511,10 +790,19 @@
   },
   {
    "event_type": "irrigation",
-   "date": "2021-08-09",
-   "amount_mm": 142.8579,
+   "date": "2021-07-25",
+   "amount_mm": 117.5078,
    "method": "soil",
-   "source": "monitoring_product:irrigation/v1.1:irr_ens_001",
+   "source": "monitoring_product:irrigation/v5.5:irr_ens_001",
+   "provenance_class": "imputed",
+   "provenance_note": "Date and amount from the monitoring product for this parcel, which gives the method as canopy. The site record (delta-irrigation-0008, 0009) has the field irrigated mainly below the surface from the adjacent ditches, with sporadic flash floods, and gives no dates or amounts, so the water goes on as soil irrigation (method 1), not canopy."
+  },
+  {
+   "event_type": "irrigation",
+   "date": "2021-08-11",
+   "amount_mm": 119.0405,
+   "method": "soil",
+   "source": "monitoring_product:irrigation/v5.5:irr_ens_001",
    "provenance_class": "imputed",
    "provenance_note": "Date and amount from the monitoring product for this parcel, which gives the method as canopy. The site record (delta-irrigation-0008, 0009) has the field irrigated mainly below the surface from the adjacent ditches, with sporadic flash floods, and gives no dates or amounts, so the water goes on as soil irrigation (method 1), not canopy."
   },
@@ -534,10 +822,19 @@
   },
   {
    "event_type": "irrigation",
-   "date": "2021-09-10",
-   "amount_mm": 142.8579,
+   "date": "2021-08-31",
+   "amount_mm": 120.0383,
    "method": "soil",
-   "source": "monitoring_product:irrigation/v1.1:irr_ens_001",
+   "source": "monitoring_product:irrigation/v5.5:irr_ens_001",
+   "provenance_class": "imputed",
+   "provenance_note": "Date and amount from the monitoring product for this parcel, which gives the method as canopy. The site record (delta-irrigation-0008, 0009) has the field irrigated mainly below the surface from the adjacent ditches, with sporadic flash floods, and gives no dates or amounts, so the water goes on as soil irrigation (method 1), not canopy."
+  },
+  {
+   "event_type": "irrigation",
+   "date": "2021-09-22",
+   "amount_mm": 114.676,
+   "method": "soil",
+   "source": "monitoring_product:irrigation/v5.5:irr_ens_001",
    "provenance_class": "imputed",
    "provenance_note": "Date and amount from the monitoring product for this parcel, which gives the method as canopy. The site record (delta-irrigation-0008, 0009) has the field irrigated mainly below the surface from the adjacent ditches, with sporadic flash floods, and gives no dates or amounts, so the water goes on as soil irrigation (method 1), not canopy."
   },
@@ -556,6 +853,24 @@
    "provenance_note": "No record dates this cutting; dated from the fall in the tower NDVI cycle in Wang 2024 Fig. 3.1, to within about 3 to 5 days, so the event is imputed. The site record gives about six cuttings a year (delta-harvest-0010). Wang 2024 Fig. 3.1 (dissertation p. 52), 2021 panel: NDVI falls from about 0.69 (last high value, 2021-10-12) to 0.43 (2021-10-17); the cutting is dated within that fall. Digitized from the figure image in the organization#298 research (2026-11-03); the fall checked by eye against the figure on 2026-11-08, the date not re-digitized."
   },
   {
+   "event_type": "irrigation",
+   "date": "2022-03-14",
+   "amount_mm": 115.654,
+   "method": "soil",
+   "source": "monitoring_product:irrigation/v5.5:irr_ens_001",
+   "provenance_class": "imputed",
+   "provenance_note": "Date and amount from the monitoring product for this parcel, which gives the method as canopy. The site record (delta-irrigation-0008, 0009) has the field irrigated mainly below the surface from the adjacent ditches, with sporadic flash floods, and gives no dates or amounts, so the water goes on as soil irrigation (method 1), not canopy."
+  },
+  {
+   "event_type": "irrigation",
+   "date": "2022-04-27",
+   "amount_mm": 117.4362,
+   "method": "soil",
+   "source": "monitoring_product:irrigation/v5.5:irr_ens_001",
+   "provenance_class": "imputed",
+   "provenance_note": "Date and amount from the monitoring product for this parcel, which gives the method as canopy. The site record (delta-irrigation-0008, 0009) has the field irrigated mainly below the surface from the adjacent ditches, with sporadic flash floods, and gives no dates or amounts, so the water goes on as soil irrigation (method 1), not canopy."
+  },
+  {
    "event_type": "harvest",
    "date": "2022-05-05",
    "crop_display": "Alfalfa",
@@ -568,6 +883,15 @@
    "source": "Wang 2024, UC Berkeley PhD dissertation, Fig. 3.1 (US-Bi1 tower NDVI)",
    "provenance_class": "imputed",
    "provenance_note": "No record dates this cutting; dated from the fall in the tower NDVI cycle in Wang 2024 Fig. 3.1, to within about 3 to 5 days, so the event is imputed. The site record gives about six cuttings a year (delta-harvest-0010). Wang 2024 Fig. 3.1 (dissertation p. 52), 2022 panel: NDVI falls from about 0.69 (last high value, 2022-05-04) to 0.39 (2022-05-09); the cutting is dated within that fall. Digitized from the figure image in the organization#298 research (2026-11-03); the fall checked by eye against the figure on 2026-11-08, the date not re-digitized."
+  },
+  {
+   "event_type": "irrigation",
+   "date": "2022-05-19",
+   "amount_mm": 121.63,
+   "method": "soil",
+   "source": "monitoring_product:irrigation/v5.5:irr_ens_001",
+   "provenance_class": "imputed",
+   "provenance_note": "Date and amount from the monitoring product for this parcel, which gives the method as canopy. The site record (delta-irrigation-0008, 0009) has the field irrigated mainly below the surface from the adjacent ditches, with sporadic flash floods, and gives no dates or amounts, so the water goes on as soil irrigation (method 1), not canopy."
   },
   {
    "event_type": "harvest",
@@ -585,10 +909,19 @@
   },
   {
    "event_type": "irrigation",
-   "date": "2022-07-05",
-   "amount_mm": 142.8579,
+   "date": "2022-06-07",
+   "amount_mm": 117.7795,
    "method": "soil",
-   "source": "monitoring_product:irrigation/v1.1:irr_ens_001",
+   "source": "monitoring_product:irrigation/v5.5:irr_ens_001",
+   "provenance_class": "imputed",
+   "provenance_note": "Date and amount from the monitoring product for this parcel, which gives the method as canopy. The site record (delta-irrigation-0008, 0009) has the field irrigated mainly below the surface from the adjacent ditches, with sporadic flash floods, and gives no dates or amounts, so the water goes on as soil irrigation (method 1), not canopy."
+  },
+  {
+   "event_type": "irrigation",
+   "date": "2022-06-24",
+   "amount_mm": 116.6943,
+   "method": "soil",
+   "source": "monitoring_product:irrigation/v5.5:irr_ens_001",
    "provenance_class": "imputed",
    "provenance_note": "Date and amount from the monitoring product for this parcel, which gives the method as canopy. The site record (delta-irrigation-0008, 0009) has the field irrigated mainly below the surface from the adjacent ditches, with sporadic flash floods, and gives no dates or amounts, so the water goes on as soil irrigation (method 1), not canopy."
   },
@@ -608,28 +941,64 @@
   },
   {
    "event_type": "irrigation",
-   "date": "2022-07-29",
-   "amount_mm": 142.8579,
+   "date": "2022-07-11",
+   "amount_mm": 115.4184,
    "method": "soil",
-   "source": "monitoring_product:irrigation/v1.1:irr_ens_001",
+   "source": "monitoring_product:irrigation/v5.5:irr_ens_001",
    "provenance_class": "imputed",
    "provenance_note": "Date and amount from the monitoring product for this parcel, which gives the method as canopy. The site record (delta-irrigation-0008, 0009) has the field irrigated mainly below the surface from the adjacent ditches, with sporadic flash floods, and gives no dates or amounts, so the water goes on as soil irrigation (method 1), not canopy."
   },
   {
    "event_type": "irrigation",
-   "date": "2022-08-28",
-   "amount_mm": 142.8579,
+   "date": "2022-07-27",
+   "amount_mm": 118.5193,
    "method": "soil",
-   "source": "monitoring_product:irrigation/v1.1:irr_ens_001",
+   "source": "monitoring_product:irrigation/v5.5:irr_ens_001",
    "provenance_class": "imputed",
    "provenance_note": "Date and amount from the monitoring product for this parcel, which gives the method as canopy. The site record (delta-irrigation-0008, 0009) has the field irrigated mainly below the surface from the adjacent ditches, with sporadic flash floods, and gives no dates or amounts, so the water goes on as soil irrigation (method 1), not canopy."
   },
   {
    "event_type": "irrigation",
-   "date": "2022-10-08",
-   "amount_mm": 142.8579,
+   "date": "2022-08-14",
+   "amount_mm": 118.5932,
    "method": "soil",
-   "source": "monitoring_product:irrigation/v1.1:irr_ens_001",
+   "source": "monitoring_product:irrigation/v5.5:irr_ens_001",
+   "provenance_class": "imputed",
+   "provenance_note": "Date and amount from the monitoring product for this parcel, which gives the method as canopy. The site record (delta-irrigation-0008, 0009) has the field irrigated mainly below the surface from the adjacent ditches, with sporadic flash floods, and gives no dates or amounts, so the water goes on as soil irrigation (method 1), not canopy."
+  },
+  {
+   "event_type": "irrigation",
+   "date": "2022-09-01",
+   "amount_mm": 115.1095,
+   "method": "soil",
+   "source": "monitoring_product:irrigation/v5.5:irr_ens_001",
+   "provenance_class": "imputed",
+   "provenance_note": "Date and amount from the monitoring product for this parcel, which gives the method as canopy. The site record (delta-irrigation-0008, 0009) has the field irrigated mainly below the surface from the adjacent ditches, with sporadic flash floods, and gives no dates or amounts, so the water goes on as soil irrigation (method 1), not canopy."
+  },
+  {
+   "event_type": "irrigation",
+   "date": "2022-09-25",
+   "amount_mm": 119.1047,
+   "method": "soil",
+   "source": "monitoring_product:irrigation/v5.5:irr_ens_001",
+   "provenance_class": "imputed",
+   "provenance_note": "Date and amount from the monitoring product for this parcel, which gives the method as canopy. The site record (delta-irrigation-0008, 0009) has the field irrigated mainly below the surface from the adjacent ditches, with sporadic flash floods, and gives no dates or amounts, so the water goes on as soil irrigation (method 1), not canopy."
+  },
+  {
+   "event_type": "irrigation",
+   "date": "2022-11-03",
+   "amount_mm": 115.5775,
+   "method": "soil",
+   "source": "monitoring_product:irrigation/v5.5:irr_ens_001",
+   "provenance_class": "imputed",
+   "provenance_note": "Date and amount from the monitoring product for this parcel, which gives the method as canopy. The site record (delta-irrigation-0008, 0009) has the field irrigated mainly below the surface from the adjacent ditches, with sporadic flash floods, and gives no dates or amounts, so the water goes on as soil irrigation (method 1), not canopy."
+  },
+  {
+   "event_type": "irrigation",
+   "date": "2023-04-29",
+   "amount_mm": 116.88,
+   "method": "soil",
+   "source": "monitoring_product:irrigation/v5.5:irr_ens_001",
    "provenance_class": "imputed",
    "provenance_note": "Date and amount from the monitoring product for this parcel, which gives the method as canopy. The site record (delta-irrigation-0008, 0009) has the field irrigated mainly below the surface from the adjacent ditches, with sporadic flash floods, and gives no dates or amounts, so the water goes on as soil irrigation (method 1), not canopy."
   },
@@ -648,6 +1017,15 @@
    "provenance_note": "No record dates this cutting; dated from the fall in the tower NDVI cycle in Wang 2024 Fig. 3.1, to within about 3 to 5 days, so the event is imputed. The site record gives about six cuttings a year (delta-harvest-0010). Wang 2024 Fig. 3.1 (dissertation p. 52), 2023 panel: NDVI falls from about 0.65 (last high value, 2023-05-09) to 0.30 (2023-05-13); the cutting is dated within that fall. Digitized from the figure image in the organization#298 research (2026-11-03); the fall checked by eye against the figure on 2026-11-08, the date not re-digitized."
   },
   {
+   "event_type": "irrigation",
+   "date": "2023-05-26",
+   "amount_mm": 115.7382,
+   "method": "soil",
+   "source": "monitoring_product:irrigation/v5.5:irr_ens_001",
+   "provenance_class": "imputed",
+   "provenance_note": "Date and amount from the monitoring product for this parcel, which gives the method as canopy. The site record (delta-irrigation-0008, 0009) has the field irrigated mainly below the surface from the adjacent ditches, with sporadic flash floods, and gives no dates or amounts, so the water goes on as soil irrigation (method 1), not canopy."
+  },
+  {
    "event_type": "harvest",
    "date": "2023-06-13",
    "crop_display": "Alfalfa",
@@ -660,6 +1038,24 @@
    "source": "Wang 2024, UC Berkeley PhD dissertation, Fig. 3.1 (US-Bi1 tower NDVI)",
    "provenance_class": "imputed",
    "provenance_note": "No record dates this cutting; dated from the fall in the tower NDVI cycle in Wang 2024 Fig. 3.1, to within about 3 to 5 days, so the event is imputed. The site record gives about six cuttings a year (delta-harvest-0010). Wang 2024 Fig. 3.1 (dissertation p. 52), 2023 panel: NDVI falls from about 0.66 (last high value, 2023-06-11) to 0.29 (2023-06-16); the cutting is dated within that fall. Digitized from the figure image in the organization#298 research (2026-11-03); the fall checked by eye against the figure on 2026-11-08, the date not re-digitized."
+  },
+  {
+   "event_type": "irrigation",
+   "date": "2023-06-17",
+   "amount_mm": 117.8089,
+   "method": "soil",
+   "source": "monitoring_product:irrigation/v5.5:irr_ens_001",
+   "provenance_class": "imputed",
+   "provenance_note": "Date and amount from the monitoring product for this parcel, which gives the method as canopy. The site record (delta-irrigation-0008, 0009) has the field irrigated mainly below the surface from the adjacent ditches, with sporadic flash floods, and gives no dates or amounts, so the water goes on as soil irrigation (method 1), not canopy."
+  },
+  {
+   "event_type": "irrigation",
+   "date": "2023-07-05",
+   "amount_mm": 117.4189,
+   "method": "soil",
+   "source": "monitoring_product:irrigation/v5.5:irr_ens_001",
+   "provenance_class": "imputed",
+   "provenance_note": "Date and amount from the monitoring product for this parcel, which gives the method as canopy. The site record (delta-irrigation-0008, 0009) has the field irrigated mainly below the surface from the adjacent ditches, with sporadic flash floods, and gives no dates or amounts, so the water goes on as soil irrigation (method 1), not canopy."
   },
   {
    "event_type": "harvest",
@@ -676,6 +1072,24 @@
    "provenance_note": "No record dates this cutting; dated from the fall in the tower NDVI cycle in Wang 2024 Fig. 3.1, to within about 3 to 5 days, so the event is imputed. The site record gives about six cuttings a year (delta-harvest-0010). Wang 2024 Fig. 3.1 (dissertation p. 52), 2023 panel: NDVI falls from about 0.63 (last high value, 2023-07-13) to 0.29 (2023-07-22); the cutting is dated within that fall. Digitized from the figure image in the organization#298 research (2026-11-03); the fall checked by eye against the figure on 2026-11-08, the date not re-digitized."
   },
   {
+   "event_type": "irrigation",
+   "date": "2023-07-22",
+   "amount_mm": 114.8642,
+   "method": "soil",
+   "source": "monitoring_product:irrigation/v5.5:irr_ens_001",
+   "provenance_class": "imputed",
+   "provenance_note": "Date and amount from the monitoring product for this parcel, which gives the method as canopy. The site record (delta-irrigation-0008, 0009) has the field irrigated mainly below the surface from the adjacent ditches, with sporadic flash floods, and gives no dates or amounts, so the water goes on as soil irrigation (method 1), not canopy."
+  },
+  {
+   "event_type": "irrigation",
+   "date": "2023-08-09",
+   "amount_mm": 118.3156,
+   "method": "soil",
+   "source": "monitoring_product:irrigation/v5.5:irr_ens_001",
+   "provenance_class": "imputed",
+   "provenance_note": "Date and amount from the monitoring product for this parcel, which gives the method as canopy. The site record (delta-irrigation-0008, 0009) has the field irrigated mainly below the surface from the adjacent ditches, with sporadic flash floods, and gives no dates or amounts, so the water goes on as soil irrigation (method 1), not canopy."
+  },
+  {
    "event_type": "harvest",
    "date": "2023-08-16",
    "crop_display": "Alfalfa",
@@ -690,6 +1104,15 @@
    "provenance_note": "No record dates this cutting; dated from the fall in the tower NDVI cycle in Wang 2024 Fig. 3.1, to within about 3 to 5 days, so the event is imputed. The site record gives about six cuttings a year (delta-harvest-0010). Wang 2024 Fig. 3.1 (dissertation p. 52), 2023 panel: NDVI falls from about 0.62 (last high value, 2023-08-15) to 0.31 (2023-08-20); the cutting is dated within that fall. Digitized from the figure image in the organization#298 research (2026-11-03); the fall checked by eye against the figure on 2026-11-08, the date not re-digitized."
   },
   {
+   "event_type": "irrigation",
+   "date": "2023-08-28",
+   "amount_mm": 115.0311,
+   "method": "soil",
+   "source": "monitoring_product:irrigation/v5.5:irr_ens_001",
+   "provenance_class": "imputed",
+   "provenance_note": "Date and amount from the monitoring product for this parcel, which gives the method as canopy. The site record (delta-irrigation-0008, 0009) has the field irrigated mainly below the surface from the adjacent ditches, with sporadic flash floods, and gives no dates or amounts, so the water goes on as soil irrigation (method 1), not canopy."
+  },
+  {
    "event_type": "harvest",
    "date": "2023-09-20",
    "crop_display": "Alfalfa",
@@ -702,6 +1125,15 @@
    "source": "Wang 2024, UC Berkeley PhD dissertation, Fig. 3.1 (US-Bi1 tower NDVI)",
    "provenance_class": "imputed",
    "provenance_note": "No record dates this cutting; dated from the fall in the tower NDVI cycle in Wang 2024 Fig. 3.1, to within about 3 to 5 days, so the event is imputed. The site record gives about six cuttings a year (delta-harvest-0010). Wang 2024 Fig. 3.1 (dissertation p. 52), 2023 panel: NDVI falls from about 0.55 (last high value, 2023-09-19) to 0.29 (2023-09-23); the cutting is dated within that fall. Digitized from the figure image in the organization#298 research (2026-11-03); the fall checked by eye against the figure on 2026-11-08, the date not re-digitized."
+  },
+  {
+   "event_type": "irrigation",
+   "date": "2023-09-21",
+   "amount_mm": 116.0339,
+   "method": "soil",
+   "source": "monitoring_product:irrigation/v5.5:irr_ens_001",
+   "provenance_class": "imputed",
+   "provenance_note": "Date and amount from the monitoring product for this parcel, which gives the method as canopy. The site record (delta-irrigation-0008, 0009) has the field irrigated mainly below the surface from the adjacent ditches, with sporadic flash floods, and gives no dates or amounts, so the water goes on as soil irrigation (method 1), not canopy."
   },
   {
    "event_type": "harvest",

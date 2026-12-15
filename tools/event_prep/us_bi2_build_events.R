@@ -8,7 +8,7 @@
 #   member: the monitoring product's irrigation member, irr_ens_NNN (1 by default)
 # Reads the planting and harvest v5.0 products under $PRODUCTS_INVENTORY/management
 # (pull_inputs.sh) and $CCMMF_WORK/us_bi2_events/own_irrigation.csv (extract_parcel_csvs.R
-# us_bi2 565118, irrigation v1.1).
+# us_bi2 565118, irrigation v5.5).
 #
 # The site record (cal-val-data, US-Bi2__management_field) has corn planted every year from 2017
 # to 2023, UAN applied once a year at planting at 118 kg N/ha (Anthony and Silver 2021), the 2019
@@ -19,10 +19,11 @@
 # 343 kg N/ha a year, 343 in 2019; and the 2019 harvest on 2019-10-03. So the G6 cycle and every
 # fertilization product row are dropped, and the product gives only the days the record lacks.
 #
-# Water (decided 2026-07-16): the irrigation product's zeros in the other years
-# are real, its 2021 and 2022 events are kept, and the field's water table is represented by the
-# winter floods and the run's flood configuration, since SIPNET does not draw water up from a water
-# table and a run without them goes too dry. The winters the record dates are written as floods
+# Water (decided 2026-07-16): the irrigation product's events are kept as given, and the field's
+# water table is represented by the winter floods and the run's flood configuration, since SIPNET
+# does not draw water up from a water table and a run without them goes too dry. The decision was
+# made on irrigation v1.1, which had events only in 2021 and 2022; v5.5 has three or four canopy
+# applications every year. The winters the record dates are written as floods
 # held by the rule US-Twt uses; the spud ditch sub-irrigation is not written.
 
 script_file <- gsub("~+~", " ", sub("^--file=", "", grep("^--file=", commandArgs(trailingOnly = FALSE), value = TRUE)),
@@ -39,8 +40,9 @@ PRODUCT <- "monitoring_product:%s/v5.0 (parcel 565118)"
 KG_HA_TO_KG_M2 <- 1e-4
 
 # The hold rule us_twt_build_events.R uses: 69 mm every 7 d, the median amount (69.46 mm, rounded)
-# and modal interval of the monitoring product's flood events for US-Twt (parcel 590073, irrigation
-# v1.1, irr_ens_001, 2017-2023). A reported winter flood window is held from its first day to its last.
+# and modal interval of the monitoring product's flood events for US-Twt (parcel 590073, irr_ens_001,
+# 2017-2023; 69.43 mm in irrigation v1.1 and 68.78 mm in v5.5, so 69 either way, and 7 d in both).
+# A reported winter flood window is held from its first day to its last.
 FLOOD_MM <- 69; FLOOD_EVERY_D <- 7L; FLOOD_METHOD <- "soil"
 FLOOD_RULE <- sprintf(paste("%d mm every %d d, the hold rule US-Twt uses (the median amount and modal interval of",
                             "the monitoring product's flood events for parcel 590073, 2017-2023)"), FLOOD_MM, FLOOD_EVERY_D)
@@ -167,20 +169,19 @@ year_of <- function(t) setNames(vapply(Filter(function(e) e$event_type == t, eve
 plant_on <- year_of("planting"); harvest_on <- year_of("harvest")
 
 # Surface irrigation: the monitoring product's events for this parcel, kept (2026-07-16). The record
-# has the field irrigated through spud ditches (delta-irrigation-0003) but not on these dates; v5.0
-# has no irrigation rows for this parcel.
-irr_src <- paste0("monitoring_product:irrigation/v1.1:", args$irrigation_member)
+# has the field irrigated through spud ditches (delta-irrigation-0003) but not on these dates.
 irr <- irrigation_member_rows(parcel_csv("us_bi2", "irrigation"), args$irrigation_member,
                               sprintf("%d-01-01", min(YEARS)), sprintf("%d-12-31", max(YEARS)))
+irr_src <- irrigation_source(irr, args$irrigation_member)
 for (i in seq_len(nrow(irr))) {
   r <- irr[i, ]
   add(set_provenance(list(event_type = "irrigation", date = r$date, amount_mm = round(as.numeric(r$amount_mm), 4),
                           method = r$method),
                      "imputed", source = irr_src, note = paste(
-    "Date, amount and method from the monitoring product for this parcel (irrigation v1.1), kept as",
-    "decided on 2026-07-16: the product's zero years are real zeros and its 2021 and 2022 events stay.",
-    "The site record has the field irrigated (spud ditches, delta-irrigation-0003) but not on this",
-    "date, so the event is imputed. Irrigation v5.0 has no rows for this parcel.")))
+    sprintf("Date, amount and method from the monitoring product for this parcel (irrigation %s), kept",
+            irrigation_version(irr)),
+    "as decided on 2026-07-16. The site record has the field irrigated (spud ditches,",
+    "delta-irrigation-0003) but not on this date, so the event is imputed.")))
 }
 
 # Winter floods: every US-Bi2 flooding row of the site record with a dated window, held by the
