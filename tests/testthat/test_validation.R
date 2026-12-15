@@ -87,12 +87,12 @@ test_that("alignment joins each cell to its own window, treatment and unit", {
   obs <- tibble::tibble(
     min_date = as.Date(c(rep("2005-10-01", 4), "2006-10-01", "2006-10-01", "2004-10-01")),
     max_date = as.Date(c(rep("2005-11-01", 4), "2006-11-01", "2006-11-01", "2004-11-01")),
-    sitename = "salinas_socs", variable = "SOC_stock_Mg_ha",
+    crop = NA_character_, sitename = "salinas_socs", variable = "soil_organic_carbon_content",
     value = c(30, 32, 40, 42, 29, 31, 35),
     treatment_id = c("socs_sys1", "socs_sys1", "socs_sys2", "socs_sys2", "socs_sys1",
                      "socs_sys1", "socs_sys1"),
-    replicate_id = "1", min_depth = 0, max_depth = 30, reported_units = "Mg C ha-1",
-    observation_level = "replicate", notes = NA_character_
+    replicate_id = c("1", "2", "1", "2", "1", "2", "1"), min_depth = 0, max_depth = 30,
+    reported_units = "Mg C ha-1", observation_level = "replicate", notes = NA_character_
   )
   cells <- observation_cells(obs, map, runs)
   expect_equal(nrow(cells), 4L)
@@ -105,7 +105,7 @@ test_that("alignment joins each cell to its own window, treatment and unit", {
     window = c("2005", "2006"), mapping = c("soil", "soil_plus_litter")
   ) |>
     dplyr::mutate(
-      sitename = "salinas_socs", obs_variable = "SOC_stock_Mg_ha", phase = NA_character_,
+      sitename = "salinas_socs", obs_variable = "soil_organic_carbon_content", phase = NA_character_,
       min_date = as.Date(paste0(window, "-10-01")), max_date = as.Date(paste0(window, "-11-01")),
       model_date = model_date(min_date, max_date),
       value_native = 3 + (treatment_id == "socs_sys2") - 0.1 * (window == "2006") +
@@ -138,11 +138,11 @@ test_that("rotation phases average member by member, or follow the crop", {
   base <- tibble::tibble(sitename = "russell_ranch_davis", treatment_id = "conv_corn_tomato",
                          member = 1L)
   soc <- dplyr::mutate(base[c(1, 1), ], phase = c("corn-tomato", "tomato-corn"),
-                       obs_variable = "SOC_stock_Mg_ha", mapping = "soil",
+                       obs_variable = "soil_organic_carbon_content", mapping = "soil",
                        min_date = as.Date("2012-10-08"), max_date = as.Date("2012-10-08"),
                        model_date = as.Date("2012-10-08"), value_native = c(4, 5))
   corn <- dplyr::mutate(base[c(1, 1), ], phase = c("corn-tomato", "tomato-corn"),
-                        obs_variable = "corn_total_biomass_kg_ha", mapping = "agb_season_max",
+                        obs_variable = "aboveground_dry_biomass", mapping = "agb_season_max",
                         min_date = as.Date("2013-10-01"), max_date = as.Date("2013-10-01"),
                         model_date = as.Date("2013-10-01"), value_native = c(0.1, 0.3))
   calendar <- tibble::tibble(treatment = "conv_corn_tomato",
@@ -151,4 +151,98 @@ test_that("rotation phases average member by member, or follow the crop", {
   tr <- treatment_values(dplyr::bind_rows(soc, corn), map, calendar)
   expect_equal(tr$value[tr$mapping == "soil"], 45)
   expect_equal(tr$value[tr$mapping == "agb_season_max"], 0.3 * 1e4 / 0.45)
+})
+
+# observation rows in the cal-val-data columns this pass reads
+obs_rows <- function(...) {
+  tibble::tibble(min_date = as.Date("2013-10-01"), max_date = as.Date("2013-10-01"),
+                 crop = NA_character_, sitename = "russell_ranch_davis", variable = NA_character_,
+                 value = NA_real_, treatment_id = "conv_corn_tomato", replicate_id = NA_character_,
+                 min_depth = NA_real_, max_depth = NA_real_, reported_units = NA_character_,
+                 observation_level = "replicate", notes = NA_character_) |>
+    dplyr::select(-dplyr::any_of(names(list(...)))) |>
+    dplyr::bind_cols(tibble::tibble(...))
+}
+russell_runs <- tibble::tibble(sitename = "russell_ranch_davis", treatment_id = "conv_corn_tomato",
+                               phase = c("corn-tomato", "tomato-corn"), run_label = "test",
+                               start_year = 1992L, end_year = 2014L, calibrated = FALSE)
+
+test_that("Century plot labels name the plot, so its east and west halves are one replicate", {
+  expect_equal(plot_label(c("1-4E", "1-4W", "1_3", "1_2W", "1-2", "3", NA, "7-1W")),
+               c("1-4", "1-4", "1-3", "1-2", "1-2", "3", "row 7", "7-1"))
+})
+
+test_that("Russell corn cells average halves to plots and keep only corn", {
+  map <- read_variable_map(map_file)
+  map <- map[map$sitename == "russell_ranch_davis", ]
+  corn <- obs_rows(crop = "corn", variable = "aboveground_dry_biomass",
+                   replicate_id = c("1-3E", "1-3W", "4-5E", "4-5W", "8-9E", "8-9W"),
+                   value = c(30, 32, 20, 22, 40, 42), reported_units = "kg ha-1")
+  # sudangrass under the same variable, plowed under in 2009: not a corn cell
+  sudan <- obs_rows(min_date = as.Date("2009-10-07"), max_date = as.Date("2009-10-07"),
+                    crop = "sudangrass", variable = "aboveground_dry_biomass",
+                    replicate_id = c("1-4E", "1-4W"), value = c(5, 6), reported_units = "kg ha-1")
+  soc <- obs_rows(min_date = as.Date("2012-10-08"), max_date = as.Date("2012-10-08"),
+                  variable = "soil_organic_carbon_content", replicate_id = c("1_3", "1_4"),
+                  value = c(48, 42), min_depth = 0, max_depth = 30, reported_units = "Mg C ha-1")
+  cells <- observation_cells(dplyr::bind_rows(corn, sudan, soc), map, russell_runs)
+  c13 <- cells[cells$obs_variable == "aboveground_dry_biomass", ]
+  expect_equal(nrow(c13), 1L)
+  expect_equal(c13$min_date, as.Date("2013-10-01"))
+  # plot means 31, 21, 41: three plots behind six rows
+  expect_equal(c13$obs_n, 3L)
+  expect_equal(c13$obs_rows, 6L)
+  expect_equal(c13$obs_mean, 31)
+  expect_equal(c13$obs_se, 10 / sqrt(3))
+  s12 <- cells[cells$obs_variable == "soil_organic_carbon_content", ]
+  expect_equal(c(s12$obs_n, s12$obs_mean), c(2, 45))
+})
+
+test_that("observations under the old names stop with the missing variables", {
+  map <- read_variable_map(map_file)
+  map <- map[map$sitename == "russell_ranch_davis", ]
+  old <- obs_rows(crop = "corn", variable = "corn_total_biomass_kg_ha", replicate_id = "1-3E",
+                  value = 30, reported_units = "kg ha-1")
+  expect_error(observation_cells(old, map, russell_runs),
+               "no replicate rows for .*russell_ranch_davis aboveground_dry_biomass")
+})
+
+test_that("a published unit that is not the map's comparison unit stops alignment", {
+  map <- read_variable_map(map_file)
+  map <- map[map$sitename == "modesto_almond_usda" & map$obs_variable == "N2O_flux", ]
+  runs <- tibble::tibble(sitename = "modesto_almond_usda", treatment_id = "compost",
+                         phase = NA_character_, run_label = "test", start_year = 2018L,
+                         end_year = 2019L, calibrated = TRUE)
+  n2o <- obs_rows(min_date = as.Date("2019-05-06"), max_date = as.Date("2019-05-06"),
+                  sitename = "modesto_almond_usda", treatment_id = "compost",
+                  variable = "N2O_flux", replicate_id = c("1", "2"), value = c(1, 2))
+  ok <- observation_cells(dplyr::mutate(n2o, reported_units = "g N2O-N ha-1 day-1"), map, runs)
+  empty <- tibble::tibble(sitename = character(), treatment_id = character(),
+                          obs_variable = character(), mapping = character(),
+                          min_date = as.Date(character()), max_date = as.Date(character()),
+                          model_date = as.Date(character()), member = integer(),
+                          value = numeric())
+  expect_equal(nrow(align_cells(ok, empty, map, runs)), 2L)
+  # the Bouldin chambers publish N2O_flux as gas mass per square metre
+  bad <- observation_cells(dplyr::mutate(n2o, reported_units = "mg N2O m-2 d-1"), map, runs)
+  expect_error(align_cells(bad, empty, map, runs), "observed unit differs")
+})
+
+test_that("Modesto stocks come from the renamed total C and bulk density, unless a stock is published", {
+  site <- function(...) obs_rows(sitename = "modesto_almond_usda", treatment_id = "compost", ...)
+  obs <- dplyr::bind_rows(
+    site(variable = "soil_total_carbon_concentration", replicate_id = c("1", "2"),
+         value = c(1, 2), reported_units = "% dry weight"),
+    site(variable = "soil_bulk_density", observation_level = "zone_mean",
+         value = c(1.4, 1.6), reported_units = "g cm-3")
+  )
+  st <- modesto_stock_rows(obs)
+  expect_equal(st$value, c(1, 2) * 1.5 * 30)
+  expect_equal(unique(st$variable), MODESTO_DERIVED_STOCK)
+  expect_equal(unique(st$reported_units), "Mg C ha-1")
+  expect_error(modesto_stock_rows(dplyr::mutate(obs, reported_units = "g kg-1")),
+               "percent")
+  published <- site(variable = "soil_organic_carbon_content", replicate_id = "1", value = 40,
+                    reported_units = "Mg C ha-1")
+  expect_error(modesto_stock_rows(dplyr::bind_rows(obs, published)), "publishes")
 })

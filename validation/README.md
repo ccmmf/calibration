@@ -20,9 +20,16 @@ Rscript validation/extract_scc.R \
 Rscript validation/align_plot.R --cal-val-data /path/to/cal-val-data
 ```
 
+The validation reads cal-val-data's variable names after organization#302
+(cal-val-data#29); an older checkout stops and names the mapped variables it
+lacks. The committed outputs were built from cal-val-data#29 at `8b31b09`.
+
 On SCC the extraction ran with the `pecan-all` conda R (4.3.3, PEcAn.utils
-1.8.2.9000, ncdf4). The committed outputs were built from cal-val-data `develop`
-at `8f88e95`.
+1.8.2.9000, ncdf4) against cal-val-data `8f88e95`, under the names before
+organization#302; the `obs_variable` keys of `data/model_at_obs.csv` were then
+renamed. Its 94 site, treatment, variable and window keys are the ones
+`extract_scc.R` reads from cal-val-data#29, so the model values did not need a
+new extraction.
 
 | file | what it is |
 |---|---|
@@ -31,10 +38,10 @@ at `8f88e95`.
 | `validation_helpers.R` | the operator, unit conversion, alignment, metrics and effects; sourced by both scripts and by `tests/testthat/test_validation.R` |
 | `data/model_at_obs.csv` | per run, member, mapping and observation window: the model value in its own unit |
 | `data/model_band.csv` | ensemble mean and 5, 50, 95% quantiles over time, in the model unit |
-| `output/aligned.csv` | one row per observation cell and mapping: observed mean, sd, n, se and the ensemble summary in the observation unit |
+| `output/aligned.csv` | one row per observation cell and mapping: observed mean, sd, n (plots), se, the rows behind them, and the ensemble summary in the observation unit |
 | `output/metrics.csv` | bias, MAE, RMSE and 90% coverage per site and per treatment |
 | `output/treatment_effects.csv` | practice minus baseline, observed and modelled, per date and as a period mean |
-| `figures/*.png` | sim vs obs per site, and the paired effects |
+| `figures/*.png` | sim vs obs per site, and the paired effects; written by `align_plot.R` and not committed |
 
 ## Runs
 
@@ -51,18 +58,39 @@ stock.
 
 | observed variable | model output | read as | conversion |
 |---|---|---|---|
-| `SOC_stock_Mg_ha`, 0 to 30 cm (Salinas, Russell) | soil carbon; soil plus litter as a second mapping | the 00:00 step of the window midpoint, the calibration's `read_output_to_G` operator (a 1 October to 1 November window reads 17 October) | kg C m-2 x 10 = Mg C ha-1 |
-| Modesto `total_C_pct`, 0 to 30 cm | soil carbon; soil plus litter | as above | observed stock = total C % x the treatment's mean ring bulk density (g cm-3) x 30 cm, in Mg C ha-1 |
-| `N2O_flux_g_N_ha_d` (Modesto) | `N2O_flux` | the 00:00 step of the sampling day; the day's mean as a second mapping | kg N m-2 s-1 x 8.64e11 = g N ha-1 day-1 |
-| `corn_total_biomass_kg_ha` (Russell) | `AGB` | the largest value from 1 January to the harvest date, in the phase run harvesting corn that year (`runs/russell_ranch/events_treatments/phase_year_summary.csv`) | kg C m-2 x 1e4 / 0.45 = kg dry matter ha-1; the 0.45 g C per g dry matter is assumed |
+| `soil_organic_carbon_content`, 0 to 30 cm (Salinas, Russell) | soil carbon; soil plus litter as a second mapping | the 00:00 step of the window midpoint, the calibration's `read_output_to_G` operator (a 1 October to 1 November window reads 17 October) | kg C m-2 x 10 = Mg C ha-1 |
+| Modesto `soil_total_carbon_concentration` (% dry weight), 0 to 30 cm, scored as `soil_carbon_content_from_total_carbon` | soil carbon; soil plus litter | as above | observed stock = total C % x the treatment's mean ring `soil_bulk_density` (g cm-3) x 30 cm, in Mg C ha-1 |
+| `N2O_flux` (Modesto, g N2O-N ha-1 day-1) | `N2O_flux` | the 00:00 step of the sampling day; the day's mean as a second mapping | kg N m-2 s-1 x 8.64e11 = g N ha-1 day-1 |
+| `aboveground_dry_biomass`, crop `corn` (Russell) | `AGB` | the largest value from 1 January to the harvest date, in the phase run harvesting corn that year (`runs/russell_ranch/events_treatments/phase_year_summary.csv`) | kg C m-2 x 1e4 / 0.45 = kg dry matter ha-1; the 0.45 g C per g dry matter is assumed |
 
-Soil carbon is `soil_organic_carbon_content` where the output has it and
-`TotSoilCarb` minus `litter_carbon_content` where it does not (the Russell runs).
-`TotSoilCarb` is soil plus litter. Russell soil carbon averages the two phase
-runs member by member; the phase runs drew their parameters separately, so that
-pairing is arbitrary. Observation cells are replicate means with their standard
-error; metrics score the ensemble mean, and coverage is the share of observed
-means inside the ensemble 5 to 95% range.
+Russell soil carbon is the published `raffeld_2024` per plot stock (0 to 30 cm
+by equivalent soil mass, September 1993 and October 2012), compared as
+published. It is not rebuilt from the Russell total C and bulk density rows,
+which pair on plot, year and depth for only 279 of 2,180 carbon rows and have no
+1993 bulk density (cal-val-data `raffeld_2024` report). Modesto publishes no
+stock, so its stock is the only derived one, and `modesto_stock_rows()` stops if
+cal-val-data starts publishing one there.
+
+Russell `aboveground_dry_biomass` also holds sudangrass and cover crop rows (in
+`conv_corn_tomato`, the 2009 sudangrass), so the map's `obs_crop` keeps corn
+only. A variable name no longer fixes its unit (`N2O_flux` is g N2O-N ha-1 day-1
+at Modesto and mg N2O m-2 d-1 for the Bouldin chambers), so alignment stops
+where the observed unit differs from the map's `comparison_unit`.
+
+Model soil carbon is the output's `soil_organic_carbon_content` where it has one
+and `TotSoilCarb` minus `litter_carbon_content` where it does not (the Russell
+runs). `TotSoilCarb` is soil plus litter. Russell soil carbon averages the two
+phase runs member by member; the phase runs drew their parameters separately, so
+that pairing is arbitrary.
+
+Observation cells are means over plots with their standard error. Russell rows
+carry the Century Experiment plot label, with E or W for the east or west half
+(`1-4E`; `raffeld_2024` writes `1_3`), so the halves of a plot are averaged first
+and `obs_n` counts plots, `obs_rows` the rows behind them. In 11 of the 16 Russell
+corn cells both halves were sampled, 6 rows on 3 plots; from 2003 to 2007 one
+half of each plot was. Salinas blocks and Modesto replicates are one row each.
+Metrics score the ensemble mean, and coverage is the share of observed means
+inside the ensemble 5 to 95% range.
 
 ## Results
 

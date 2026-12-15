@@ -6,16 +6,23 @@
 # calibration score on the same slot are the same quantity. Model values are
 # converted to the observation's published unit; the one exception is Modesto
 # soil carbon, published as a concentration, which is converted to a stock here.
+#
+# Variable names are cal-val-data's after organization#302 (cal-val-data#29); an
+# older checkout stops in observation_cells() with the mapped variables it lacks.
 
 # Columns of cal-val-data data/observations.csv that this pass reads. Everything
 # is read as character first: readr guesses types from leading rows, and a column
 # empty for the first few thousand rows would silently become logical.
-OBS_COLS <- c("min_date", "max_date", "sitename", "variable", "value",
+OBS_COLS <- c("min_date", "max_date", "crop", "sitename", "variable", "value",
               "treatment_id", "replicate_id", "min_depth", "max_depth",
               "reported_units", "observation_level", "notes")
 
 # Depth of the Modesto total carbon cores (Nichols et al. 2024, 0 to 30 cm).
 MODESTO_CORE_DEPTH_CM <- 30
+
+# The validation's own name for the Modesto stock derived from total C; not a
+# cal-val-data variable.
+MODESTO_DERIVED_STOCK <- "soil_carbon_content_from_total_carbon"
 
 read_observations <- function(path) {
   obs <- readr::read_csv(path, col_types = readr::cols(.default = readr::col_character()),
@@ -120,49 +127,100 @@ stock_from_concentration <- function(c_pct, bd_g_cm3, depth_cm) {
 ##' Each replicate's total C (0 to 30 cm) times its treatment's mean bulk
 ##' density over the three emitter distances, times 30 cm. The rings were about
 ##' 5 cm tall at an unreported depth, so the bulk density is a surface value
-##' applied to the whole core.
+##' applied to the whole core. A published stock is preferred to this
+##' derivation, so the function stops if cal-val-data starts publishing one for
+##' Modesto: the variable map should then compare those rows instead.
 modesto_stock_rows <- function(obs) {
   site <- obs[obs$sitename == "modesto_almond_usda", ]
-  bd <- site[site$variable == "bulk_density_g_cm3" & site$observation_level == "zone_mean", ]
-  bd <- dplyr::summarize(bd, bd = mean(value), n_zones = dplyr::n(), .by = treatment_id)
-  tc <- site[site$variable == "total_C_pct" & site$observation_level == "replicate", ]
+  if (any(site$variable == "soil_organic_carbon_content")) {
+    stop("cal-val-data publishes soil_organic_carbon_content for Modesto; compare those ",
+         "rows instead of deriving stocks from total C and bulk density")
+  }
+  bd <- site[site$variable == "soil_bulk_density" & site$observation_level == "zone_mean", ]
+  tc <- site[site$variable == "soil_total_carbon_concentration" &
+               site$observation_level == "replicate", ]
   if (nrow(tc) == 0L) return(tc[0, ])
+  # the renamed variables carry several units across sites; the arithmetic in
+  # stock_from_concentration() holds only for percent and g cm-3
+  if (!all(tc$reported_units %in% c("%", "% dry weight")) ||
+      !all(bd$reported_units == "g cm-3")) {
+    stop("Modesto total C must be in percent and bulk density in g cm-3")
+  }
+  bd <- dplyr::summarize(bd, bd = mean(value), n_zones = dplyr::n(), .by = treatment_id)
   if (!all(tc$treatment_id %in% bd$treatment_id)) {
     stop("Modesto total C rows without a bulk density for their treatment")
   }
   tc$value <- stock_from_concentration(tc$value, bd$bd[match(tc$treatment_id, bd$treatment_id)],
                                        MODESTO_CORE_DEPTH_CM)
-  tc$variable <- "SOC_stock_from_total_C_Mg_ha"
+  tc$variable <- MODESTO_DERIVED_STOCK
   tc$reported_units <- "Mg C ha-1"
   tc
 }
 
+##' The plot a replicate row was measured on.
+##'
+##' Russell Ranch rows carry the Century Experiment plot label, then E or W
+##' where the row is the east or west half of the plot (`1-4E`, `1-4W`), and
+##' raffeld_2024 writes the same plots with an underscore (`1_3`). Both become
+##' the plot (`1-4`, `1-3`), so the two halves of one plot count as one
+##' replicate. Any other label (Salinas blocks, Modesto replicates) is its own
+##' replicate; a row without a label is a replicate of its own.
+plot_label <- function(replicate_id) {
+  century <- !is.na(replicate_id) & grepl("^[0-9]+[-_][0-9]+[EW]?$", replicate_id)
+  plot <- replicate_id
+  plot[century] <- sub("[EW]$", "", sub("_", "-", replicate_id[century], fixed = TRUE))
+  missing <- is.na(plot)
+  plot[missing] <- paste0("row ", which(missing))
+  plot
+}
+
 ##' One row per observation cell: site, treatment, variable, date window and
-##' depth, with the replicate mean, sd, n and standard error.
+##' depth, with the mean over plots, sd, n and standard error.
 ##'
 ##' Only replicate level rows of the mapped variables at the simulated
-##' treatments are used. Rows with no value are counted and dropped.
+##' treatments are used, and where the map names an `obs_crop`, only rows of
+##' that crop (Russell Ranch aboveground_dry_biomass also holds cover crop and
+##' sudangrass rows). Rows with no value are counted and dropped. Rows of one
+##' plot are averaged first (plot_label()), so `obs_n` counts plots and
+##' `obs_rows` the rows behind them. Every mapped site and variable must find
+##' at least one cell.
 observation_cells <- function(obs, map, runs) {
   obs <- dplyr::bind_rows(obs, modesto_stock_rows(obs))
-  keys <- dplyr::distinct(map, sitename, obs_variable)
+  keys <- dplyr::distinct(map, sitename, obs_variable, obs_crop)
+  if (anyDuplicated(keys[, c("sitename", "obs_variable")])) {
+    stop("a site and variable carry more than one obs_crop in the variable map")
+  }
   trts <- dplyr::distinct(runs, sitename, treatment_id)
   rows <- obs |>
-    dplyr::semi_join(keys, by = c("sitename", variable = "obs_variable")) |>
+    dplyr::inner_join(keys, by = c("sitename", variable = "obs_variable")) |>
+    dplyr::filter(is.na(obs_crop) | (!is.na(crop) & crop == obs_crop)) |>
+    dplyr::select(-obs_crop) |>
     dplyr::semi_join(trts, by = c("sitename", "treatment_id")) |>
     dplyr::filter(observation_level == "replicate")
   no_value <- sum(is.na(rows$value))
   if (no_value > 0L) message(no_value, " replicate row(s) without a value dropped")
   rows <- rows[!is.na(rows$value), ]
+  absent <- dplyr::anti_join(keys, rows, by = c("sitename", obs_variable = "variable"))
+  if (nrow(absent) > 0L) {
+    stop("no replicate rows for ", paste(absent$sitename, absent$obs_variable, collapse = ", "),
+         "; variable names are cal-val-data's after organization#302 (cal-val-data#29)")
+  }
   units <- dplyr::distinct(rows, sitename, variable, reported_units)
   if (anyDuplicated(units[, c("sitename", "variable")])) {
     stop("a variable carries more than one unit at one site")
   }
+  cell <- c("sitename", "treatment_id", "obs_variable", "min_date", "max_date", "min_depth",
+            "max_depth")
   rows |>
     dplyr::rename(obs_variable = variable) |>
+    dplyr::mutate(plot = plot_label(replicate_id)) |>
+    dplyr::summarize(value = mean(value), n_rows = dplyr::n(),
+                     reported_units = dplyr::first(reported_units),
+                     .by = dplyr::all_of(c(cell, "plot"))) |>
     dplyr::summarize(
       obs_mean = mean(value), obs_sd = stats::sd(value), obs_n = dplyr::n(),
-      obs_unit = dplyr::first(reported_units),
-      .by = c(sitename, treatment_id, obs_variable, min_date, max_date, min_depth, max_depth)
+      obs_rows = sum(n_rows), obs_unit = dplyr::first(reported_units),
+      .by = dplyr::all_of(cell)
     ) |>
     dplyr::mutate(obs_se = obs_sd / sqrt(obs_n), .after = obs_n) |>
     dplyr::arrange(sitename, obs_variable, treatment_id, min_date)
@@ -217,6 +275,11 @@ treatment_values <- function(model_at_obs, map, phase_calendar = NULL) {
 
 ##' Observation cells joined to the model ensemble summary, one row per cell and
 ##' mapping. Cells the runs do not cover keep NA model columns and a note.
+##'
+##' The observed unit must be the map's comparison unit: after organization#302
+##' a variable name no longer carries its unit (N2O_flux is g N2O-N ha-1 day-1 at
+##' Modesto and mg N2O m-2 d-1 at Bouldin), so the map's conversion factor is
+##' checked against the unit the rows publish.
 align_cells <- function(cells, model_tr, map, runs) {
   ens <- model_tr |>
     dplyr::summarize(
@@ -230,6 +293,13 @@ align_cells <- function(cells, model_tr, map, runs) {
                                                model_variable, operator, comparison_unit,
                                                primary, calibration_role),
                           by = c("sitename", "obs_variable"), relationship = "many-to-many")
+  off <- dplyr::distinct(cm[cm$obs_unit != cm$comparison_unit, ],
+                         sitename, obs_variable, obs_unit, comparison_unit)
+  if (nrow(off) > 0L) {
+    stop("observed unit differs from the map's comparison unit: ",
+         paste0(off$sitename, " ", off$obs_variable, " is ", off$obs_unit, ", map says ",
+                off$comparison_unit, collapse = "; "))
+  }
   out <- dplyr::left_join(cm, ens, by = c("sitename", "treatment_id", "obs_variable",
                                           "mapping", "min_date", "max_date"))
   window <- runs |>

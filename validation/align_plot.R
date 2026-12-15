@@ -125,7 +125,7 @@ save(soc_plot("russell_ranch_davis", phase = "mean", ncol = 1) +
      "russell_soc.png", 8, 4)
 
 n2o_band <- band_in_units("modesto_almond_usda", "N2O_flux")
-n2o_obs <- obs_points("modesto_almond_usda", "N2O_flux_g_N_ha_d")
+n2o_obs <- obs_points("modesto_almond_usda", "N2O_flux")
 n2o_model <- n2o_obs[!is.na(n2o_obs$model_mean), ]
 save(ggplot2::ggplot() +
        ggplot2::geom_ribbon(data = n2o_band, ggplot2::aes(date, ymin = q05, ymax = q95),
@@ -149,7 +149,8 @@ save(ggplot2::ggplot() +
        ggplot2::theme(legend.position = "bottom", panel.grid.minor = ggplot2::element_blank()),
      "modesto_n2o.png", 9, 4)
 
-corn <- aligned[aligned$obs_variable == "corn_total_biomass_kg_ha", ]
+corn <- aligned[aligned$sitename == "russell_ranch_davis" &
+                  aligned$obs_variable == "aboveground_dry_biomass", ]
 corn$year <- as.integer(format(corn$min_date, "%Y"))
 save(ggplot2::ggplot(corn, ggplot2::aes(year)) +
        ggplot2::geom_linerange(ggplot2::aes(ymin = model_q05, ymax = model_q95,
@@ -168,7 +169,7 @@ save(ggplot2::ggplot(corn, ggplot2::aes(year)) +
        ggplot2::theme(legend.position = "bottom", panel.grid.minor = ggplot2::element_blank()),
      "russell_corn_biomass.png", 8, 4)
 
-eff <- effects[grepl("^mean", effects$period) | effects$obs_variable == "SOC_stock_from_total_C_Mg_ha", ]
+eff <- effects[grepl("^mean", effects$period) | effects$obs_variable == MODESTO_DERIVED_STOCK, ]
 eff$label <- paste0(eff$practice, " - ", eff$baseline)
 eff$panel <- paste0(eff$sitename, ": ", eff$obs_variable, " (", eff$comparison_unit, ")")
 save(ggplot2::ggplot(eff, ggplot2::aes(y = label)) +
