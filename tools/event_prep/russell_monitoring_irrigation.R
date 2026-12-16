@@ -1,7 +1,7 @@
 #!/usr/bin/env Rscript
 # Season irrigation totals and timing of the monitoring irrigation product for corn, tomato and
-# alfalfa parcels near Russell Ranch. The corn and tomato totals are the check David asked for on
-# the 2026-10-29 call before reading Tautges et al. (2019)'s "33.6 mm per year" for furrow
+# alfalfa parcels near Russell Ranch. The corn and tomato totals are the check made before
+# reading Tautges et al. (2019)'s "33.6 mm per year" for furrow
 # irrigated maize and tomato as inches; the product estimates irrigation from evapotranspiration
 # and does not see water that drains, so they are a lower bound. The timing (days from the
 # season's start to the first event and from the last event to its end) places

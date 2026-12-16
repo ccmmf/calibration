@@ -91,10 +91,10 @@ irrigation from the rules below. Planting and harvest are the generator's events
 phase by plot id, plus what the logs miss. **Planting amounts are still the generator's prior
 fills** (`prior_filled` on each event): leaf C from a processing-tomato baseline for every crop,
 a median of 0.0034 kg C/m2 (0.0020 to 0.0048). A filled planting takes the median of those same
-priors in its phase, so it matches its neighbours (proposed on calibration#10 and agreed by
-Akash and David). The monitoring planting product near the site gives similar leaf C: medians of
-0.0038 kg C/m2 for G2 wheat, 0.0046 for F16 corn and 0.0053 for T32 tomato (v5.0, within 25 km,
-2016 to 2023). The priors are remaining weaknesses listed when ccmmf/uncertainty#6 was closed.
+priors in its phase, so it matches its neighbours (calibration#10). The monitoring planting
+product near the site gives similar leaf C: medians of 0.0038 kg C/m2 for G2 wheat, 0.0046 for
+F16 corn and 0.0053 for T32 tomato (v5.0, within 25 km, 2016 to 2023). The priors are remaining
+weaknesses listed when ccmmf/uncertainty#6 was closed.
 
 ## Harvest fractions
 
@@ -103,14 +103,14 @@ source; `harvest_lookup_row` on each event names the one used. The generator's d
 grain-harvest prior is dropped. Wheat, alfalfa and hay take the harvest lookup the other
 calibration sites use (`s3://carb/management/plant_traits/harvest_lookup.csv`, dated 2026-08-06,
 md5 `defbff0c0b86ae9ff6db07d520813538`), the values the monitoring harvest product carries,
-rounded to three decimals as Akash gave them on calibration#10. Corn and tomato take what the
-site's own samples say the harvest removed instead (Aritra, 2026-10-31), the machine harvested
+rounded to three decimals as given on calibration#10. Corn and tomato take what the
+site's own samples say the harvest removed instead, the machine harvested
 share since organization#302 (below), and the script recomputes both from the package. This
 departs on purpose from the shared lookup agreed on calibration#10: the site's samples are source data, which comes first in the fill order
 (`tools/event_prep/README.md`, "Filling missing events"), and the residue left in the field is
 what feeds soil carbon. Every row takes 100% of the biomass as removed or to litter, so
-a harvest ends the crop; an intermediate alfalfa cutting does not (below). David suggested DSSAT
-parameters if more values were needed; none were.
+a harvest ends the crop; an intermediate alfalfa cutting does not (below). DSSAT parameters
+were the fallback had more values been needed (calibration#10); none were.
 
 | crop | row | above removed | above to litter | below removed | below to litter | events |
 |---|---|---|---|---|---|---|
@@ -127,7 +127,8 @@ parameters if more values were needed; none were.
 - Alfalfa is cut six or seven times a year. With the full P1 row the roots went to litter
   at the first cutting, so SIPNET killed the stand on 2013-04-10 and the later cuttings acted
   on nothing. An intermediate cutting now removes the P1 aboveground share and leaves the
-  stubble and roots alive (David on calibration#10). Only the last cutting before the next
+  stubble and roots alive, as a cutting that does not end the stand leaves living biomass
+  (calibration#10). Only the last cutting before the next
   planting would take the full row; the stand planted 2012-10-04 is still growing at the end
   of 2014, so all 13 cuttings in the files are intermediate. The monitoring product has one
   P1 harvest a year with the full row, so it has no cutting values to use instead.
@@ -140,7 +141,7 @@ parameters if more values were needed; none were.
   (`century_package_issues.md`, item 49). The machine harvest is what leaves the field, so it
   sets the removed share (organization#302, 2026-11-09). The harvest takes the red fruit; the green fruit, a
   median 0.039 of the aboveground biomass, stays in the field with the vines, so it counts in the
-  total and goes to litter (David on calibration#10, 2026-11-02; Tautges et al. 2019: "green
+  total and goes to litter (calibration#10, 2026-11-02; Tautges et al. 2019: "green
   fruits and vine residues incorporated by shallow disking after harvest"). The package weighs
   the hand harvested fruit fresh only, so red and green fruit both take the plot's
   `tomato_fruit_moisture_%` (median 93.5%, measured on the hand harvested tomatoes; there is no
@@ -160,7 +161,7 @@ parameters if more values were needed; none were.
   litter. The 1993 uniformity crop was hay (below) and takes the hay row.
 - In 2012 the `org_corn_tomato` and `leg_corn_tomato` wheat "was not harvested for grain.
   Instead, all biomass was harvested for hay" (Wolf et al. 2018 metadata), so both take the
-  lookup's hay row (Aritra, 2026-10-30). The `leg_corn_tomato` cut is the "Harvest Wheat" logged
+  lookup's hay row. The `leg_corn_tomato` cut is the "Harvest Wheat" logged
   on 6/25/2012. The `org_corn_tomato` one is not logged (`plot_system.csv`: "NOT harvested for
   wheat in 2012") and is dated like it, tagged imputed.
 
@@ -246,8 +247,8 @@ phase's plots share (the first day where a range is given), with `source` naming
   experiment: "In July 1992 and May 1993, irrigated unfertilized S. vulgare (sudan grass) hay was
   planted throughout the Century Experiment area" (Wolf et al. 2018 metadata). `plot_system.csv`
   has it planted 5/12/1993 to 5/14/1993 and harvested 1993-08-02 or 1993-08-03 on every plot, so
-  each file gets a planting on 1993-05-12 and a hay cut (Aritra, 2026-10-31;
-  `russell_source_corrections.csv`), irrigated like the later sudangrass and with no
+  each file gets a planting on 1993-05-12 and a hay cut (`russell_source_corrections.csv`),
+  irrigated like the later sudangrass and with no
   fertilizer; `alf_corn_tomato` gets it with its Irrigated Wheat/Legume history. The July 1992
   crop has no date anywhere, so it is left out, and the run, which starts on 1992-01-01, is bare
   until 1993-05-12.
@@ -329,7 +330,7 @@ al. 2019 gives; and a filled planting's amounts are medians of the generator's p
 - Wheat: Tautges et al. 2019 give the irrigated wheat systems "supplemental irrigation of 80
   mm per year except in 1995, 1998, 2000, 2005, and 2008–2012 due to sufficient
   precipitation". The paper names IWF and IWF+N (`irr_wheat_control` and `irr_wheat_fallow`);
-  the wheat of every other irrigated system is irrigated the same way (Aritra, 2026-10-30), as
+  the wheat of every other irrigated system is irrigated the same way, as
   the metadata says irrigated wheat rotations "receive supplemental irrigation in early spring
   (Jan–March) in years with low precipitation". Each of the 90 wheat seasons in irrigated
   systems gets one 80 mm event at its midpoint (47 seasons, all of the events in February or
@@ -338,8 +339,8 @@ al. 2019 gives; and a filled planting's amounts are medians of the generator's p
 - Corn and tomato: every season follows Tautges et al. 2019: "Maize in all systems was furrow irrigated with an average of 33.6 mm per
   year, with a minimum of 17.6 mm in 1995 and a maximum of 43.5 mm in 2004", and tomatoes "as
   described for maize". As millimetres that is far too little for furrow irrigation, so the
-  unit is read as inches (David, 2026-10-29 call: the conservative assumption, since the crops
-  were given enough water and must not become water limited): 853.44 mm, 447.04 mm in 1995 and
+  unit is read as inches (the conservative assumption, since the crops were given enough water
+  and must not become water limited): 853.44 mm, 447.04 mm in 1995 and
   1104.9 mm in 2004, against about 336 mm as centimetres and the generator's prior of about
   575 mm. The monitoring irrigation product near Russell Ranch
   (`monitoring_irrigation_near_russell.csv`, from `tools/event_prep/russell_monitoring_irrigation.R`:
@@ -352,15 +353,16 @@ al. 2019 gives; and a filled planting's amounts are medians of the generator's p
   and summer, April to September, 1993-94 to 2011-12), S2 soil pH and S3 bulk density. The paper
   describes the maize systems `conv_corn_tomato`, `leg_corn_tomato` and `org_corn_tomato`; the
   corn and tomato of `transitional`, `alf_corn_tomato` and `conv_wheat_tomato`, which it does
-  not describe, take the same amounts (Aritra, 2026-10-29). One event of that size would mostly
+  not describe, take the same amounts, the paper's only figure for furrow irrigated corn and
+  tomato. One event of that size would mostly
   drain in SIPNET, whose soil holds about 12 cm, so each season's amount is split into equal
-  events of at most 150 mm (Aritra, 2026-10-29): 6 of 142.24 mm for 853.44, 3 of about 149.01
+  events of at most 150 mm: 6 of 142.24 mm for 853.44, 3 of about 149.01
   for 447.04 and 8 of 138.11 for 1104.9. 150 mm is the monitoring product's `irrigation_max`
   from v1.1, set "to avoid unrealistically large irrigation events"
   (`management/irrigation/CHANGELOG.txt`); v5.0 events near the site reach 216 mm. The events
   are spaced evenly from the crop's last planting (a replant) to the product's median days
   between the last irrigation and harvest (30 for corn, 25 for tomato), so the first falls on
-  the planting date (Aritra, 2026-10-31). The package records irrigation at transplanting
+  the planting date. The package records irrigation at transplanting
   (`plot-system.csv`, 1999: "Preplant cultivate occurred 4/25/99, mulched 4/26/99, irrigated
   5/1/99"), and the product, estimated from evapotranspiration, puts a season's first irrigation
   57 days (tomato) and 61 days (corn) after planting at the median, which would leave the young
@@ -373,10 +375,10 @@ al. 2019 gives; and a filled planting's amounts are medians of the generator's p
   `tomato/CC-corn/CC`, and `transitional`) has no amount in the paper. The metadata says "All
   corn-tomato rotations receive summer irrigation", and sudangrass replaced corn there, so each
   season takes the monitoring product's median irrigated F16 season near the site, 440.2 mm, a
-  lower bound, in 3 equal soil events of about 146.73 mm (Aritra, 2026-10-30), on the corn
-  schedule: from planting to 30 days before the end. 15 events, imputed. The 1993 uniformity
-  crop, "irrigated unfertilized" sudan grass hay, gets the same amount on the same schedule in
-  every system, the rainfed ones included: 3 events from 1993-05-12 in each file.
+  lower bound, in 3 equal soil events of about 146.73 mm (at most 150 mm each, as above), on
+  the corn schedule: from planting to 30 days before the end. 15 events, imputed. The 1993
+  uniformity crop, "irrigated unfertilized" sudan grass hay, gets the same amount on the same
+  schedule in every system, the rainfed ones included: 3 events from 1993-05-12 in each file.
 - Alfalfa: the paper gives no amount either. Each year of cuttings (2013 and 2014) takes the
   monitoring product's median irrigated P1 calendar year near the site, 579.7 mm (3,074
   irrigated of 5,230 parcel-years on 1,508 parcels, 2016 to 2023), a lower bound, in 4 equal
@@ -425,7 +427,7 @@ basis these amounts are an upper bound on the C and N applied.
   The 2008 sudangrass year in `corn/CC-tomato/CC` copies the nearest recorded year's compost
   (see "Fertilization gaps"), as Tautges et al. 2019 give the organic system "annual inputs of
   9 t/ha". The rest are wheat years (2010 and 2012 in `corn/CC-tomato/CC`, 2011 in
-  `tomato/CC-corn/CC`, 2008 and 2011 in `transitional`) and stay without (Aritra, 2026-10-29):
+  `tomato/CC-corn/CC`, 2008 and 2011 in `transitional`) and stay without:
   the package has compost in none of these systems' wheat years, 0 of 5, against 42 of the 49
   other phase-years from each phase's first compost to 2013; the metadata says wheat replaced
   corn in 2009 to 2012 because of budget cuts; and the paper times compost only before maize and
@@ -443,10 +445,11 @@ season it copies.
 - `leg_corn_tomato` corn has no N in the log in any year, although Tautges Table 1 gives
   CONV+WCC synthetic N at 168 kg/ha and its Methods plant CONV and CONV+WCC maize "with 56 kg
   N/ha 8-24-6 starter fertilizer" and sidedress it "with ammonium sulfate at a total rate of
-  180 kg N/ha" in one or two applications. With no record, the paper's rates apply (David,
-  2026-10-29 call). Each of its 16 corn seasons takes the dates of the `conv_corn_tomato` corn
-  season of the same year, or the nearest one with records when that year has none (2007, for
-  2013 and 2014), shifted from that season's last planting (the 1998 replant) to its own: that
+  180 kg N/ha" in one or two applications. With no record, the paper's rates apply: the log and
+  the paper are both step 1 of the fill order. Each of its 16 corn seasons takes the dates of
+  the `conv_corn_tomato` corn season of the same year, or the nearest one with records when that
+  year has none (2007, for 2013 and 2014), shifted from that season's last planting (the 1998
+  replant) to its own: that
   season's urea applications are the sidedress and share the 180 kg N/ha as they shared their
   own N, and its one other application (NPK or ammonium sulfate) is the
   56 kg N/ha starter, 236 kg N/ha a season: 35 events, `source` `10.1111/gcb.14762`. The
@@ -457,7 +460,7 @@ season it copies.
   records: `conv_corn_tomato` 2013 corn (dated from 2007, at the paper's rates as above), three
   irrigated wheat seasons (below) and the six corn and tomato compost years in Compost, which copy
   the record: 14 events.
-- Irrigated wheat with no N record takes the paper's rates in the same way (Aritra, 2026-10-31):
+- Irrigated wheat with no N record takes the paper's rates in the same way:
   Tautges et al. 2019 give fertilized wheat "56 kg/ha 15-15-15 starter fertilizer at planting, and
   an additional 90 and 112 kg/ha urea in March" in the rainfed and irrigated systems, which make
   Table 1's 146 (RWF+N) and 168 (IWF+N) kg N/ha, so these are N rates. The three irrigated
@@ -469,7 +472,7 @@ season it copies.
   `source` `10.1111/gcb.14762`. The log's complete irrigated seasons carry the same total, 168.17
   to 169.8 kg N/ha, split the other way round (about 112 before planting and 56 in spring;
   `century_package_issues.md`, item 61).
-- Rainfed wheat follows the log, not the paper's rainfed rate (Aritra, 2026-11-10). The paper's 56
+- Rainfed wheat follows the log, not the paper's rainfed rate. The paper's 56
   plus 90 = 146 kg N/ha is not what the log records in any year: all 17 complete `rf_wheat_fallow`
   seasons, 1993-94 to 2012-13, carry 111.68 to 113.33 kg N/ha (ammonium nitrate or Can_27 at 83.84
   to 85.33 before planting, urea at 27.84 to 28.36 in spring), the three partial ones (1997-98,
@@ -487,8 +490,8 @@ season it copies.
   (`wheat_harvests_all.csv`). The irrigated gaps keep the paper's split, 56 before planting and 112
   in spring (above): their total agrees with the log, though the log's complete irrigated seasons
   split it the other way round.
-- A season with some records but not all gets the missing application (David on
-  calibration#10, 2026-11-02). Each corn, tomato and wheat season of a treatment with an
+- A season with some records but not all gets the missing application (calibration#10,
+  2026-11-02). Each corn, tomato and wheat season of a treatment with an
   `n_fill_group` in `russell_treatments.csv` has a preplant application, up to 7 days after its
   last planting (the starter, or the wheat preplant), and an in-season one after that (the
   sidedress or the spring topdress); a second application on or before planting counts as
@@ -537,7 +540,7 @@ season it copies.
   `corn/CC-tomato/CC` 2005 and 2007) has only its 50.44 kg N/ha NPK starter in the log, while
   `conv_corn_tomato` tomato has its 112.16 kg N/ha ammonium sulfate sidedress every one of those
   years and Tautges et al. 2019 sidedress CONV and CONV+WCC tomatoes "with ammonium sulfate to
-  apply a total rate of 112 kg N/ha". It stays as logged (Aritra, 2026-10-29): a
+  apply a total rate of 112 kg N/ha". It stays as logged: a
   `keep_as_logged` row in `russell_source_corrections.csv` keeps the single application rule
   above off these four seasons. Those are the first years the system grew a winter legume cover
   crop before tomato as well as before corn
@@ -581,8 +584,8 @@ season it copies.
   fallow until their fall 1999 seeding, while the `fallow-wheat` plots 2-9, 5-8 and 7-2, in wheat
   that spring, have no N record for the season. The fallow plots already have their 1998 spring
   urea (28 on 2/28/1998), so a wrong year does not fit, and Conventional Wheat/Tomato's 3/4/1999
-  urea is on its wheat plots. As in 2011, the script moves it to 2-9, 5-8 and 7-2 (Aritra,
-  2026-11-10; `rwf_wheat_urea_plot_1999` in `russell_source_corrections.csv`;
+  urea is on its wheat plots. As in 2011, the script moves it to 2-9, 5-8 and 7-2
+  (`rwf_wheat_urea_plot_1999` in `russell_source_corrections.csv`;
   `century_package_issues.md`, item 7).
 - Left as recorded: the same day's urea on the `irr_wheat_fallow` fallow plots (56.04 kg N/ha),
   between their 1998 wheat harvest and their fall 1999 seeding, so it falls on bare soil, while
@@ -663,7 +666,7 @@ the `alf_corn_tomato` history:
   within 120 days after a harvest, the last within 120 days before a planting. The
   incorporations, the logged passes and the fallow diskings take the median of all 51,733
   tillage events.
-- The fallow diskings (David on calibration#10, 2026-11-02, with the fill order): Tautges et al.
+- The fallow diskings (calibration#10, 2026-11-02, with the fill order): Tautges et al.
   2019 fallow the wheat-fallow systems "from August to the following November", and "During
   fallow, weeds were managed with one herbicide application and four disking operations,
   beginning after wheat harvest". The package logs only the herbicide spray. The monitoring
@@ -675,8 +678,9 @@ the `alf_corn_tomato` history:
   Neither has four passes to time, so the even spacing is an assumption: each fallow, 456 to 502
   days from the straw disking to the next wheat planting, gets four at equal intervals (84
   fallows, plus the four the run ends in, which get one each in 2014). The four come on top of
-  the two straw diskings: David reads the paper as six passes a fallow, "two straw incorporation
-  passes + four fallow disking" (calibration#10, 2026-11-02), which is how the files were built.
+  the two straw diskings, six passes a fallow, "two straw incorporation passes + four fallow
+  disking" (calibration#10, 2026-11-02): the paper incorporates the straw before the fallow
+  begins in August, and its four diskings are "During fallow".
   The two straw passes are one event (below), so each closed fallow has five tillage events from
   the wheat harvest to the next wheat planting: the straw disking by 31 July, then the four
   diskings. The `fallow-wheat` phases' first fallow follows the 1993 sudangrass hay cut rather
@@ -721,8 +725,7 @@ the `alf_corn_tomato` history:
 - **Harvest fractions differ from the other sites.** Corn and tomato take the site's own shares
   (above), so Russell no longer uses the shared lookup's F16 and T32 rows, departing from the
   shared lookup agreed on calibration#10: the site's samples are source data, which
-  comes first in the fill order, and the residue left in the field is what feeds soil carbon
-  (Aritra, 2026-10-31).
+  comes first in the fill order, and the residue left in the field is what feeds soil carbon.
   Wheat still takes G2, which removes 0.713 although the paper incorporates the straw; the package
   has no straw weights to replace it with.
 - **Irrigation amounts are not records.** The corn and tomato amounts rest on reading the
@@ -735,34 +738,35 @@ the `alf_corn_tomato` history:
   tomato rotations in 2013, and sprinkler irrigation of the cover crops in November 2012 (all
   irrigated rotations) and November 2013 (LMT).
 - **Tillage intensity and dose.** The monitoring medians stand in for intensities the paper
-  does not give (Aritra, 2026-10-29). The files have one event per operation the paper describes
-  or the package logs: 2.1 to 3.75 a year in the corn and tomato phases (1994 to 2013), with
-  `tillage_eff_0to1` summing to 1.35 to 1.97 a year, and 2.5 a year, summing to 1.10, in the
-  wheat-fallow phases with their fallow diskings. The monitoring product near the site detects
-  a median of one tillage episode a year on corn (F16) and tomato (T32) parcels, summing to 0.54
-  and 0.69 (`tools/event_prep/russell_monitoring_tillage.R` inputs, 2016 to 2023). SIPNET adds
+  does not give (step 2 of the fill order). The files have one event per operation the paper
+  describes or the package logs: 2.1 to 3.75 a year in the corn and tomato phases (1994 to
+  2013), with `tillage_eff_0to1` summing to 1.35 to 1.97 a year, and 2.5 a year, summing to
+  1.10, in the wheat-fallow phases with their fallow diskings. The monitoring product near the
+  site detects a median of one tillage episode a year on corn (F16) and tomato (T32) parcels,
+  summing to 0.54 and 0.69 (`tools/event_prep/russell_monitoring_tillage.R` inputs, 2016 to
+  2023). SIPNET adds
   each event's intensity to a multiplier on heterotrophic respiration that decays with a 30 day
   time constant, so over 1994 to 2013 that multiplier averages 1.12 to 1.13 in CONV, 1.14 in
   CONV+WCC and 1.16 in ORG, against 1.09 in the wheat-fallow systems and 1.03 to 1.04 in the wheat
-  and cover crop systems. The fallow diskings' dates are spaced, not recorded. David counts the
-  paper's passes as six a fallow, the two straw passes and the four diskings, as built (above);
+  and cover crop systems. The fallow diskings' dates are spaced, not recorded. The paper's
+  passes count as six a fallow, the two straw passes and the four diskings, as built (above);
   the wheat and cover crop systems' summer fallow gets none: the paper names no pass there, and
   the package logs the fallow herbicide on the wheat-fallow systems only (above). One event per
-  operation is kept (Aritra, 2026-10-31): the paper says each operation happened, and the
+  operation is kept: the paper says each operation happened, and the
   product, detecting tillage from imagery, likely misses some.
 - **Compost basis.** Compost C and N multiply the reported wet tonnage by the %C and %N of
   dry combustion analyses ("Total C and N of incorporated aboveground biomass and composted
   manure were determined each year, using dry combustion analysis", Tautges et al. 2019), the
   basis that reproduces the paper's 40.4 Mg C/ha; the paper's conclusions give 700 to 800 kg C/ha
-  a year, about a third of that. The basis is kept (Aritra, 2026-10-31) because it is the
+  a year, about a third of that. The basis is kept because it is the
   paper's, and the package has no compost moisture to correct with; the organic minus
   conventional soil C difference rests most on this input.
 - **The run's start.** The run starts on 1992-01-01 and the files on 1993-05-12 with the 1993
   uniformity crop, so every phase is bare through the 1992 crop, which has no date (above).
-- **CONV+WCC corn N.** The paper's rates fill a log with no corn N in any year (David,
-  2026-10-29 call), but that corn yielded at organic levels in 1994 to 2007, 3.4 to 8.0 t/ha
-  machine harvested dry yield against conventional's 9.0 to 13.4, while its grain N was close
-  to conventional's; late planting after the cover crop could explain the yield. The dates
+- **CONV+WCC corn N.** The paper's rates fill a log with no corn N in any year (above), but
+  that corn yielded at organic levels in 1994 to 2007, 3.4 to 8.0 t/ha machine harvested dry
+  yield against conventional's 9.0 to 13.4, while its grain N was close to conventional's; late
+  planting after the cover crop could explain the yield. The dates
   follow the conventional corn records from the template's last planting (its 1998 replant), so
   the starter can come weeks after planting, as the conventional starter often does in the log,
   and in 2006 after the sidedress. Both this and the 2004 to 2007 tomato are open questions
