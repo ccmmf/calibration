@@ -749,7 +749,7 @@ the `alf_corn_tomato` history:
   time constant, so over 1994 to 2013 that multiplier averages 1.12 to 1.13 in CONV, 1.14 in
   CONV+WCC and 1.16 in ORG, against 1.09 in the wheat-fallow systems and 1.03 to 1.04 in the wheat
   and cover crop systems. The fallow diskings' dates are spaced, not recorded. The paper's
-  passes count as six a fallow, the two straw passes and the four diskings, as built (above);
+  passes are read as six a fallow, the two straw passes and the four diskings, as built (above);
   the wheat and cover crop systems' summer fallow gets none: the paper names no pass there, and
   the package logs the fallow herbicide on the wheat-fallow systems only (above). One event per
   operation is kept: the paper says each operation happened, and the

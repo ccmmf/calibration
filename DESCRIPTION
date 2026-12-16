@@ -32,6 +32,7 @@ Imports:
     grDevices
 Suggests:
     testthat (>= 3.0.0),
-    PEcAn.settings
+    PEcAn.settings,
+    pkgload
 RoxygenNote: 7.3.3
 Config/testthat/edition: 3
