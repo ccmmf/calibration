@@ -3,10 +3,8 @@
 # check runs the tests elsewhere and skips this file. These tests check what the files say, not
 # how the builder is written.
 dir <- testthat::test_path("..", "..", "runs", "salinas_socs")
-helpers <- testthat::test_path("..", "..", "tools", "event_prep", "fill_order.R")
-skip_if_not(dir.exists(dir) && file.exists(helpers), "runs/salinas_socs is not in this tree")
+skip_if_not(dir.exists(dir), "runs/salinas_socs is not in this tree")
 skip_if_not_installed("jsonlite")
-source(helpers, local = TRUE)
 
 SYSTEMS <- sprintf("socs_sys%d", 1:8)
 COVER_CROPS <- c("legume-rye", "mustard", "rye")

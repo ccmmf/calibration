@@ -12,12 +12,14 @@
 #   out_dir must hold monitoring_near_salinas.csv, written by salinas_monitoring.R.
 # Writes events_<system>.json for socs_sys1 to socs_sys8 and fill_summary.csv, the count of
 # every filled or assumed value, into out_dir. The fill helpers it shares with the other
-# generators are in fill_order.R, next to this script.
+# generators are package functions (R/fill_order.R): it loads the calibration package from the
+# checkout it sits in, so it needs pkgload and the package's Imports.
 
 suppressMessages(library(jsonlite))
 script_file <- gsub("~+~", " ", sub("^--file=", "", grep("^--file=", commandArgs(trailingOnly = FALSE), value = TRUE)),
                     fixed = TRUE)
-source(file.path(if (length(script_file)) dirname(script_file) else "tools/event_prep", "fill_order.R"))
+pkgload::load_all(if (length(script_file)) file.path(dirname(script_file), "..", "..") else ".",
+                  attach_testthat = FALSE, helpers = FALSE, quiet = TRUE)
 
 args <- commandArgs(trailingOnly = TRUE)
 if (length(args) != 2L) stop("usage: salinas_build_events.R <cal-val-data checkout> <out_dir>")

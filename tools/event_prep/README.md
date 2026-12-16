@@ -20,7 +20,6 @@ derivation is reviewable and re-runnable; previously the files named a generator
 | `salinas_build_events.R` | Salinas SOCS, one file per system (`runs/salinas_socs/events_socs_sys1.json` to `sys8`) and `fill_summary.csv` | the cal-val-data management calendar (`white_salinas_2020`, `calval-metadata` branch) + `monitoring_near_salinas.csv` |
 | `salinas_monitoring.R` | `monitoring_near_salinas.csv`, planting and harvest days, planting leaf C, irrigation rates, tillage timing and intensity and fertilization timing near SOCS | monitoring planting, harvest, tillage and irrigation v5.0, fertilization v2.0 + crop table v4.1 |
 | `write_events_in.R` | `events.in` from `events.json` | `PEcAn.SIPNET::write.events.SIPNET` equivalent |
-| `fill_order.R` | No output files; provides reusable functions for selecting fallback data, recording provenance, and checking harvest fractions | NA: does not read source datasets itself |
 
 ## Order for US-Twt
 
@@ -53,9 +52,10 @@ guidance gives typical practice for a crop and region.
 This applies to amounts as well as dates. Every filled or imputed event says where it came
 from (`source`, `provenance_class`, `provenance_note`).
 
-The helpers for this are in `fill_order.R`, base R only. `russell_split_phases.R` and
-`salinas_build_events.R` source it from their own directory; a new generator should do the same and use them rather than set these
-fields by hand:
+The helpers for this are internal functions of the calibration package, in `R/fill_order.R`
+(base R only). `russell_split_phases.R` and `salinas_build_events.R` load the package from the
+checkout they sit in with `pkgload::load_all()`, so they need pkgload and the package's Imports
+installed; a new generator should do the same and use them rather than set these fields by hand:
 
 - `first_available(candidates, min_n)` takes the first of a named list of candidates, in order
   of preference, that has at least `min_n` records (non-missing values, list elements or data

@@ -22,12 +22,15 @@
 #   russell_source_corrections.csv  keyed corrections to package records, each with its evidence
 #   russell_harvest_lookup.csv      the harvest fraction rows used here: the site's own samples for
 #                                   corn and tomato, the shared harvest lookup for the rest
-# The fill helpers it shares with the other generators are in fill_order.R, next to this script.
+# The fill helpers it shares with the other generators are package functions (R/fill_order.R): it
+# loads the calibration package from the checkout it sits in, so it needs pkgload and the
+# package's Imports.
 
 suppressMessages(library(jsonlite))
 script_file <- gsub("~+~", " ", sub("^--file=", "", grep("^--file=", commandArgs(trailingOnly = FALSE), value = TRUE)),
                     fixed = TRUE)
-source(file.path(if (length(script_file)) dirname(script_file) else "tools/event_prep", "fill_order.R"))
+pkgload::load_all(if (length(script_file)) file.path(dirname(script_file), "..", "..") else ".",
+                  attach_testthat = FALSE, helpers = FALSE, quiet = TRUE)
 
 args <- commandArgs(trailingOnly = TRUE)
 if (!length(args) %in% 3:5)

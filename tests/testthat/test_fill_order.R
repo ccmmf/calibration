@@ -1,9 +1,4 @@
-# The fill helpers the events.json generators share live in tools/event_prep, outside the
-# package, so they are sourced from the source tree; R CMD check runs the tests elsewhere and
-# skips this file.
-helpers <- testthat::test_path("..", "..", "tools", "event_prep", "fill_order.R")
-skip_if_not(file.exists(helpers), "tools/event_prep/fill_order.R is not in this tree")
-source(helpers, local = TRUE)
+# The fill helpers the events.json generators share (R/fill_order.R), internal package functions.
 
 test_that("first_available takes the first candidate that has a value and names it", {
   pick <- first_available(list(paper = NULL, monitoring = c(120, 135), guidance = 150))
@@ -89,17 +84,21 @@ test_that("a filled event must say where it came from and what it rests on", {
   expect_no_error(set_provenance(e, "published"))
 })
 
-test_that("a generator finds fill_order.R next to it when its path has a space", {
+test_that("a generator loads the package it sits in when its path has a space", {
   skip_if_not_installed("jsonlite")
-  generator <- testthat::test_path("..", "..", "tools", "event_prep", "russell_split_phases.R")
+  skip_if_not_installed("pkgload")
+  # The generators run from the source tree, which R CMD check does not have
+  root <- testthat::test_path("..", "..")
+  generator <- file.path(root, "tools", "event_prep", "russell_split_phases.R")
   skip_if_not(file.exists(generator), "tools/event_prep/russell_split_phases.R is not in this tree")
-  dir <- file.path(withr::local_tempdir(), "Google Drive", "event prep")
-  dir.create(dir, recursive = TRUE)
-  file.copy(c(generator, helpers), dir)
+  pkg <- file.path(withr::local_tempdir(), "Google Drive", "cal ibration")
+  dir.create(file.path(pkg, "tools", "event_prep"), recursive = TRUE)
+  file.copy(file.path(root, c("DESCRIPTION", "NAMESPACE", "R")), pkg, recursive = TRUE)
+  file.copy(generator, file.path(pkg, "tools", "event_prep"))
   out <- suppressWarnings(system2(file.path(R.home("bin"), "Rscript"),
-                                  shQuote(file.path(dir, "russell_split_phases.R")),
+                                  shQuote(file.path(pkg, "tools", "event_prep", "russell_split_phases.R")),
                                   stdout = TRUE, stderr = TRUE))
-  expect_false(any(grepl("cannot open", out)), info = paste(out, collapse = "\n"))
+  expect_false(any(grepl("Could not find a root|cannot open", out)), info = paste(out, collapse = "\n"))
   expect_match(paste(out, collapse = "\n"), "usage: russell_split_phases.R")
 })
 
