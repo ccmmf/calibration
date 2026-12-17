@@ -5,7 +5,7 @@ inconsistent: Wolf et al. 2018, "The century experiment: the first twenty years 
 Mediterranean agroecological experiment", *Ecology* 99:503, doi `10.1002/ecy.2105`, supporting
 information `RR_2014_datasets/`. They are what the package maintainers would need to hear: where
 we expected data and found none, and where the files disagree with each other, with the package
-metadata or with Tautges et al. 2019 (doi `10.1111/gcb.14762`) (David, 2026-10-29 call). How the
+metadata or with Tautges et al. 2019 (doi `10.1111/gcb.14762`). How the
 event files handle each one is in [README.md](README.md); this file only records the package.
 
 The list came from three independent passes over the package: the fix lists and notes in

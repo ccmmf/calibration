@@ -22,12 +22,15 @@
 #   russell_source_corrections.csv  keyed corrections to package records, each with its evidence
 #   russell_harvest_lookup.csv      the harvest fraction rows used here: the site's own samples for
 #                                   corn and tomato, the shared harvest lookup for the rest
-# The fill helpers it shares with the other generators are in fill_order.R, next to this script.
+# The fill helpers it shares with the other generators are package functions (R/fill_order.R): it
+# loads the calibration package from the checkout it sits in, so it needs pkgload and the
+# package's Imports.
 
 suppressMessages(library(jsonlite))
 script_file <- gsub("~+~", " ", sub("^--file=", "", grep("^--file=", commandArgs(trailingOnly = FALSE), value = TRUE)),
                     fixed = TRUE)
-source(file.path(if (length(script_file)) dirname(script_file) else "tools/event_prep", "fill_order.R"))
+pkgload::load_all(if (length(script_file)) file.path(dirname(script_file), "..", "..") else ".",
+                  attach_testthat = FALSE, helpers = FALSE, quiet = TRUE)
 
 args <- commandArgs(trailingOnly = TRUE)
 if (!length(args) %in% 3:5)
@@ -64,10 +67,10 @@ TON_AC_TO_KG_M2 <- 907.18474 / 4046.8564224
 KG_HA_TO_KG_M2 <- 1e-4
 
 # Harvest fractions (russell_harvest_lookup.csv): the shared harvest lookup the other calibration
-# sites use, its rows rounded to three decimals as Akash gave them on calibration#10, except corn
-# and tomato, which take what the site's own samples say the harvest removed (Aritra,
-# 2026-10-31), the machine harvested share since organization#302 (checked against the package
-# below). Aboveground removed and to litter; roots all go to litter.
+# sites use, its rows rounded to three decimals as given on calibration#10, except corn and
+# tomato, which take what the site's own samples say the harvest removed, as source data come
+# first in the fill order, the machine harvested share since organization#302 (checked against
+# the package below). Aboveground removed and to litter; roots all go to litter.
 HARVEST_LOOKUP <- rd_table("russell_harvest_lookup.csv")
 HARVEST_LOOKUP$above_removed <- as.numeric(HARVEST_LOOKUP$above_removed)
 HARVEST_LOOKUP$above_to_litter <- as.numeric(HARVEST_LOOKUP$above_to_litter)
@@ -81,9 +84,9 @@ GREEN_MANURE <- c("cover crop", "sudangrass")
 ALL_TO_LITTER <- harvest_fractions(above_removed = 0, below_removed = 0, above_to_litter = 1, below_to_litter = 1)
 WCC_WINDOW_DAYS <- 240  # a cover crop is incorporated within this many days of planting
 # Alfalfa is cut several times a year. An intermediate cutting removes the lookup's
-# aboveground share and leaves the rest as living stubble, with the roots alive (David on
-# calibration#10: "0.85, 0, 0, 0"); only the stand's last cutting before another crop takes the
-# full P1 row.
+# aboveground share and leaves the rest as living stubble, with the roots alive, as a cutting
+# that does not end the stand leaves living biomass (calibration#10: "0.85, 0, 0, 0"); only the
+# stand's last cutting before another crop takes the full P1 row.
 ALFALFA_CUT <- harvest_fractions(above_removed = 0.85, below_removed = 0, above_to_litter = 0, below_to_litter = 0)
 CROP_DISPLAY <- c(corn = "Corn", tomato = "Tomato", wheat = "Wheat", alfalfa = "Alfalfa",
                   sudangrass = "Sudangrass", "cover crop" = "Cover Crop")
@@ -169,7 +172,7 @@ alf <- rd("alfalfa_harvests_all.csv")
 # (corn_harvests_all.csv), and machine dry fruit over red fruit, green fruit and vine dry biomass
 # (tomato_harvests_all.csv). The harvest exports the red
 # fruit; the green fruit stays in the field with the vines, so it counts in the aboveground
-# biomass and goes to litter (David on calibration#10, 2026-11-02). The package gives the hand
+# biomass and goes to litter (calibration#10, 2026-11-02). The package gives the hand
 # harvested red and green fruit fresh only, so both take the plot's fruit moisture
 # (tomato_fruit_moisture_%, measured on the manually harvested tomatoes). A sample listed twice
 # verbatim counts once: tomato_harvests_all.csv repeats every 9/4/2012 row
@@ -928,7 +931,7 @@ stopifnot(setequal(bounded_used, BOUNDED$id), !anyDuplicated(bounded_used))
 for (tid in names(SYSTEMS)) for (ph in names(keep_all[[tid]]))
   keep_all[[tid]][[ph]] <- c(keep_all[[tid]][[ph]], fert_events(SYSTEMS[[tid]], ph, as.integer(format(LAST_DATE, "%Y"))))
 
-# Single applications the log lacks in a season that has others (David on calibration#10,
+# Single applications the log lacks in a season that has others (calibration#10,
 # 2026-11-02: "Check for missing individual applications, including the 2013 irrigated wheat
 # spring topdress"). A corn, tomato or wheat season of a treatment with an n_fill_group
 # (russell_treatments.csv) has two roles: preplant, its applications up to ROLE_DAYS after its last
@@ -1073,7 +1076,7 @@ for (tid in names(SYSTEMS)) {
 # systems and an irrigated wheat season keep the template's dates but take the paper's amounts; a
 # rainfed wheat season copies the template's amounts as logged (below).
 FERT_LIKE <- lapply(treatment_links("corn_n_dates_from"), function(t2) c(corn = t2))
-# With no record in the log, the amount is the paper's (David, 2026-10-29 call). Tautges et al.
+# With no record in the log, the amount is the paper's (step 1 of the fill order). Tautges et al.
 # (2019): maize in CONV and CONV+WCC was planted "with 56 kg N/ha 8-24-6 starter fertilizer" and
 # sidedressed "in one application, or two split applications, with ammonium sulfate at a total
 # rate of 180 kg N/ha". A corn season of those systems with no record keeps its template's dates,
@@ -1089,7 +1092,7 @@ paper_corn_n <- function(recs) {
   n <- vapply(recs, function(e) e$nh4_n_kg_m2, 0)
   ifelse(side, CORN_SIDEDRESS_N * n / sum(n[side]), CORN_STARTER_N)
 }
-# Irrigated wheat in the same way (Aritra, 2026-10-31): Tautges et al. (2019) give the fertilized
+# Irrigated wheat in the same way: Tautges et al. (2019) give the fertilized
 # wheat systems "56 kg/ha 15-15-15 starter fertilizer at planting, and an additional 90 and 112
 # kg/ha urea in March" (rainfed and irrigated), N rates that make Table 1's 146 (RWF+N) and 168
 # (IWF+N) kg N/ha. An irrigated wheat season with no record takes the dates of the nearest
@@ -1233,7 +1236,7 @@ for (tid in names(fert_gaps)) {
 
 # CONV+WCC tomato in 2004 to 2007 has only its NPK starter in the log, although Tautges et al.
 # (2019) sidedress CONV and CONV+WCC tomatoes to 112 kg N/ha. It is left as logged
-# (Aritra, 2026-10-29; the keep_as_logged row lmt_tomato_sidedress_2004_2007 keeps the single
+# (the keep_as_logged row lmt_tomato_sidedress_2004_2007 keeps the single
 # application fill above off it): those are the first years the system grew a winter legume cover
 # crop before tomato (Wolf et al. 2018 metadata), and its tomatoes then had the lowest fruit N and
 # yield of the four tomato systems, so the missing sidedress looks like a change in management, not
@@ -1243,12 +1246,11 @@ for (tid in names(fert_gaps)) {
 # sudangrass year of Organic Corn/Tomato corn/CC-tomato/CC. Organic Corn/Tomato has compost in
 # each of its other years from 1994 except its wheat years, and so does Transitional (managed like
 # the organic system, Wolf et al. 2018) from 2000, and Tautges et al. (2019) give ORG "annual
-# inputs of 9 t/ha" of compost (Aritra, 2026-10-29). Such a year copies the recorded application of
+# inputs of 9 t/ha" of compost. Such a year copies the recorded application of
 # the nearest year (the earlier one on a tie), same tonnage, on the same calendar date of its
 # year. The wheat years (wheat replaced corn in 2009 to 2012) have no compost in the package at
 # all, 0 of 5 against 42 of the 49 other years, and the paper times compost only before maize and
-# tomato, so a year whose copy would fall in a growing wheat crop stays without (Aritra,
-# 2026-10-29).
+# tomato, so a year whose copy would fall in a growing wheat crop stays without.
 COMPOST_SYSTEMS <- treatments_where("compost")
 is_compost <- function(e) e$event_type == "fertilization" && !is.null(e$org_c_kg_m2)
 year_of <- function(evs) as.integer(substr(vapply(evs, `[[`, "", "date"), 1, 4))
@@ -1320,8 +1322,9 @@ for (tid in names(SYSTEMS)) {
 # 2014, and the paper's Table 1 caption calls this "supplemental flood" irrigation, though the
 # table itself lists IWF and IWF+N as sprinkler. The paper describes IWF and IWF+N, whose events
 # through 2012 are tagged assumed (the paper's amount on an imputed date); the wheat of the other
-# irrigated systems takes the same rule (Aritra, 2026-10-30), as do 2013 and 2014, after the
-# paper's period, and those are tagged imputed.
+# irrigated systems takes the same rule, as the metadata says irrigated wheat rotations "receive
+# supplemental irrigation in early spring", and so do 2013 and 2014, after the paper's period,
+# and those are tagged imputed.
 IRRIGATED_WHEAT <- treatments_where("wheat_irrigation", "paper")
 WHEAT_PAPER_SYSTEMS <- treatments_where("paper_irrigation", "supplemental")  # IWF and IWF+N
 NO_IRRIGATION_YEARS <- c(1995, 1998, 2000, 2005, 2008:2012)
@@ -1358,7 +1361,7 @@ for (tid in IRRIGATED_WHEAT) {
 # Tautges et al. (2019): "Maize in all systems was furrow irrigated with an average of 33.6 mm per
 # year, with a minimum of 17.6 mm in 1995 and a maximum of 43.5 mm in 2004", and tomatoes "as
 # described for maize". As millimetres that is far too little for furrow irrigation; the unit is
-# taken as inches (David, 2026-10-29 call), the conservative reading that keeps the crops from
+# taken as inches, the conservative reading that keeps the crops from
 # being water limited. The monitoring irrigation product near Russell Ranch
 # (monitoring_irrigation_near_russell.csv, from russell_monitoring_irrigation.R) estimates
 # irrigation from evapotranspiration and misses drainage, so it is a lower bound, and its median
@@ -1367,21 +1370,22 @@ for (tid in IRRIGATED_WHEAT) {
 # (1995, 2004), the average otherwise. The paper describes the maize systems CONV, CONV+WCC and
 # ORG, whose events through 2012 are tagged assumed (the amount rests on the inches reading);
 # the corn and tomato of Transitional, Alfalfa/Corn/Tomato and Conventional Wheat/Tomato, which it
-# does not describe, take the same amounts (Aritra, 2026-10-29), as do 2013 and 2014, after the
+# does not describe, take the same amounts, the paper's only figure for its furrow irrigated corn
+# and tomato, as do 2013 and 2014, after the
 # paper's period, and those are tagged imputed. One large event would mostly drain in SIPNET,
 # whose soil holds about 12 cm (soilWHC in the PEcAn SIPNET template), so the season total is
-# split into equal events of at most IRR_EVENT_MAX_MM (Aritra, 2026-10-29), spaced evenly from the
+# split into equal events of at most IRR_EVENT_MAX_MM, spaced evenly from the
 # crop's last planting (a replant) to the median days between the last irrigation and harvest of
 # the monitoring product's corn and tomato seasons near Russell Ranch (irrigation_csv, from
 # russell_monitoring_irrigation.R). The schedule starts at planting, not at the product's median
 # first irrigation (57 to 61 days after planting): the package records irrigation at
 # transplanting (plot-system.csv, 1999: "irrigated 5/1/99"), and the product, estimated from
-# evapotranspiration, misses early season water (Aritra, 2026-10-31). Method soil: furrow water
+# evapotranspiration, misses early season water. Method soil: furrow water
 # enters the soil, and PEcAn's SIPNET writer gives every other method SIPNET's canopy code. The 2008 and 2009 sudangrass green
 # manure, for which the paper gives nothing, takes the monitoring product's median irrigated
 # season of its own class (F16 groups corn, sorghum and sudan), a lower bound, on the same
-# schedule, as the metadata says all corn-tomato rotations receive summer irrigation (Aritra,
-# 2026-10-30). So does the 1993 uniformity crop, "irrigated unfertilized" sudan grass hay grown
+# schedule, as the metadata says all corn-tomato rotations receive summer irrigation. So does the
+# 1993 uniformity crop, "irrigated unfertilized" sudan grass hay grown
 # throughout the experiment area (metadata), in every system, the rainfed ones included.
 FURROW_PAPER_SYSTEMS <- treatments_where("paper_irrigation", "furrow")
 FURROW_SYSTEMS <- setdiff(names(SYSTEMS), RAINFED)
@@ -1594,9 +1598,10 @@ logged_passes <- function(sys, ph) {
 # at all in the 6,462 idle or unclassified fallow parcel years. So, as an assumption, the
 # diskings are spaced evenly through each fallow: from the straw disking (or the end of the crop
 # before the fallow, the 1993 hay cut) to the next wheat planting, on top of the two straw passes:
-# six passes a fallow, as David reads the paper (calibration#10, 2026-11-02), the two straw
-# passes being one event. A fallow the run ends in takes the median length of the file's other
-# fallows. The wheat and cover crop systems get none (fallow_diskings blank): the paper fallows
+# six passes a fallow (calibration#10, 2026-11-02), as the paper incorporates the straw before the
+# fallow and gives the fallow its own four diskings, the two straw passes being one event. A
+# fallow the run ends in takes the median length of the file's other fallows. The wheat and cover
+# crop systems get none (fallow_diskings blank): the paper fallows
 # the wheat "with the exception of RWF+WCC" and names no pass in RWF+WCC's summer fallow after
 # the cover crop, and the package logs the fallow herbicide (Round-up on a Fallow crop) on the
 # four wheat-fallow systems only.
