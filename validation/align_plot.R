@@ -115,13 +115,13 @@ save <- function(p, name, width, height) {
 }
 
 save(soc_plot("salinas_socs") +
-       ggplot2::labs(subtitle = "Salinas SOCS, pass11a_soilonly posterior (calibrated on these 2005 to 2011 stocks); band 5 to 95% of 50 members"),
+       ggplot2::labs(subtitle = "Salinas SOCS: calibrated model, fitted to these 2005 to 2011 stocks; band: 5 to 95% of 50 members"),
      "salinas_soc.png", 10, 5.5)
 save(soc_plot("modesto_almond_usda", ncol = 2) +
-       ggplot2::labs(subtitle = "Modesto, pass11a_soilonly posterior; observed stock = total C x ring bulk density x 30 cm"),
+       ggplot2::labs(subtitle = "Modesto: calibrated model, not fitted here; observed stock = total C x ring bulk density x 30 cm"),
      "modesto_soc.png", 8, 3.8)
 save(soc_plot("russell_ranch_davis", phase = "mean", ncol = 1) +
-       ggplot2::labs(subtitle = "Russell Ranch conv_corn_tomato, uncalibrated; mean of the two rotation phase runs, 20 members each"),
+       ggplot2::labs(subtitle = "Russell Ranch conv_corn_tomato: uncalibrated model; mean of the two rotation phase runs, 20 members"),
      "russell_soc.png", 8, 4)
 
 n2o_band <- band_in_units("modesto_almond_usda", "N2O_flux")
@@ -144,7 +144,7 @@ save(ggplot2::ggplot() +
        ggplot2::facet_wrap(~treatment_id, ncol = 2) +
        ggplot2::coord_cartesian(xlim = as.Date(c("2018-11-01", "2019-09-01"))) +
        ggplot2::labs(x = NULL, y = "N2O flux (g N2O-N ha-1 day-1)",
-                     subtitle = "Modesto N2O, pass11a_soilonly posterior (held out); band: daily mean, 5 to 95% of 50 members") +
+                     subtitle = "Modesto N2O, emitter-level chamber flux, held out of the calibration; band: daily mean, 5 to 95% of 50 members") +
        ggplot2::theme_minimal(base_size = 10) +
        ggplot2::theme(legend.position = "bottom", panel.grid.minor = ggplot2::element_blank()),
      "modesto_n2o.png", 9, 4)
@@ -164,7 +164,7 @@ save(ggplot2::ggplot(corn, ggplot2::aes(year)) +
        ggplot2::scale_colour_manual(name = NULL, values = c("model peak AGB, 5 to 95%" = MODEL_COL,
                                                             "observed mean ± 1 SE" = OBS_COL)) +
        ggplot2::labs(x = NULL, y = "corn aboveground dry biomass (kg ha-1)",
-                     subtitle = "Russell Ranch conv_corn_tomato, uncalibrated; model AGB / 0.45 g C per g, phase growing corn that year") +
+                     subtitle = "Russell Ranch corn: uncalibrated model; peak AGB / 0.45 g C per g dry matter, phase growing corn that year") +
        ggplot2::theme_minimal(base_size = 10) +
        ggplot2::theme(legend.position = "bottom", panel.grid.minor = ggplot2::element_blank()),
      "russell_corn_biomass.png", 8, 4)
@@ -188,7 +188,7 @@ save(ggplot2::ggplot(eff, ggplot2::aes(y = label)) +
                                                             "observed ± 1 SE" = OBS_COL)) +
        ggplot2::facet_wrap(~ panel + mapping, scales = "free", ncol = 2) +
        ggplot2::labs(x = "effect, practice minus baseline", y = NULL,
-                     subtitle = "Paired treatment effects: period means (Salinas 2005 to 2011, Modesto N2O over 9 dates), Modesto SOC August 2019") +
+                     subtitle = "Practice minus baseline: Salinas 2005 to 2011 mean, Modesto N2O mean of 9 dates, Modesto soil carbon August 2019") +
        ggplot2::theme_minimal(base_size = 9) +
        ggplot2::theme(legend.position = "bottom", panel.grid.minor = ggplot2::element_blank()),
      "treatment_effects.png", 10, 7)

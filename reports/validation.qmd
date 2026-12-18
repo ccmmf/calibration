@@ -1,0 +1,247 @@
+---
+title: "Validation Against Field Observations"
+date: today
+format:
+  html:
+    toc: true
+    fig-cap-location: bottom
+    fig-responsive: true
+---
+
+<!-- The figures are written by validation/align_plot.R to validation/figures/
+and are not committed; run it before rendering this page. The numbers below are
+from validation/output/metrics.csv and validation/output/treatment_effects.csv. -->
+
+This page asks how closely the SIPNET ensembles behind the CCMMF soil carbon and
+greenhouse gas estimates reproduce field measurements, and whether they
+reproduce the measured differences between management practices. It compares
+the model with observations from three California field trials and explains
+what each comparison can and cannot show. How to rerun it is in
+`validation/README.md`.
+
+## Summary
+
+The calibrated model fits the Salinas soil carbon it was calibrated to, but it
+does not reproduce the Modesto measurements, which were not used in the
+calibration, and the uncalibrated Russell Ranch runs fail outright.
+
+- At Salinas, the calibrated soil pool reproduces the 2005 to 2011 soil carbon
+  stocks (bias 0.56 Mg C ha^-1^, RMSE 3.72 Mg C ha^-1^) and the compost effect
+  (8.54 modelled against 8.57 ± 0.89 Mg C ha^-1^ observed). These stocks were
+  in the calibration, so this is fit, not independent skill.
+- At Modesto, the modelled N2O flux is about 43 times the observed
+  emitter-level flux (75.4 against 1.75 g N2O-N ha^-1^ day^-1^), and the
+  modelled compost effect has the opposite sign (+10.9 against -0.95 ± 0.67).
+  The modelled soil carbon effect of compost is 0.85 Mg C ha^-1^ against 22.6 ±
+  9.3 observed, because the runs omit six years of earlier compost.
+- At Russell Ranch, the uncalibrated crops barely grow and modelled soil carbon
+  loses 98% of its 1993 stock by 2012, while the measured stock is unchanged.
+
+## Data and comparison
+
+| site | treatments | observations | period | role in the calibration |
+|---|---|---|---|---|
+| Salinas organic cropping systems trial | 8 systems, `socs_sys1` to `socs_sys8` | soil organic carbon, 0 to 30 cm by equivalent soil mass, per block | 2005 to 2011 scored (2003 and 2004 precede the runs) | fitted |
+| Modesto almond trial | `compost`, `no_compost` | N2O flux on 9 dates; soil total carbon and bulk density once | December 2018 to August 2019 | held out (N2O); not used (soil carbon) |
+| Russell Ranch Century Experiment | conventional corn and tomato rotation | soil organic carbon, 0 to 30 cm by equivalent soil mass, per plot; corn aboveground dry biomass | 1993 and 2012 (soil); corn years (biomass) | uncalibrated parameters |
+
+The Salinas and Modesto runs are the posterior forward run of the joint
+calibration: 50 parameter sets with one weather member. The calibration fitted
+three soil process parameters and one initial soil carbon state per Salinas
+system to the Salinas 2005 to 2011 soil carbon period mean and treatment
+contrasts, using the soil pool alone, and withheld the Modesto N2O contrast. The
+Russell Ranch runs use the uncalibrated annual crop parameter distribution, 20
+members for each of the two rotation phases.
+
+Each observation cell (one site, treatment, variable, depth and sampling window)
+is paired with one model value per ensemble member, read over the same
+sampling window:
+
+- **Soil carbon** is the model's 00:00 state on the midpoint of the sampling
+  window. It is compared as the soil pool alone, the quantity the calibration
+  fitted, and as soil plus litter.
+- **N2O flux** is the model's flux at the 00:00 step of the sampling day, and as
+  a second comparison the day's mean flux.
+- **Corn biomass** is the largest modelled aboveground biomass between
+  1 January and harvest, in the rotation phase that grows corn that year,
+  converted at an assumed 0.45 g C per g dry matter.
+
+Observed values are means over plots or replicates with their standard error
+(SE). Bias, MAE (mean absolute error) and RMSE (root mean square error) score
+the ensemble mean against the observed means; coverage is the share of observed
+means inside the ensemble's 5th to 95th percentile. A treatment effect is
+practice minus baseline, computed member by member for the model.
+
+## Results
+
+### Site level skill
+
+| site | variable (unit) | model quantity | role | cells | observed mean | model mean | bias | MAE | RMSE | 90% coverage |
+|---|---|---|---|---|---|---|---|---|---|---|
+| Salinas | soil carbon (Mg C ha^-1^) | soil | fitted | 56 | 30.4 | 31.0 | 0.56 | 2.94 | 3.72 | 0.61 |
+| Salinas | soil carbon (Mg C ha^-1^) | soil plus litter | fitted | 56 | 30.4 | 39.9 | 9.53 | 9.63 | 10.9 | 0.27 |
+| Modesto | N2O (g N2O-N ha^-1^ day^-1^) | 00:00 step | held out | 18 | 1.75 | 75.4 | 73.7 | 73.7 | 114 | 0.06 |
+| Modesto | N2O (g N2O-N ha^-1^ day^-1^) | daily mean | held out | 18 | 1.75 | 76.8 | 75.1 | 75.3 | 116 | 0.00 |
+| Modesto | soil carbon from total C (Mg C ha^-1^) | soil | not in calibration | 2 | 48.5 | 50.8 | 2.35 | 10.9 | 11.1 | 0.00 |
+| Modesto | soil carbon from total C (Mg C ha^-1^) | soil plus litter | not in calibration | 2 | 48.5 | 55.0 | 6.51 | 8.57 | 10.8 | 0.50 |
+| Russell | soil carbon (Mg C ha^-1^) | soil | uncalibrated | 2 | 42.3 | 24.1 | -18.1 | 23.5 | 29.7 | 0.50 |
+| Russell | corn aboveground biomass (kg ha^-1^) | peak AGB | uncalibrated | 16 | 27,850 | 203 | -27,650 | 27,650 | 27,890 | 0.00 |
+
+: Agreement between the ensemble mean and observed means, by site and model quantity. A cell is one treatment, variable and sampling window; bias is model minus observed. {#tbl-skill}
+
+### Salinas soil carbon: fit to the calibration data
+
+The calibrated soil pool reproduces the Salinas stocks with a bias of 0.56
+Mg C ha^-1^ and 61% of observed means inside the ensemble range
+(@tbl-skill, @fig-salinas). Adding litter raises the model mean from 31.0 to
+39.9 Mg C ha^-1^, because the calibration fitted the measured stock to the soil
+pool alone. The paired effects follow the same pattern (@tbl-effects): for the
+soil pool, all five Salinas effects lie within one observed SE of the observed
+effect, as expected for quantities that were in the calibration's likelihood.
+
+![Soil organic carbon, 0 to 30 cm, in the eight Salinas cropping systems. Orange points are observed means ± 1 SE across blocks; hollow points are the 2003 and 2004 samples, taken before the runs start in 2005. The solid blue line is the ensemble median of the model soil pool and the band its 5th to 95th percentile across the 50 calibrated parameter sets; the dashed line is the median of soil plus litter. The model was calibrated to these 2005 to 2011 stocks, so agreement here measures fit.](../validation/figures/salinas_soc.png){#fig-salinas width=100%}
+
+### Modesto N2O: held out, and far above the observations
+
+The modelled N2O flux exceeds the observed mean in 17 of the 18 date and
+treatment cells; the exception is the no compost treatment on 21 March 2019,
+5.22 against 5.49 g N2O-N ha^-1^ day^-1^ (@fig-n2o). Averaged over the 18 date and treatment cells, it is 75.4
+g N2O-N ha^-1^ day^-1^ against 1.75 observed. The modelled compost effect is
++10.9 g N2O-N ha^-1^ day^-1^ (5th to 95th percentile 2.7 to 23.9), while the
+observed compost treatment emitted less, -0.95 ± 0.67. The day's mean flux gives
+the same result as the 00:00 step (@tbl-skill), so the gap does not come from
+the time of day read.
+
+![N2O flux at Modesto, December 2018 to August 2019. Orange points are the observed emitter-level flux, mean ± 1 SE of three replicate chamber arrays on each of 9 dates. The blue line and band are the model's daily mean flux, median and 5th to 95th percentile of 50 calibrated members; the blue bars are the 5th to 95th percentile of the flux at the 00:00 step on each sampling date, the value scored. These data were withheld from the calibration.](../validation/figures/modesto_n2o.png){#fig-n2o width=100%}
+
+**What the observed N2O value represents.** In each of three replicate arrays
+per treatment, closed static chambers sat 0, 50 and 150 cm from one drip
+emitter. The published archive[^nichols] expresses each chamber's flux per
+hectare and reports one emitter-level value per array and date, in
+g N2O-N ha^-1^ day^-1^; the curated observations are these emitter-level values,
+rounded to 0.01. In all 54 array and date cases, the emitter-level value is
+exactly one fifth of the highest of the three chamber fluxes. The highest chamber
+was at 0 cm in 21 cases, 50 cm in 14 and 150 cm in 19. The emitter-level value
+is therefore below the three chamber mean in every case and below the lowest
+chamber in 29 of 54: it is neither an area weighted average of the orchard floor
+nor an upper bound.
+
+This normalization explains only part of the gap. Because the curated value is
+one fifth of the highest chamber in every case, the mean of the highest chambers
+is 5 times the observed mean, about 8.8 g N2O-N ha^-1^ day^-1^; the model still
+exceeds that by a factor of about 8.6. SIPNET also writes N2O to 1e-6 g m^-2^ per
+3 hour step, so the 00:00 values come in steps of 0.08 g N2O-N ha^-1^ day^-1^,
+which matters for the smallest observed fluxes but not for the gap.
+
+### Modesto soil carbon: compost history missing from the runs
+
+The observed August 2019 stock is 59.8 ± 5.1 Mg C ha^-1^ under compost and
+37.2 ± 7.7 without (three replicates each), an effect of 22.6 ± 9.3. The model
+gives 51.2 and 50.4 for the soil pool, an effect of 0.85 (@fig-modesto-soc).
+Both treatments start in 2018 from the same initial state, so the six compost
+applications from 2012 to 2017 that separate the observed soils are absent; the
+only modelled compost is the 1 October 2018 application, which goes to litter.
+The comparison therefore tests the initial condition, not the model's response
+to compost.
+
+![Soil carbon stock, 0 to 30 cm, in the Modesto compost and no compost treatments in August 2019. Orange points are the observed stock, mean ± 1 SE of three replicates, computed as total carbon concentration × the treatment's mean bulk density × 30 cm, a fixed depth estimate. The solid blue line and band are the model soil pool, median and 5th to 95th percentile of 50 calibrated members; the dashed line is soil plus litter. The runs start in 2018 from the same initial state in both treatments.](../validation/figures/modesto_soc.png){#fig-modesto-soc width=80%}
+
+### Spatial representativeness of the Modesto measurements
+
+The Modesto measurements sample a small part of one orchard around drip
+emitters, while SIPNET simulates a uniform soil per unit of ground area.
+
+- **N2O.** Each treatment has three arrays, each around a single emitter. On
+  the same date the highest of the three chambers was a median 3.9 times the
+  lowest (interquartile range 2.4 to 7.7, over the 46 cases in which all three
+  fluxes were positive), and the highest position moved among 0, 50 and 150 cm
+  from date to date. Neither the archive nor the curated
+  data give the share of the orchard floor each position represents, so the
+  emitter-level values cannot be converted into an orchard average flux. The
+  comparison is between a point-scale emitter value and an areal model flux.
+- **Soil carbon.** Total carbon comes from 0 to 30 cm cores, three per
+  treatment. Bulk density was measured once at each chamber position, in rings
+  about 5 cm tall at an unreported depth. The derived stock is a fixed depth
+  estimate with a depth mismatch, not an equivalent soil mass stock as at
+  Salinas and Russell Ranch, and it represents the sampled positions rather than
+  the whole orchard floor.
+
+These data can test the direction and rough size of the compost contrast at the
+sampled positions; they cannot test a field scale stock or flux.
+
+### Russell Ranch: an uncalibrated failure
+
+The uncalibrated Russell Ranch crops barely grow. Modelled corn peak
+aboveground biomass averages 203 kg dry matter ha^-1^ against 27,850 observed
+over 16 corn years (@fig-corn), and the crops reach a leaf area of about 0.06.
+
+Modelled soil carbon declines throughout the run (@fig-russell-soc). Between
+the September 1993 and October 2012 samples, 19.1 years apart, the ensemble mean
+stock falls from 47.2 to 1.0 Mg C ha^-1^. Member by member, the loss is 46.2
+Mg C ha^-1^ on average (5th to 95th percentile 33.0 to 64.6), 98% of the 1993
+stock (93% to 99% across the 20 members), or 2.4 Mg C ha^-1^ yr^-1^. The decline
+starts at the beginning of the run: the ensemble mean is 65.5 Mg C ha^-1^ on
+1 January 1992 and 47.1 by mid September 1993. Over the same interval the
+observed stock changes from 41.9 ± 1.6 to 42.7 ± 1.2 Mg C ha^-1^, a difference
+within the standard errors. With almost no crop input, the soil pool decays
+without replacement; the decline reflects the uncalibrated crop parameters and
+the run inputs, not a prediction for the site. The site level bias of -18.1
+Mg C ha^-1^ averages two different errors: +5.4 in 1993 and -41.7 in 2012.
+
+![Soil organic carbon, 0 to 30 cm by equivalent soil mass, in the Russell Ranch conventional corn and tomato rotation. Orange points are observed means ± 1 SE of six plots in September 1993 and October 2012. The blue line and band are the median and 5th to 95th percentile of 20 uncalibrated members, each the mean of the two rotation phase runs. The runs carry no litter, so soil and soil plus litter coincide.](../validation/figures/russell_soc.png){#fig-russell-soc width=80%}
+
+![Corn aboveground dry biomass at Russell Ranch in the years corn was grown. Orange points are observed means ± 1 SE across plots. Blue bars are the 5th to 95th percentile of the 20 member peak modelled aboveground biomass between 1 January and harvest, converted at an assumed 0.45 g C per g dry matter; on this scale they sit near zero.](../validation/figures/russell_corn_biomass.png){#fig-corn width=80%}
+
+### Treatment effects
+
+| pair | effect | observed ± SE | model, soil: mean (5th to 95th percentile) | model, soil plus litter |
+|---|---|---|---|---|
+| 1 | Salinas `socs_sys2` - `socs_sys1`, compost, Mg C ha^-1^, 2005 to 2011 | 8.57 ± 0.89 | 8.54 (6.82 to 10.16) | 17.38 (13.08 to 20.82) |
+| 2 | Salinas `socs_sys4` - `socs_sys2`, annual vs quadrennial cover crop | 2.81 ± 1.03 | 3.15 (1.91 to 4.49) | 3.44 (2.14 to 4.83) |
+| 3 | Salinas `socs_sys5` - `socs_sys4`, mustard vs legume rye | -0.65 ± 0.51 | -0.36 (-1.60 to 0.83) | -0.38 (-1.62 to 0.81) |
+| 4 | Salinas `socs_sys7` - `socs_sys4`, cereal rye vs legume rye | -0.81 ± 0.92 | -0.81 (-2.78 to 1.01) | -0.83 (-2.80 to 0.99) |
+| 5 | Salinas `socs_sys7` - `socs_sys5`, cereal rye vs mustard | -0.16 ± 0.88 | -0.44 (-2.43 to 1.23) | -0.45 (-2.44 to 1.22) |
+| 9 | Modesto `compost` - `no_compost`, soil carbon, Mg C ha^-1^, August 2019 | 22.6 ± 9.3 | 0.85 (0.27 to 1.66) | 5.47 (3.00 to 7.05) |
+| 9 | Modesto `compost` - `no_compost`, N2O, g N2O-N ha^-1^ day^-1^, mean of 9 dates | -0.95 ± 0.67 | 10.9 (2.7 to 23.9) at 00:00 | 11.2 (2.8 to 24.5) as daily mean |
+
+: Practice minus baseline effects for the registered treatment pairs whose two treatments were both run. Salinas and Modesto N2O rows are means of the per date effects; the observed SE is the spread of the per date effects over the square root of their number. For Modesto N2O the last two columns are the 00:00 step and the daily mean, not soil and soil plus litter. {#tbl-effects}
+
+Salinas pairs 1 and 2 are differences of calibrated contrasts, so their
+agreement is expected. The Russell Ranch pairs are not scored, because only the
+conventional corn and tomato rotation was run.
+
+![Practice minus baseline effects. Blue points and bars are the model ensemble mean and the 5th to 95th percentile of member by member differences; orange points are the observed effect ± 1 SE. Rows: Modesto N2O (mean of 9 dates, g N2O-N ha^-1^ day^-1^, read at the 00:00 step and as the daily mean), Modesto soil carbon (August 2019, Mg C ha^-1^, soil pool and soil plus litter), and Salinas soil carbon (2005 to 2011 mean, Mg C ha^-1^, soil pool and soil plus litter).](../validation/figures/treatment_effects.png){#fig-effects width=100%}
+
+## Limitations of the current runs
+
+- All runs predate the rebuild of the initial condition files. In the Salinas
+  and Russell Ranch runs the initial soil water fraction is about 0.005, a
+  placeholder percent read as a fraction, and the Salinas runs start with a
+  leaf area index of 0.601.
+- The Salinas management events predate their rebuild: the cover crop calendar
+  runs a year late, pelleted fertilizer and transplant potting mix are absent,
+  and the compost dates are 30 and 14 days after the record. The Russell Ranch
+  events also predate later revisions.
+- The Modesto runs omit the 2012 to 2017 compost, assume the compost
+  composition (20% C, 1.6% N), and lack spring 2018 fertigation, which is not in
+  the record.
+- Depth and basis differ: Salinas and Russell Ranch stocks are 0 to 30 cm by
+  equivalent soil mass, the Modesto stock is fixed depth, and the model soil
+  pool has no depth.
+- Russell Ranch soil carbon pairs the two rotation phase runs member by member,
+  but the phases drew their parameters separately, so the pairing is arbitrary.
+
+## Checks
+
+The extraction reproduces the calibration's own predictions: all 2,800 Salinas
+soil carbon member values and all 900 Modesto N2O member values equal the
+calibration's stored posterior predictions to within 1e-13, and the N2O contrast
+scores (bias 11.88, RMSE 18.63, coverage 2 of 9) equal the calibration run's own
+validation scores. Rerunning the scoring step from cal-val-data `8b31b09`
+reproduces the committed tables byte for byte.
+
+[^nichols]: Nichols, K. L., et al. (2024), *Soil Science Society of America
+    Journal*, <https://doi.org/10.1002/saj2.20615>; data archive at the USDA Ag
+    Data Commons, <https://doi.org/10.15482/USDA.ADC/26155504>
+    (`Qdripemitter.csv` for the emitter-level values, `QdripZone.csv` for the
+    three chambers).
