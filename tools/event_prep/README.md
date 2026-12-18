@@ -302,13 +302,12 @@ workflow manifest sets the model options that SIPNET receives, and `runs/templat
 records them.
 
 Open: for US-Twt 2017-2023 the segments need a start and an end, which the product's applications
-do not give. In the 2018-2023 seasons they come about 7 d apart, with gaps of up to about 20 d,
-and some runs of them span both a winter and the following rice season (2020-01-26 to
-2020-10-31). The 2017 applications are 21 to 30 d apart and the winter ones up to about 77 d
-apart (2019-11-10 to 2020-01-26), so the rule has to cover both. In 2019 to 2022 the carried
-tillage falls among the product's spring applications (in 2019 only the ring rolling; the
-disking, 2019-04-03, comes 4 d before the first), so a rule that joins them floods the field
-through that tillage: it has to end a segment before the tillage or accept the overlap.
+do not give. In irrigation v5.5 each rice season's applications come 6 to 14 d apart (21 d once,
+2023-11-04 to 2023-11-25), starting 10 d before to 7 d after planting and ending 1 to 33 d before
+harvest, with none in winter and none in 2022, the G2 year. In 2017 the first application, 2017-05-10,
+comes 3 d before the carried ring rolling (2017-05-13), so a segment that starts at the first
+application floods the field through that tillage: it has to start after the tillage or accept
+the overlap. In 2018-2023 the carried tillage comes before each season's first application.
 
 ### US-Twt, Twitchell rice, parcel 590073, 2010-2023 (401 events)
 
@@ -333,8 +332,8 @@ product comes in only for what the paper never reports (here the dates, and the 
 The harvest practice carried is the straw left; Knox give no removal fraction, so its fractions
 are now the lookup's R1 row (Harvest fractions, above).
 That settles the 0.8 removal, the 125 to 153 kg N/ha, the 2018-02-02 organic application and the
-2017 fill. The 2017 canopy water is read as the rice flood. The rule does not cover tillage
-(below).
+2017 fill. The 2017 canopy water of irrigation v1.1 is read as the rice flood; v5.5 has none.
+The rule does not cover tillage (below).
 
 All flood water is `method: "soil"` (SIPNET method 1), with "Flood irrigation" in the note:
 SIPNET's flood method (2) is a placeholder the build in use rejects, and `write.events.SIPNET`
@@ -475,14 +474,14 @@ needed:
 Fertilization is Hive-partitioned by `event_member_id`; it is opened as an Arrow dataset, so
 the local name `fertilization.parquet` is a directory, not a file.
 
-Irrigation is 121 shards totalling roughly 4 GB, so only the shards that can hold the
-requested parcels are fetched.
+An irrigation release on S3 is 121 shards totalling roughly 4 GB, so only the shards that can
+hold the requested parcels are fetched. The pinned v5.5 is not on S3 and is not pulled.
 
 ### Full run, from nothing
 
 ```bash
 export CCMMF_BASE=/path/to/scratch
-tools/event_prep/pull_inputs.sh                 # the three Delta parcels, about 1.7 GB
+tools/event_prep/pull_inputs.sh                 # the three Delta parcels, under 1.7 GB (no irrigation)
 # irrigation v5.5 is on Geo only: there, point the extract at the release; elsewhere copy the
 # three parcels' rows into $CCMMF_BASE/ccmmf/products/inventory/management/irrigation/v5.5/
 export IRRIGATION_DIR=/projectnb/dietzelab/ccmmf/management/inventory_v5.5/irrigation_event_files_v5.5/irrigation_all

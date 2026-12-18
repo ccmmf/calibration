@@ -1,7 +1,7 @@
 # Inputs the Delta tower builders share (us_bi1_build_events.R, us_bi2_build_events.R,
 # us_twt_build_events.R): paths, the parcel's monitoring product rows, the cal-val-data site
-# record, and writing the events.json. Sourced from the builder's own directory, after
-# fill_order.R.
+# record, the harvest fractions (lookup_harvest), and writing the events.json. Sourced from the
+# builder's own directory, after fill_order.R.
 
 suppressPackageStartupMessages({ library(arrow); library(dplyr); library(jsonlite) })
 options(arrow.unsafe_metadata = TRUE)

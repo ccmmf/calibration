@@ -7,8 +7,8 @@
 #   managements.csv: cal-val-data data/managements.csv (develop), the site record
 #   member: the monitoring product's irrigation member, irr_ens_NNN (1 by default)
 # Reads the planting and harvest v5.0 products under $PRODUCTS_INVENTORY/management
-# (pull_inputs.sh) and $CCMMF_WORK/us_bi2_events/own_irrigation.csv (extract_parcel_csvs.R
-# us_bi2 565118, irrigation v5.5).
+# (pull_inputs.sh), $CCMMF_WORK/us_bi2_events/own_irrigation.csv (extract_parcel_csvs.R
+# us_bi2 565118, irrigation v5.5) and harvest_lookup_additions.csv next to this script.
 #
 # The site record (cal-val-data, US-Bi2__management_field) has corn planted every year from 2017
 # to 2023, UAN applied once a year at planting at 118 kg N/ha (Anthony and Silver 2021), the 2019

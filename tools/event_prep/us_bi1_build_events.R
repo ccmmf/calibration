@@ -5,8 +5,8 @@
 # usage: us_bi1_build_events.R <managements.csv> <out.json> [member]
 #   managements.csv: cal-val-data data/managements.csv (develop), the site record
 #   member: the monitoring product's irrigation member, irr_ens_NNN (1 by default)
-# Reads $CCMMF_WORK/us_bi1_events/own_irrigation.csv (extract_parcel_csvs.R us_bi1 328163) and
-# us_bi1_cuttings.csv next to this script.
+# Reads $CCMMF_WORK/us_bi1_events/own_irrigation.csv (extract_parcel_csvs.R us_bi1 328163),
+# us_bi1_cuttings.csv next to this script and the shared harvest lookup (HARVEST_LOOKUP, README).
 #
 # The monitoring product plants P1 every spring and harvests it once a year with only
 # frac_above_removed (0.75), which write.events.SIPNET completes as 0.75 0 0.25 1: the stand

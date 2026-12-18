@@ -9,8 +9,8 @@
 #   member: the monitoring product's irrigation member irr_ens_NNN and fertilization member
 #     ens_NNN (1 by default)
 # Reads $CCMMF_WORK/us_twt_events/own_planting.csv, own_harvest.csv and own_irrigation.csv
-# (extract_parcel_csvs.R us_twt 590073), the fertilization product (pull_inputs.sh), and
-# us_twt_wtd_water_dates.csv next to this script.
+# (extract_parcel_csvs.R us_twt 590073), the fertilization product (pull_inputs.sh),
+# us_twt_wtd_water_dates.csv next to this script and the shared harvest lookup (HARVEST_LOOKUP, README).
 #
 # This replaces a chain of four steps (literature build, a hand edit putting in the WTD flood
 # and drain dates, us_twt_irrigation_schedule.R, us_twt_merge_2010_2023.R) that did not reproduce
