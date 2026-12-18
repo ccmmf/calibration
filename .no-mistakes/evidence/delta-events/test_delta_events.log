@@ -1,15 +1,30 @@
-✔ | F W  S  OK | Context
+delta_events: ..............................................................................................................................................................................................................................................................................................................................................................................................................................................................................
 
-✔ |        450 | delta_events [5.6s]
-
-══ Results ═════════════════════════════════════════════════════════════════════
-Duration: 5.6 s
-
-[ FAIL 0 | WARN 0 | SKIP 0 | PASS 450 ]
-
-failed: 0  skipped: 0  errors: 0 
-
-real	0m6.511s
-user	0m6.223s
-sys	0m0.453s
+══ DONE ════════════════════════════════════════════════════════════════════════
+                                                                                            test
+1                          every Delta event says where it came from and stays in its run window
+2                   US-Bi1 is one alfalfa stand: no planting and 39 cuttings that leave it alive
+3     us_bi1_stand_ic.R puts the stand in every member and SIPNET starts it with the right pools
+4                           US-Bi2 has one corn cycle a year with 118 kg N/ha of UAN at planting
+5          US-Bi2 gets its water: the product's summer irrigation and the record's winter floods
+6                             US-Twt flood water reaches SIPNET as soil irrigation, never canopy
+7                               US-Twt floods follow the WTD onsets and are held to their drains
+8                 US-Twt Knox events cite their row and take the weakest class among their parts
+9                               US-Twt tillage cites the record for each implement in every year
+10                                    US-Twt's 2017 fill is dated from the product's other years
+11 US-Twt carries Knox's rice harvest practice (straw left) and fertilizer regime into 2017-2023
+12     lookup_harvest() takes the routine row, the additions row, and refuses an unpinned lookup
+    nb failed skipped error
+1   18      0   FALSE FALSE
+2   56      0   FALSE FALSE
+3  207      0   FALSE FALSE
+4   22      0   FALSE FALSE
+5   89      0   FALSE FALSE
+6   10      0   FALSE FALSE
+7   22      0   FALSE FALSE
+8    2      0   FALSE FALSE
+9    5      0   FALSE FALSE
+10   2      0   FALSE FALSE
+11  21      0   FALSE FALSE
+12   8      0   FALSE FALSE
 exit=0

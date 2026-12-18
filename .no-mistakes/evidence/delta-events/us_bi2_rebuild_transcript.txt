@@ -1,0 +1,13 @@
+$ HARVEST_LOOKUP=<missing file> Rscript tools/event_prep/us_bi2_build_events.R managements_bi2.csv rebuilt_us_bi2.json   # unmodified builder, no shared lookup at all
+wrote 125 events -> /tmp/delta_test.HhDy/rebuilt_us_bi2.json
+               
+                assumed derived imputed
+  fertilization       0       2       6
+  harvest             1       0       7
+  irrigation          0       0     101
+  planting            0       0       8
+exit=0
+$ cmp rebuilt_us_bi2.json runs/us_bi2/events.json
+IDENTICAL (byte for byte)
+65417267a10708e4c37180c9ec3f7bc7  /tmp/delta_test.HhDy/rebuilt_us_bi2.json
+65417267a10708e4c37180c9ec3f7bc7  runs/us_bi2/events.json

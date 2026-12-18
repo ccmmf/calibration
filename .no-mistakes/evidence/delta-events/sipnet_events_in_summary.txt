@@ -1,0 +1,42 @@
+=== us_bi1: /tmp/delta_test.HhDy/us_bi1/events-US-Bi1.in
+-- harvest lines (year doy harv aboveRemoved belowRemoved aboveToLitter belowToLitter):
+   fractions 0.744 0 0 0  x39 : 2017-113 2017-142 2017-175 2017-206 2017-238 2017-273 2018-114 2018-145 2018-173 2018-208 2018-257 2018-297 2019-121 2019-160 2019-207 2019-227 2019-264 2019-293 2020-117 2020-156 2020-189 2020-215 2020-250 2020-282 2021-117 2021-149 2021-176 2021-203 2021-232 2021-286 2022-125 2022-156 2022-187 2023-131 2023-164 2023-200 2023-228 2023-263 2023-292
+-- irrigation lines per year (count, total mm, method codes; 0=canopy 1=soil):
+   2017 n=9 total=105.1 mm codes=111111111
+   2018 n=9 total=106.5 mm codes=111111111
+   2019 n=9 total=105.5 mm codes=111111111
+   2020 n=10 total=116.8 mm codes=1111111111
+   2021 n=10 total=117.8 mm codes=1111111111
+   2022 n=11 total=129.2 mm codes=11111111111
+   2023 n=8 total=93.2 mm codes=11111111
+=== us_bi2: /tmp/delta_test.HhDy/us_bi2/events-US-Bi2.in
+-- harvest lines (year doy harv aboveRemoved belowRemoved aboveToLitter belowToLitter):
+   fractions 0.9 0 0.1 1  x8 : 2016-267 2017-293 2018-281 2019-254 2020-267 2021-294 2022-292 2023-307
+-- irrigation lines per year (count, total mm, method codes; 0=canopy 1=soil):
+   2016 n=3 total=48.2 mm codes=111
+   2017 n=8 total=82.7 mm codes=11111111
+   2018 n=20 total=165.5 mm codes=11111111111111111111
+   2019 n=22 total=188.5 mm codes=1111111111111111111111
+   2020 n=25 total=200.0 mm codes=1111111111111111111111111
+   2021 n=17 total=154.0 mm codes=11111111111111111
+   2022 n=3 total=48.2 mm codes=111
+   2023 n=3 total=48.2 mm codes=111
+=== us_twt: /tmp/delta_test.HhDy/us_twt/events-US-Twt.in
+-- harvest lines (year doy harv aboveRemoved belowRemoved aboveToLitter belowToLitter):
+   fractions 0.451 0 0.549 1  x13 : 2010-301 2011-285 2012-318 2013-263 2014-275 2015-266 2016-280 2017-318 2018-319 2019-300 2020-318 2021-318 2023-330
+   fractions 0.41 0 0.59 1  x1 : 2022-298
+-- irrigation lines per year (count, total mm, method codes; 0=canopy 1=soil):
+   2010 n=27 total=186.3 mm codes=111111111111111111111111111
+   2011 n=30 total=207.0 mm codes=111111111111111111111111111111
+   2012 n=28 total=193.2 mm codes=1111111111111111111111111111
+   2013 n=31 total=213.9 mm codes=1111111111111111111111111111111
+   2014 n=31 total=213.9 mm codes=1111111111111111111111111111111
+   2015 n=21 total=144.9 mm codes=111111111111111111111
+   2016 n=15 total=103.5 mm codes=111111111111111
+   2017 n=32 total=219.2 mm codes=11111111111111111111111111111111
+   2018 n=21 total=146.3 mm codes=111111111111111111111
+   2019 n=22 total=151.3 mm codes=1111111111111111111111
+   2020 n=21 total=145.5 mm codes=111111111111111111111
+   2021 n=23 total=161.3 mm codes=11111111111111111111111
+   2022 n=6 total=93.3 mm codes=000000
+   2023 n=20 total=136.8 mm codes=11111111111111111111

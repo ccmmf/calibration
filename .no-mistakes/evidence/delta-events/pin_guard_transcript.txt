@@ -1,0 +1,19 @@
+$ HARVEST_LOOKUP=<synthetic lookup, md5 39caee7c...> Rscript tools/event_prep/us_bi1_build_events.R managements_bi1.csv out_tampered.json   # unmodified builder, pinned md5 b061eb73...
+Error in lookup_harvest(CROP) : 
+  /tmp/delta_test.HhDy/inputs/harvest_lookup.csv has md5 39caee7c8de969189cc0e0952631763a, not the pinned b061eb7365cb1db1304036688b286283 (harvest lookup v2). Re-pin HARVEST_LOOKUP_MD5 only after re-running the builders and diffing runs/*/events.json, and, if the P1 share removed changes, re-deriving the US-Bi1 stand (us_bi1_stand_ic.R SHOOTS, the stand files, stand_params.csv and the root fractions in runs/us_bi1/us_bi1_user_config.yaml; README, Harvest fractions).
+Execution halted
+exit=1
+ls: cannot access '/tmp/delta_test.HhDy/out_tampered.json': No such file or directory
+
+$ HARVEST_LOOKUP=<missing file> Rscript tools/event_prep/us_bi1_build_events.R managements_bi1.csv out_missing.json
+Error in lookup_harvest(CROP) : 
+  /tmp/delta_test.HhDy/inputs/absent.csv not found; copy the shared harvest lookup there (README)
+Execution halted
+exit=1
+ls: cannot access '/tmp/delta_test.HhDy/out_missing.json': No such file or directory
+
+$ (HARVEST_LOOKUP unset, default path under an empty PRODUCTS_INVENTORY) Rscript tools/event_prep/us_twt_build_events.R managements_bi1.csv out_twt.json
+Error in lookup_harvest(CROP) : 
+  /tmp/delta_test.HhDy/products/inventory/management/plant_traits/v2/harvest_lookup.csv not found; copy the shared harvest lookup there (README)
+Execution halted
+exit=1

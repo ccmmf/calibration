@@ -1,0 +1,11 @@
+$ Rscript run_repinned.R tools/event_prep/us_bi1_build_events.R managements_bi1.csv rebuilt_us_bi1.json   # synthetic inputs reconstructed from the committed file
+wrote 105 events -> /tmp/delta_test.HhDy/rebuilt_us_bi1.json
+            
+             assumed imputed
+  harvest          1      38
+  irrigation       0      66
+exit=0
+$ cmp rebuilt_us_bi1.json runs/us_bi1/events.json
+IDENTICAL (byte for byte)
+21d5a4ccbd44805b388ac52f4530f39b  /tmp/delta_test.HhDy/rebuilt_us_bi1.json
+21d5a4ccbd44805b388ac52f4530f39b  runs/us_bi1/events.json

@@ -1,0 +1,17 @@
+builder stopped at the site record as expected: /tmp/delta_test.HhDy/inputs/managements_bi1.csv lacks delta-tillage-0001, delta-tillage-0002, delta-residue_treatment-0003 
+
+all 13 rice harvests carry the builder's STRAW_NOTE                         OK
+all rice harvests' prior_filled == builder STRAW_FILL                       MISMATCH
+2022 G2 harvest prior_filled == builder lookup_fill('G2')                   OK
+rice fractions == lookup R1 row 0.451/0/0.549/1                             OK
+2014 note says 'practice (straw left) is carried'                           OK
+no harvest note still says the product's own fractions 'are not used' from STRAW_NOTE MISMATCH
+
+STRAW_FILL = frac_above_removed_0to1,frac_below_removed_0to1,frac_above_to_litter_0to1,frac_below_to_litter_0to1<-harvest_lookup:R1 
+
+Follow-up on the two MISMATCH lines (the checks were stricter than the contract, not product defects):
+- prior_filled: the 2016-10-06 median fill and the 2017-11-14 fill prefix a date fill
+  ("date<-synthesized:...; ") to exactly the builder's STRAW_FILL; the other 11 rice harvests equal STRAW_FILL.
+- "come from an earlier lookup and are not used" appears only in the 2022-10-25 G2 harvest note, which the
+  builder's current G2 branch (us_twt_build_events.R:217) writes where the product has a row; the old
+  STRAW_NOTE sentence is gone from every rice harvest.
