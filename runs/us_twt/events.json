@@ -7,7 +7,7 @@
   "irrigation_member": "irr_ens_001",
   "fertilization_member": "ens_001",
   "generator": "tools/event_prep/us_twt_build_events.R",
-  "note": "One continuous 2010-2023 series. 2010-2015 management is from Knox et al. 2016 (cal-val-data), 2016 from their medians, and 2017-2023 dated by the statewide monitoring product, which does not cover this parcel before 2017, with Knox's rice harvest fraction and fertilizer regime carried into those years. Floods from 2010 to March 2017 follow the AmeriFlux WTD record, each held by 69 mm every 7 d from its onset to its drain; all flood water is soil irrigation (method 1). Tillage in every year follows Knox's disking and ring rolling before planting. Per-event source and provenance_class record which applies to each event. See tools/event_prep/README.md."
+  "note": "One continuous 2010-2023 series. 2010-2015 management is from Knox et al. 2016 (cal-val-data), 2016 from their medians, and 2017-2023 dated by the statewide monitoring product, which does not cover this parcel before 2017, with Knox's rice harvest practice (straw left) and fertilizer regime carried into those years. Floods from 2010 to March 2017 follow the AmeriFlux WTD record, each held by 69 mm every 7 d from its onset to its drain; all flood water is soil irrigation (method 1). Tillage in every year follows Knox's disking and ring rolling before planting. Per-event source and provenance_class record which applies to each event. See tools/event_prep/README.md."
  },
  "events": [
   {
@@ -253,10 +253,10 @@
    "frac_below_to_litter_0to1": 1,
    "harvest_lookup_row": "R1 (harvest lookup v2)",
    "harvest_fraction_source": "Ludemann et al. Dryad compiled HI: Sauvant et al. (2004) and Fageria et al. (2013) (European Union and United Kingdom; Panagos et al (2022) Phosphorus plant ... (https://doi.org/10.5061/dryad.n2z34tn0x; n=46 estimates); CA rice straw fate: Climate Action Reserve Rice Cultivation Protocol v1.1 (2013) (https://climateactionreserve.org/wp-content/uploads/2023/10/Rice-Protocol-v1.1-combined.pdf); CARB GHG Inventory 2026 ed. 3C1b rice burned acres (https://ww2.arb.ca.gov/sites/default/files/ghg-inventory-doc/docs2025/docs3/3c1b_agresidueburning_cropacreageburned_rice_n2o_2024.htm)",
-   "prior_filled": "frac_above_removed_0to1,frac_above_to_litter_0to1<-harvest_lookup:R1",
+   "prior_filled": "frac_above_removed_0to1,frac_below_removed_0to1,frac_above_to_litter_0to1,frac_below_to_litter_0to1<-harvest_lookup:R1",
    "source": "calval:managements/delta-harvest-0004",
    "provenance_class": "assumed",
-   "provenance_note": "Knox et al. 2016 Table 1 window (delta-harvest-0004): source reports a window 2010-10-28..2010-10-29; earliest date used. Grain removed, straw chopped and left on the field as Knox et al. (2016) describe. Knox gives no removal fraction, so the fractions are the routine R1 row of the shared harvest lookup v2 (0.451 removed, 0.549 to litter above ground; 0 removed, 1 to litter below), which leaves the straw the source says stayed. The monitoring product's own fractions come from an earlier lookup and are not used. The fractions come from the shared harvest lookup, not from Knox, so the event is assumed."
+   "provenance_note": "Knox et al. 2016 Table 1 window (delta-harvest-0004): source reports a window 2010-10-28..2010-10-29; earliest date used. Grain removed, straw chopped and left on the field as Knox et al. (2016) describe. Knox gives no removal fraction, so the fractions are the routine R1 row of the shared harvest lookup v2 (0.451 removed, 0.549 to litter above ground; 0 removed, 1 to litter below), which leaves the straw the source says stayed. The fractions come from the shared harvest lookup, not from Knox, so the event is assumed."
   },
   {
    "event_type": "irrigation",
@@ -582,10 +582,10 @@
    "frac_below_to_litter_0to1": 1,
    "harvest_lookup_row": "R1 (harvest lookup v2)",
    "harvest_fraction_source": "Ludemann et al. Dryad compiled HI: Sauvant et al. (2004) and Fageria et al. (2013) (European Union and United Kingdom; Panagos et al (2022) Phosphorus plant ... (https://doi.org/10.5061/dryad.n2z34tn0x; n=46 estimates); CA rice straw fate: Climate Action Reserve Rice Cultivation Protocol v1.1 (2013) (https://climateactionreserve.org/wp-content/uploads/2023/10/Rice-Protocol-v1.1-combined.pdf); CARB GHG Inventory 2026 ed. 3C1b rice burned acres (https://ww2.arb.ca.gov/sites/default/files/ghg-inventory-doc/docs2025/docs3/3c1b_agresidueburning_cropacreageburned_rice_n2o_2024.htm)",
-   "prior_filled": "frac_above_removed_0to1,frac_above_to_litter_0to1<-harvest_lookup:R1",
+   "prior_filled": "frac_above_removed_0to1,frac_below_removed_0to1,frac_above_to_litter_0to1,frac_below_to_litter_0to1<-harvest_lookup:R1",
    "source": "calval:managements/delta-harvest-0005",
    "provenance_class": "assumed",
-   "provenance_note": "Knox et al. 2016 Table 1 window (delta-harvest-0005): source reports a window 2011-10-12..2011-10-14; earliest date used. Grain removed, straw chopped and left on the field as Knox et al. (2016) describe. Knox gives no removal fraction, so the fractions are the routine R1 row of the shared harvest lookup v2 (0.451 removed, 0.549 to litter above ground; 0 removed, 1 to litter below), which leaves the straw the source says stayed. The monitoring product's own fractions come from an earlier lookup and are not used. The fractions come from the shared harvest lookup, not from Knox, so the event is assumed."
+   "provenance_note": "Knox et al. 2016 Table 1 window (delta-harvest-0005): source reports a window 2011-10-12..2011-10-14; earliest date used. Grain removed, straw chopped and left on the field as Knox et al. (2016) describe. Knox gives no removal fraction, so the fractions are the routine R1 row of the shared harvest lookup v2 (0.451 removed, 0.549 to litter above ground; 0 removed, 1 to litter below), which leaves the straw the source says stayed. The fractions come from the shared harvest lookup, not from Knox, so the event is assumed."
   },
   {
    "event_type": "irrigation",
@@ -929,10 +929,10 @@
    "frac_below_to_litter_0to1": 1,
    "harvest_lookup_row": "R1 (harvest lookup v2)",
    "harvest_fraction_source": "Ludemann et al. Dryad compiled HI: Sauvant et al. (2004) and Fageria et al. (2013) (European Union and United Kingdom; Panagos et al (2022) Phosphorus plant ... (https://doi.org/10.5061/dryad.n2z34tn0x; n=46 estimates); CA rice straw fate: Climate Action Reserve Rice Cultivation Protocol v1.1 (2013) (https://climateactionreserve.org/wp-content/uploads/2023/10/Rice-Protocol-v1.1-combined.pdf); CARB GHG Inventory 2026 ed. 3C1b rice burned acres (https://ww2.arb.ca.gov/sites/default/files/ghg-inventory-doc/docs2025/docs3/3c1b_agresidueburning_cropacreageburned_rice_n2o_2024.htm)",
-   "prior_filled": "frac_above_removed_0to1,frac_above_to_litter_0to1<-harvest_lookup:R1",
+   "prior_filled": "frac_above_removed_0to1,frac_below_removed_0to1,frac_above_to_litter_0to1,frac_below_to_litter_0to1<-harvest_lookup:R1",
    "source": "calval:managements/delta-harvest-0006",
    "provenance_class": "assumed",
-   "provenance_note": "Knox et al. 2016 Table 1 window (delta-harvest-0006): source reports a window 2012-11-13..2012-11-15; earliest date used. Grain removed, straw chopped and left on the field as Knox et al. (2016) describe. Knox gives no removal fraction, so the fractions are the routine R1 row of the shared harvest lookup v2 (0.451 removed, 0.549 to litter above ground; 0 removed, 1 to litter below), which leaves the straw the source says stayed. The monitoring product's own fractions come from an earlier lookup and are not used. The fractions come from the shared harvest lookup, not from Knox, so the event is assumed."
+   "provenance_note": "Knox et al. 2016 Table 1 window (delta-harvest-0006): source reports a window 2012-11-13..2012-11-15; earliest date used. Grain removed, straw chopped and left on the field as Knox et al. (2016) describe. Knox gives no removal fraction, so the fractions are the routine R1 row of the shared harvest lookup v2 (0.451 removed, 0.549 to litter above ground; 0 removed, 1 to litter below), which leaves the straw the source says stayed. The fractions come from the shared harvest lookup, not from Knox, so the event is assumed."
   },
   {
    "event_type": "irrigation",
@@ -1210,10 +1210,10 @@
    "frac_below_to_litter_0to1": 1,
    "harvest_lookup_row": "R1 (harvest lookup v2)",
    "harvest_fraction_source": "Ludemann et al. Dryad compiled HI: Sauvant et al. (2004) and Fageria et al. (2013) (European Union and United Kingdom; Panagos et al (2022) Phosphorus plant ... (https://doi.org/10.5061/dryad.n2z34tn0x; n=46 estimates); CA rice straw fate: Climate Action Reserve Rice Cultivation Protocol v1.1 (2013) (https://climateactionreserve.org/wp-content/uploads/2023/10/Rice-Protocol-v1.1-combined.pdf); CARB GHG Inventory 2026 ed. 3C1b rice burned acres (https://ww2.arb.ca.gov/sites/default/files/ghg-inventory-doc/docs2025/docs3/3c1b_agresidueburning_cropacreageburned_rice_n2o_2024.htm)",
-   "prior_filled": "frac_above_removed_0to1,frac_above_to_litter_0to1<-harvest_lookup:R1",
+   "prior_filled": "frac_above_removed_0to1,frac_below_removed_0to1,frac_above_to_litter_0to1,frac_below_to_litter_0to1<-harvest_lookup:R1",
    "source": "calval:managements/delta-harvest-0007",
    "provenance_class": "assumed",
-   "provenance_note": "Knox et al. 2016 Table 1 date (delta-harvest-0007). Grain removed, straw chopped and left on the field as Knox et al. (2016) describe. Knox gives no removal fraction, so the fractions are the routine R1 row of the shared harvest lookup v2 (0.451 removed, 0.549 to litter above ground; 0 removed, 1 to litter below), which leaves the straw the source says stayed. The monitoring product's own fractions come from an earlier lookup and are not used. The fractions come from the shared harvest lookup, not from Knox, so the event is assumed."
+   "provenance_note": "Knox et al. 2016 Table 1 date (delta-harvest-0007). Grain removed, straw chopped and left on the field as Knox et al. (2016) describe. Knox gives no removal fraction, so the fractions are the routine R1 row of the shared harvest lookup v2 (0.451 removed, 0.549 to litter above ground; 0 removed, 1 to litter below), which leaves the straw the source says stayed. The fractions come from the shared harvest lookup, not from Knox, so the event is assumed."
   },
   {
    "event_type": "irrigation",
@@ -1563,11 +1563,11 @@
    "frac_below_to_litter_0to1": 1,
    "harvest_lookup_row": "R1 (harvest lookup v2)",
    "harvest_fraction_source": "Ludemann et al. Dryad compiled HI: Sauvant et al. (2004) and Fageria et al. (2013) (European Union and United Kingdom; Panagos et al (2022) Phosphorus plant ... (https://doi.org/10.5061/dryad.n2z34tn0x; n=46 estimates); CA rice straw fate: Climate Action Reserve Rice Cultivation Protocol v1.1 (2013) (https://climateactionreserve.org/wp-content/uploads/2023/10/Rice-Protocol-v1.1-combined.pdf); CARB GHG Inventory 2026 ed. 3C1b rice burned acres (https://ww2.arb.ca.gov/sites/default/files/ghg-inventory-doc/docs2025/docs3/3c1b_agresidueburning_cropacreageburned_rice_n2o_2024.htm)",
-   "prior_filled": "frac_above_removed_0to1,frac_above_to_litter_0to1<-harvest_lookup:R1",
+   "prior_filled": "frac_above_removed_0to1,frac_below_removed_0to1,frac_above_to_litter_0to1,frac_below_to_litter_0to1<-harvest_lookup:R1",
    "residue_treatment_resolved": false,
    "source": "calval:managements/delta-harvest-0008",
    "provenance_class": "assumed",
-   "provenance_note": "Knox et al. 2016 Table 1 date (delta-harvest-0008). Grain removed, straw chopped and left on the field as Knox et al. (2016) describe. Knox gives no removal fraction, so the fractions are the routine R1 row of the shared harvest lookup v2 (0.451 removed, 0.549 to litter above ground; 0 removed, 1 to litter below), which leaves the straw the source says stayed. The monitoring product's own fractions come from an earlier lookup and are not used. Knox does not state the 2014 residue treatment, so this year's fraction is carried from the others rather than sourced. The fractions come from the shared harvest lookup, not from Knox, so the event is assumed."
+   "provenance_note": "Knox et al. 2016 Table 1 date (delta-harvest-0008). Grain removed, straw chopped and left on the field as Knox et al. (2016) describe. Knox gives no removal fraction, so the fractions are the routine R1 row of the shared harvest lookup v2 (0.451 removed, 0.549 to litter above ground; 0 removed, 1 to litter below), which leaves the straw the source says stayed. Knox does not state the 2014 residue treatment, so this year's fraction is carried from the others rather than sourced. The fractions come from the shared harvest lookup, not from Knox, so the event is assumed."
   },
   {
    "event_type": "irrigation",
@@ -1836,10 +1836,10 @@
    "frac_below_to_litter_0to1": 1,
    "harvest_lookup_row": "R1 (harvest lookup v2)",
    "harvest_fraction_source": "Ludemann et al. Dryad compiled HI: Sauvant et al. (2004) and Fageria et al. (2013) (European Union and United Kingdom; Panagos et al (2022) Phosphorus plant ... (https://doi.org/10.5061/dryad.n2z34tn0x; n=46 estimates); CA rice straw fate: Climate Action Reserve Rice Cultivation Protocol v1.1 (2013) (https://climateactionreserve.org/wp-content/uploads/2023/10/Rice-Protocol-v1.1-combined.pdf); CARB GHG Inventory 2026 ed. 3C1b rice burned acres (https://ww2.arb.ca.gov/sites/default/files/ghg-inventory-doc/docs2025/docs3/3c1b_agresidueburning_cropacreageburned_rice_n2o_2024.htm)",
-   "prior_filled": "frac_above_removed_0to1,frac_above_to_litter_0to1<-harvest_lookup:R1",
+   "prior_filled": "frac_above_removed_0to1,frac_below_removed_0to1,frac_above_to_litter_0to1,frac_below_to_litter_0to1<-harvest_lookup:R1",
    "source": "calval:managements/delta-harvest-0009",
    "provenance_class": "assumed",
-   "provenance_note": "Knox et al. 2016 Table 1 date (delta-harvest-0009). Grain removed, straw chopped and left on the field as Knox et al. (2016) describe. Knox gives no removal fraction, so the fractions are the routine R1 row of the shared harvest lookup v2 (0.451 removed, 0.549 to litter above ground; 0 removed, 1 to litter below), which leaves the straw the source says stayed. The monitoring product's own fractions come from an earlier lookup and are not used. The fractions come from the shared harvest lookup, not from Knox, so the event is assumed."
+   "provenance_note": "Knox et al. 2016 Table 1 date (delta-harvest-0009). Grain removed, straw chopped and left on the field as Knox et al. (2016) describe. Knox gives no removal fraction, so the fractions are the routine R1 row of the shared harvest lookup v2 (0.451 removed, 0.549 to litter above ground; 0 removed, 1 to litter below), which leaves the straw the source says stayed. The fractions come from the shared harvest lookup, not from Knox, so the event is assumed."
   },
   {
    "event_type": "irrigation",
@@ -2019,10 +2019,10 @@
    "frac_below_to_litter_0to1": 1,
    "harvest_lookup_row": "R1 (harvest lookup v2)",
    "harvest_fraction_source": "Ludemann et al. Dryad compiled HI: Sauvant et al. (2004) and Fageria et al. (2013) (European Union and United Kingdom; Panagos et al (2022) Phosphorus plant ... (https://doi.org/10.5061/dryad.n2z34tn0x; n=46 estimates); CA rice straw fate: Climate Action Reserve Rice Cultivation Protocol v1.1 (2013) (https://climateactionreserve.org/wp-content/uploads/2023/10/Rice-Protocol-v1.1-combined.pdf); CARB GHG Inventory 2026 ed. 3C1b rice burned acres (https://ww2.arb.ca.gov/sites/default/files/ghg-inventory-doc/docs2025/docs3/3c1b_agresidueburning_cropacreageburned_rice_n2o_2024.htm)",
-   "prior_filled": "date<-synthesized:median_doy(2010-2015); frac_above_removed_0to1,frac_above_to_litter_0to1<-harvest_lookup:R1",
+   "prior_filled": "date<-synthesized:median_doy(2010-2015); frac_above_removed_0to1,frac_below_removed_0to1,frac_above_to_litter_0to1,frac_below_to_litter_0to1<-harvest_lookup:R1",
    "source": "10.1002/2015JG003247",
    "provenance_class": "imputed",
-   "provenance_note": "No record dates the 2016 crop: Knox et al. 2016 end with 2015 and the monitoring product (planting and harvest v1.0) has no 2016 rows for this parcel. Dated by the median day of year of the Knox harvests, 2010-2015. Grain removed, straw chopped and left on the field as Knox et al. (2016) describe. Knox gives no removal fraction, so the fractions are the routine R1 row of the shared harvest lookup v2 (0.451 removed, 0.549 to litter above ground; 0 removed, 1 to litter below), which leaves the straw the source says stayed. The monitoring product's own fractions come from an earlier lookup and are not used."
+   "provenance_note": "No record dates the 2016 crop: Knox et al. 2016 end with 2015 and the monitoring product (planting and harvest v1.0) has no 2016 rows for this parcel. Dated by the median day of year of the Knox harvests, 2010-2015. Grain removed, straw chopped and left on the field as Knox et al. (2016) describe. Knox gives no removal fraction, so the fractions are the routine R1 row of the shared harvest lookup v2 (0.451 removed, 0.549 to litter above ground; 0 removed, 1 to litter below), which leaves the straw the source says stayed."
   },
   {
    "event_type": "irrigation",
@@ -2427,10 +2427,10 @@
    "frac_below_to_litter_0to1": 1,
    "harvest_lookup_row": "R1 (harvest lookup v2)",
    "harvest_fraction_source": "Ludemann et al. Dryad compiled HI: Sauvant et al. (2004) and Fageria et al. (2013) (European Union and United Kingdom; Panagos et al (2022) Phosphorus plant ... (https://doi.org/10.5061/dryad.n2z34tn0x; n=46 estimates); CA rice straw fate: Climate Action Reserve Rice Cultivation Protocol v1.1 (2013) (https://climateactionreserve.org/wp-content/uploads/2023/10/Rice-Protocol-v1.1-combined.pdf); CARB GHG Inventory 2026 ed. 3C1b rice burned acres (https://ww2.arb.ca.gov/sites/default/files/ghg-inventory-doc/docs2025/docs3/3c1b_agresidueburning_cropacreageburned_rice_n2o_2024.htm)",
-   "prior_filled": "date<-synthesized:2017_excluded_year; frac_above_removed_0to1,frac_above_to_litter_0to1<-harvest_lookup:R1",
+   "prior_filled": "date<-synthesized:2017_excluded_year; frac_above_removed_0to1,frac_below_removed_0to1,frac_above_to_litter_0to1,frac_below_to_litter_0to1<-harvest_lookup:R1",
    "source": "monitoring_product:harvest/v1.0",
    "provenance_class": "imputed",
-   "provenance_note": "The planting and harvest products have no 2017 for this parcel; dated by the median day of year of the parcel's 5 R1 harvests. Knox et al. (2016) report the practice for 2010-2015 only; it is carried into this year instead of the monitoring product's value, since the paper is the more direct source. Grain removed, straw chopped and left on the field as Knox et al. (2016) describe. Knox gives no removal fraction, so the fractions are the routine R1 row of the shared harvest lookup v2 (0.451 removed, 0.549 to litter above ground; 0 removed, 1 to litter below), which leaves the straw the source says stayed. The monitoring product's own fractions come from an earlier lookup and are not used."
+   "provenance_note": "The planting and harvest products have no 2017 for this parcel; dated by the median day of year of the parcel's 5 R1 harvests. Knox et al. (2016) report the practice for 2010-2015 only; it is carried into this year instead of the monitoring product's value, since the paper is the more direct source. Grain removed, straw chopped and left on the field as Knox et al. (2016) describe. Knox gives no removal fraction, so the fractions are the routine R1 row of the shared harvest lookup v2 (0.451 removed, 0.549 to litter above ground; 0 removed, 1 to litter below), which leaves the straw the source says stayed."
   },
   {
    "event_type": "tillage",
@@ -2672,10 +2672,10 @@
    "frac_below_to_litter_0to1": 1,
    "harvest_lookup_row": "R1 (harvest lookup v2)",
    "harvest_fraction_source": "Ludemann et al. Dryad compiled HI: Sauvant et al. (2004) and Fageria et al. (2013) (European Union and United Kingdom; Panagos et al (2022) Phosphorus plant ... (https://doi.org/10.5061/dryad.n2z34tn0x; n=46 estimates); CA rice straw fate: Climate Action Reserve Rice Cultivation Protocol v1.1 (2013) (https://climateactionreserve.org/wp-content/uploads/2023/10/Rice-Protocol-v1.1-combined.pdf); CARB GHG Inventory 2026 ed. 3C1b rice burned acres (https://ww2.arb.ca.gov/sites/default/files/ghg-inventory-doc/docs2025/docs3/3c1b_agresidueburning_cropacreageburned_rice_n2o_2024.htm)",
-   "prior_filled": "frac_above_removed_0to1,frac_above_to_litter_0to1<-harvest_lookup:R1",
+   "prior_filled": "frac_above_removed_0to1,frac_below_removed_0to1,frac_above_to_litter_0to1,frac_below_to_litter_0to1<-harvest_lookup:R1",
    "source": "monitoring_product:harvest/v1.0",
    "provenance_class": "imputed",
-   "provenance_note": "Date from the monitoring product harvest row for parcel 590073, 2018. Knox et al. (2016) report the practice for 2010-2015 only; it is carried into this year instead of the monitoring product's value, since the paper is the more direct source. Grain removed, straw chopped and left on the field as Knox et al. (2016) describe. Knox gives no removal fraction, so the fractions are the routine R1 row of the shared harvest lookup v2 (0.451 removed, 0.549 to litter above ground; 0 removed, 1 to litter below), which leaves the straw the source says stayed. The monitoring product's own fractions come from an earlier lookup and are not used. The product's fractions (0.8, 0, 0.2, 1) are not used. The practice is carried into a year Knox does not cover, so the event is imputed."
+   "provenance_note": "Date from the monitoring product harvest row for parcel 590073, 2018. Knox et al. (2016) report the practice for 2010-2015 only; it is carried into this year instead of the monitoring product's value, since the paper is the more direct source. Grain removed, straw chopped and left on the field as Knox et al. (2016) describe. Knox gives no removal fraction, so the fractions are the routine R1 row of the shared harvest lookup v2 (0.451 removed, 0.549 to litter above ground; 0 removed, 1 to litter below), which leaves the straw the source says stayed. The product's fractions (0.8, 0, 0.2, 1) are not used. The practice is carried into a year Knox does not cover, so the event is imputed."
   },
   {
    "event_type": "tillage",
@@ -2926,10 +2926,10 @@
    "frac_below_to_litter_0to1": 1,
    "harvest_lookup_row": "R1 (harvest lookup v2)",
    "harvest_fraction_source": "Ludemann et al. Dryad compiled HI: Sauvant et al. (2004) and Fageria et al. (2013) (European Union and United Kingdom; Panagos et al (2022) Phosphorus plant ... (https://doi.org/10.5061/dryad.n2z34tn0x; n=46 estimates); CA rice straw fate: Climate Action Reserve Rice Cultivation Protocol v1.1 (2013) (https://climateactionreserve.org/wp-content/uploads/2023/10/Rice-Protocol-v1.1-combined.pdf); CARB GHG Inventory 2026 ed. 3C1b rice burned acres (https://ww2.arb.ca.gov/sites/default/files/ghg-inventory-doc/docs2025/docs3/3c1b_agresidueburning_cropacreageburned_rice_n2o_2024.htm)",
-   "prior_filled": "frac_above_removed_0to1,frac_above_to_litter_0to1<-harvest_lookup:R1",
+   "prior_filled": "frac_above_removed_0to1,frac_below_removed_0to1,frac_above_to_litter_0to1,frac_below_to_litter_0to1<-harvest_lookup:R1",
    "source": "monitoring_product:harvest/v1.0",
    "provenance_class": "imputed",
-   "provenance_note": "Date from the monitoring product harvest row for parcel 590073, 2019. Knox et al. (2016) report the practice for 2010-2015 only; it is carried into this year instead of the monitoring product's value, since the paper is the more direct source. Grain removed, straw chopped and left on the field as Knox et al. (2016) describe. Knox gives no removal fraction, so the fractions are the routine R1 row of the shared harvest lookup v2 (0.451 removed, 0.549 to litter above ground; 0 removed, 1 to litter below), which leaves the straw the source says stayed. The monitoring product's own fractions come from an earlier lookup and are not used. The product's fractions (0.8, 0, 0.2, 1) are not used. The practice is carried into a year Knox does not cover, so the event is imputed."
+   "provenance_note": "Date from the monitoring product harvest row for parcel 590073, 2019. Knox et al. (2016) report the practice for 2010-2015 only; it is carried into this year instead of the monitoring product's value, since the paper is the more direct source. Grain removed, straw chopped and left on the field as Knox et al. (2016) describe. Knox gives no removal fraction, so the fractions are the routine R1 row of the shared harvest lookup v2 (0.451 removed, 0.549 to litter above ground; 0 removed, 1 to litter below), which leaves the straw the source says stayed. The product's fractions (0.8, 0, 0.2, 1) are not used. The practice is carried into a year Knox does not cover, so the event is imputed."
   },
   {
    "event_type": "tillage",
@@ -3171,10 +3171,10 @@
    "frac_below_to_litter_0to1": 1,
    "harvest_lookup_row": "R1 (harvest lookup v2)",
    "harvest_fraction_source": "Ludemann et al. Dryad compiled HI: Sauvant et al. (2004) and Fageria et al. (2013) (European Union and United Kingdom; Panagos et al (2022) Phosphorus plant ... (https://doi.org/10.5061/dryad.n2z34tn0x; n=46 estimates); CA rice straw fate: Climate Action Reserve Rice Cultivation Protocol v1.1 (2013) (https://climateactionreserve.org/wp-content/uploads/2023/10/Rice-Protocol-v1.1-combined.pdf); CARB GHG Inventory 2026 ed. 3C1b rice burned acres (https://ww2.arb.ca.gov/sites/default/files/ghg-inventory-doc/docs2025/docs3/3c1b_agresidueburning_cropacreageburned_rice_n2o_2024.htm)",
-   "prior_filled": "frac_above_removed_0to1,frac_above_to_litter_0to1<-harvest_lookup:R1",
+   "prior_filled": "frac_above_removed_0to1,frac_below_removed_0to1,frac_above_to_litter_0to1,frac_below_to_litter_0to1<-harvest_lookup:R1",
    "source": "monitoring_product:harvest/v1.0",
    "provenance_class": "imputed",
-   "provenance_note": "Date from the monitoring product harvest row for parcel 590073, 2020. Knox et al. (2016) report the practice for 2010-2015 only; it is carried into this year instead of the monitoring product's value, since the paper is the more direct source. Grain removed, straw chopped and left on the field as Knox et al. (2016) describe. Knox gives no removal fraction, so the fractions are the routine R1 row of the shared harvest lookup v2 (0.451 removed, 0.549 to litter above ground; 0 removed, 1 to litter below), which leaves the straw the source says stayed. The monitoring product's own fractions come from an earlier lookup and are not used. The product's fractions (0.8, 0, 0.2, 1) are not used. The practice is carried into a year Knox does not cover, so the event is imputed."
+   "provenance_note": "Date from the monitoring product harvest row for parcel 590073, 2020. Knox et al. (2016) report the practice for 2010-2015 only; it is carried into this year instead of the monitoring product's value, since the paper is the more direct source. Grain removed, straw chopped and left on the field as Knox et al. (2016) describe. Knox gives no removal fraction, so the fractions are the routine R1 row of the shared harvest lookup v2 (0.451 removed, 0.549 to litter above ground; 0 removed, 1 to litter below), which leaves the straw the source says stayed. The product's fractions (0.8, 0, 0.2, 1) are not used. The practice is carried into a year Knox does not cover, so the event is imputed."
   },
   {
    "event_type": "tillage",
@@ -3434,10 +3434,10 @@
    "frac_below_to_litter_0to1": 1,
    "harvest_lookup_row": "R1 (harvest lookup v2)",
    "harvest_fraction_source": "Ludemann et al. Dryad compiled HI: Sauvant et al. (2004) and Fageria et al. (2013) (European Union and United Kingdom; Panagos et al (2022) Phosphorus plant ... (https://doi.org/10.5061/dryad.n2z34tn0x; n=46 estimates); CA rice straw fate: Climate Action Reserve Rice Cultivation Protocol v1.1 (2013) (https://climateactionreserve.org/wp-content/uploads/2023/10/Rice-Protocol-v1.1-combined.pdf); CARB GHG Inventory 2026 ed. 3C1b rice burned acres (https://ww2.arb.ca.gov/sites/default/files/ghg-inventory-doc/docs2025/docs3/3c1b_agresidueburning_cropacreageburned_rice_n2o_2024.htm)",
-   "prior_filled": "frac_above_removed_0to1,frac_above_to_litter_0to1<-harvest_lookup:R1",
+   "prior_filled": "frac_above_removed_0to1,frac_below_removed_0to1,frac_above_to_litter_0to1,frac_below_to_litter_0to1<-harvest_lookup:R1",
    "source": "monitoring_product:harvest/v1.0",
    "provenance_class": "imputed",
-   "provenance_note": "Date from the monitoring product harvest row for parcel 590073, 2021. Knox et al. (2016) report the practice for 2010-2015 only; it is carried into this year instead of the monitoring product's value, since the paper is the more direct source. Grain removed, straw chopped and left on the field as Knox et al. (2016) describe. Knox gives no removal fraction, so the fractions are the routine R1 row of the shared harvest lookup v2 (0.451 removed, 0.549 to litter above ground; 0 removed, 1 to litter below), which leaves the straw the source says stayed. The monitoring product's own fractions come from an earlier lookup and are not used. The product's fractions (0.8, 0, 0.2, 1) are not used. The practice is carried into a year Knox does not cover, so the event is imputed."
+   "provenance_note": "Date from the monitoring product harvest row for parcel 590073, 2021. Knox et al. (2016) report the practice for 2010-2015 only; it is carried into this year instead of the monitoring product's value, since the paper is the more direct source. Grain removed, straw chopped and left on the field as Knox et al. (2016) describe. Knox gives no removal fraction, so the fractions are the routine R1 row of the shared harvest lookup v2 (0.451 removed, 0.549 to litter above ground; 0 removed, 1 to litter below), which leaves the straw the source says stayed. The product's fractions (0.8, 0, 0.2, 1) are not used. The practice is carried into a year Knox does not cover, so the event is imputed."
   },
   {
    "event_type": "tillage",
@@ -3542,7 +3542,7 @@
    "frac_below_to_litter_0to1": 1,
    "harvest_lookup_row": "G2 (harvest lookup v2)",
    "harvest_fraction_source": "Ludemann et al. Dryad compiled HI: Sauvant et al. (2004) (European Union and United Kingdom; Panagos et al (2022) Phosphorus plant removal from European ; co... (https://doi.org/10.5061/dryad.n2z34tn0x; n=95 estimates); Holos Table 7 Wheat (<200 mm); Fang et al. (2016) (https://github.com/holos-aafc/Holos)",
-   "prior_filled": "frac_above_removed_0to1,frac_above_to_litter_0to1<-harvest_lookup:G2",
+   "prior_filled": "frac_above_removed_0to1,frac_below_removed_0to1,frac_above_to_litter_0to1,frac_below_to_litter_0to1<-harvest_lookup:G2",
    "source": "monitoring_product:harvest/v1.0",
    "provenance_class": "imputed",
    "provenance_note": "Date from the monitoring product harvest row for parcel 590073, 2022. The crop is G2, not rice, so Knox's practice does not apply; no record gives its fractions, so they are the routine G2 row of the shared harvest lookup v2 (0.41 removed, 0.59 to litter above ground; 0 removed, 1 to litter below). The product's own fractions (0.8, 0, 0.2, 1) come from an earlier lookup and are not used."
@@ -3778,10 +3778,10 @@
    "frac_below_to_litter_0to1": 1,
    "harvest_lookup_row": "R1 (harvest lookup v2)",
    "harvest_fraction_source": "Ludemann et al. Dryad compiled HI: Sauvant et al. (2004) and Fageria et al. (2013) (European Union and United Kingdom; Panagos et al (2022) Phosphorus plant ... (https://doi.org/10.5061/dryad.n2z34tn0x; n=46 estimates); CA rice straw fate: Climate Action Reserve Rice Cultivation Protocol v1.1 (2013) (https://climateactionreserve.org/wp-content/uploads/2023/10/Rice-Protocol-v1.1-combined.pdf); CARB GHG Inventory 2026 ed. 3C1b rice burned acres (https://ww2.arb.ca.gov/sites/default/files/ghg-inventory-doc/docs2025/docs3/3c1b_agresidueburning_cropacreageburned_rice_n2o_2024.htm)",
-   "prior_filled": "frac_above_removed_0to1,frac_above_to_litter_0to1<-harvest_lookup:R1",
+   "prior_filled": "frac_above_removed_0to1,frac_below_removed_0to1,frac_above_to_litter_0to1,frac_below_to_litter_0to1<-harvest_lookup:R1",
    "source": "monitoring_product:harvest/v1.0",
    "provenance_class": "imputed",
-   "provenance_note": "Date from the monitoring product harvest row for parcel 590073, 2023. Knox et al. (2016) report the practice for 2010-2015 only; it is carried into this year instead of the monitoring product's value, since the paper is the more direct source. Grain removed, straw chopped and left on the field as Knox et al. (2016) describe. Knox gives no removal fraction, so the fractions are the routine R1 row of the shared harvest lookup v2 (0.451 removed, 0.549 to litter above ground; 0 removed, 1 to litter below), which leaves the straw the source says stayed. The monitoring product's own fractions come from an earlier lookup and are not used. The product's fractions (0.8, 0, 0.2, 1) are not used. The practice is carried into a year Knox does not cover, so the event is imputed."
+   "provenance_note": "Date from the monitoring product harvest row for parcel 590073, 2023. Knox et al. (2016) report the practice for 2010-2015 only; it is carried into this year instead of the monitoring product's value, since the paper is the more direct source. Grain removed, straw chopped and left on the field as Knox et al. (2016) describe. Knox gives no removal fraction, so the fractions are the routine R1 row of the shared harvest lookup v2 (0.451 removed, 0.549 to litter above ground; 0 removed, 1 to litter below), which leaves the straw the source says stayed. The product's fractions (0.8, 0, 0.2, 1) are not used. The practice is carried into a year Knox does not cover, so the event is imputed."
   }
  ]
 }

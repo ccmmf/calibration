@@ -25,7 +25,8 @@ derivation is reviewable and re-runnable; previously the files named a generator
 ## Building the Delta towers
 
 Each tower has one builder that writes its whole `events.json`; nothing is edited by hand
-afterwards. After `pull_inputs.sh` (below), from the repository root:
+afterwards. After `pull_inputs.sh` (below), with the shared harvest lookup in place (Harvest
+fractions, below), from the repository root:
 
 ```bash
 MG=../cal-val-data/data/managements.csv   # cal-val-data develop; 8f88e95 built the committed files
@@ -160,7 +161,10 @@ The lookup is not on S3. Copy it from the inventory on SCC
 `$PRODUCTS_INVENTORY/management/plant_traits/v2/harvest_lookup.csv`, or point `HARVEST_LOOKUP`
 at it. `delta_inputs.R` pins its md5 (`b061eb7365cb1db1304036688b286283`) and stops on any
 other file, so a rebuilt lookup cannot change the fractions unnoticed; move the pin only after
-re-running the builders and diffing `runs/*/events.json`.
+re-running the builders and diffing `runs/*/events.json`. The US-Bi1 stand is not in
+`events.json` and does not read the lookup: if the P1 row's share removed changes, also re-derive
+`SHOOTS` in `us_bi1_stand_ic.R` (the stubble that share leaves), re-run it for the stand files and
+`stand_params.csv`, and update the root fractions in `runs/us_bi1/us_bi1_user_config.yaml`.
 
 Harvests carry `harvest_lookup_row`, `harvest_fraction_source` and, at US-Bi1 and US-Bi2,
 `harvest_fraction_note` for the fractions. The monitoring product's own harvest fractions come
@@ -213,7 +217,7 @@ their soil C, soil N and soil moisture as they were:
 | leaf | 0.006 | the other 10% of the stubble, decided 2026-12-03 on calibration#19; LAI 0.265 with the alfalfa prior's median SLA (21.2 m2/kg) and 48% C |
 
 Crowns and taproots go in coarse root, not wood, because a SIPNET harvest takes its aboveground
-fraction from leaf and wood together, so crowns in wood would lose 85% at every cutting. The
+fraction from leaf and wood together, so crowns in wood would lose 74.4% at every cutting. The
 total below ground, 0.4 kg C/m2, is of the same order as in Rains et al. 1981 (Proc. 11th
 California Alfalfa Symposium, pp. 44-48), whose three year old Davis stand had perennial
 structures above 6000 kg/ha, about 0.28 kg C/m2. Nothing checks the leaf: MODIS LAI for the
@@ -324,8 +328,10 @@ moved to the median too: 69.46 mm, which rounds to
 69 mm where the mean (69.65 mm) gave 70, so every rule flood event at US-Twt and US-Bi2 is 69 mm.
 
 **US-Twt from 2017, settled 2026-11-17.** For both the fertilization rate and the harvest
-fraction, a value the paper reports carries into the years it does not cover; the monitoring
+practice, a value the paper reports carries into the years it does not cover; the monitoring
 product comes in only for what the paper never reports (here the dates, and the 2022 grain crop).
+The harvest practice carried is the straw left; Knox give no removal fraction, so its fractions
+are now the lookup's R1 row (Harvest fractions, above).
 That settles the 0.8 removal, the 125 to 153 kg N/ha, the 2018-02-02 organic application and the
 2017 fill. The 2017 canopy water is read as the rice flood. The rule does not cover tillage
 (below).
@@ -464,6 +470,7 @@ needed:
 | `management/planting/v5.0/`, `management/harvest/v5.0/` | `$PRODUCTS_INVENTORY/management/{planting,harvest}/v5.0/` | `us_bi2_build_events.R` |
 | `management/tillage/v1.0/` | `$PRODUCTS_INVENTORY/management/tillage/v1.0/` | none of the builders; kept for checking the US-Twt tillage |
 | `management/fertilization/v1.0/` | `$EVENT_OUTPUT_DIR/fertilization.parquet/` | `us_twt_build_events.R` |
+| none: harvest lookup v2 is on SCC, `/projectnb/dietzelab/ccmmf/management/inventory_v6/traits/harvest/harvest_lookup.csv` | `$PRODUCTS_INVENTORY/management/plant_traits/v2/harvest_lookup.csv`, or that SCC file itself through `HARVEST_LOOKUP` | `lookup_harvest()` in `delta_inputs.R`, every Delta builder |
 
 Fertilization is Hive-partitioned by `event_member_id`; it is opened as an Arrow dataset, so
 the local name `fertilization.parquet` is a directory, not a file.
@@ -479,6 +486,9 @@ tools/event_prep/pull_inputs.sh                 # the three Delta parcels, about
 # irrigation v5.5 is on Geo only: there, point the extract at the release; elsewhere copy the
 # three parcels' rows into $CCMMF_BASE/ccmmf/products/inventory/management/irrigation/v5.5/
 export IRRIGATION_DIR=/projectnb/dietzelab/ccmmf/management/inventory_v5.5/irrigation_event_files_v5.5/irrigation_all
+# the harvest lookup v2 is on SCC only: there, point HARVEST_LOOKUP at it; elsewhere copy it to
+# $CCMMF_BASE/ccmmf/products/inventory/management/plant_traits/v2/harvest_lookup.csv and leave it unset
+export HARVEST_LOOKUP=/projectnb/dietzelab/ccmmf/management/inventory_v6/traits/harvest/harvest_lookup.csv
 Rscript tools/event_prep/extract_parcel_csvs.R us_bi1 328163
 Rscript tools/event_prep/extract_parcel_csvs.R us_bi2 565118
 Rscript tools/event_prep/extract_parcel_csvs.R us_twt 590073
@@ -488,8 +498,9 @@ Rscript tools/event_prep/us_twt_build_events.R ../cal-val-data/data/managements.
 ```
 
 Run from an empty `CCMMF_BASE` on a laptop (pulled 2026-11-07, with the three parcels' irrigation
-v5.5 rows copied from Geo on 2026-12-15) with cal-val-data develop 8f88e95, this reproduces the
-three committed files byte for byte. The old chain did not: its US-Twt
+v5.5 rows copied from Geo on 2026-12-15 and harvest lookup v2, md5
+`b061eb7365cb1db1304036688b286283`, copied from SCC) with cal-val-data develop 8f88e95, this
+reproduces the three committed files byte for byte. The old chain did not: its US-Twt
 steps never met (the monitoring build is labelled `us_twt`, the literature build `US-Twt`) and
 its WTD dates were a hand edit.
 

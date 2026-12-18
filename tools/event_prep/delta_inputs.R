@@ -103,8 +103,11 @@ v5_parcel_rows <- function(product, parcel) {
 # v2, built 2026-12-01 for inventory v6). The lookup is not on S3: copy it from the inventory to
 # HARVEST_LOOKUP (README). It is pinned by checksum, so a rebuilt lookup cannot change the
 # fractions unnoticed; move the pin only after re-running the builders and diffing
-# runs/*/events.json. A crop the lookup has no row for (corn silage) is a row of
-# harvest_lookup_additions.csv next to this script, with its source, until the lookup carries it.
+# runs/*/events.json, and, if the P1 share removed changes, re-deriving SHOOTS in
+# us_bi1_stand_ic.R, re-running it for the stand files and stand_params.csv, and updating the root
+# fractions in runs/us_bi1/us_bi1_user_config.yaml. A crop the lookup has no row for (corn
+# silage) is a row of harvest_lookup_additions.csv next to this script, with its source, until the
+# lookup carries it.
 HARVEST_LOOKUP_VERSION <- "v2"
 HARVEST_LOOKUP_MD5 <- "b061eb7365cb1db1304036688b286283"
 HARVEST_LOOKUP <- Sys.getenv("HARVEST_LOOKUP", file.path(PRODUCTS_INVENTORY, "management", "plant_traits",
@@ -132,8 +135,10 @@ lookup_harvest <- function(crop) {
   md5 <- unname(tools::md5sum(HARVEST_LOOKUP))
   if (md5 != HARVEST_LOOKUP_MD5) stop(sprintf(paste(
     "%s has md5 %s, not the pinned %s (harvest lookup %s). Re-pin HARVEST_LOOKUP_MD5 only after",
-    "re-running the builders and diffing runs/*/events.json."), HARVEST_LOOKUP, md5, HARVEST_LOOKUP_MD5,
-    HARVEST_LOOKUP_VERSION))
+    "re-running the builders and diffing runs/*/events.json, and, if the P1 share removed changes,",
+    "re-deriving the US-Bi1 stand (us_bi1_stand_ic.R SHOOTS, the stand files, stand_params.csv and the",
+    "root fractions in runs/us_bi1/us_bi1_user_config.yaml; README, Harvest fractions)."),
+    HARVEST_LOOKUP, md5, HARVEST_LOOKUP_MD5, HARVEST_LOOKUP_VERSION))
   lk <- read.csv(HARVEST_LOOKUP, colClasses = "character", na.strings = character())
   r <- lk[lk$level == "subclass" & lk$destructive == "False" & paste0(lk$class, lk$subclass) == crop, ]
   if (!setequal(r$param, HARVEST_LOOKUP_PARAMS) || anyDuplicated(r$param))

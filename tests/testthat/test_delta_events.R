@@ -254,7 +254,7 @@ test_that("US-Twt Knox events cite their row and take the weakest class among th
   ev <- Filter(function(e) e$event_type != "tillage" && startsWith(e$source, "calval:managements/"),
                read_events("us_twt")$events)
   expect_true(all(startsWith(field(ev, "provenance_note"), "Knox et al. 2016 Table 1")))
-  # leaf C from the monitoring product, fractions from a prior, N from the reported rate and grade
+  # leaf C from the monitoring product, fractions from the shared harvest lookup, N from the reported rate and grade
   cls <- lapply(split(field(ev, "provenance_class"), field(ev, "event_type")), unique)
   expect_equal(cls, list(fertilization = "derived", harvest = "assumed", planting = "imputed"))
 })
@@ -279,7 +279,7 @@ test_that("US-Twt's 2017 fill is dated from the product's other years", {
   expect_true(all(grepl("median day of year", field(fill, "provenance_note"))))
 })
 
-test_that("US-Twt carries Knox's rice harvest fraction and fertilizer regime into 2017-2023", {
+test_that("US-Twt carries Knox's rice harvest practice (straw left) and fertilizer regime into 2017-2023", {
   ev <- read_events("us_twt")$events
   late <- Filter(function(e) e$date >= "2017-01-01", ev)
   harv <- of_type(late, "harvest")

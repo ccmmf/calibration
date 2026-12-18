@@ -1,8 +1,8 @@
 #!/usr/bin/env Rscript
 # Build the US-Twt (Twitchell rice, parcel 590073) events.json, one series for 2010-2023:
 # 2010-2015 from Knox et al. 2016, 2016 from their medians, 2017-2023 dated by the monitoring
-# product with Knox's rice harvest fraction and fertilizer regime carried into those years, and the
-# flooding of 2010 to early 2017 from the tower's water table record.
+# product with Knox's rice harvest practice (straw left) and fertilizer regime carried into those
+# years, and the flooding of 2010 to early 2017 from the tower's water table record.
 #
 # usage: us_twt_build_events.R <managements.csv> <out.json> [member]
 #   managements.csv: cal-val-data data/managements.csv (develop); its Knox et al. 2016 rows
@@ -42,9 +42,10 @@ STRAW_LEFT <- lookup_harvest(CROP)
 STRAW_NOTE <- sprintf(paste(
   "Grain removed, straw chopped and left on the field as Knox et al. (2016) describe. Knox gives no",
   "removal fraction, so the fractions are the routine %s row of the shared harvest lookup %s (%s),",
-  "which leaves the straw the source says stayed. The monitoring product's own fractions come from an",
-  "earlier lookup and are not used."), CROP, HARVEST_LOOKUP_VERSION, fractions_text(STRAW_LEFT))
-STRAW_FILL <- sprintf("frac_above_removed_0to1,frac_above_to_litter_0to1<-harvest_lookup:%s", CROP)
+  "which leaves the straw the source says stayed."), CROP, HARVEST_LOOKUP_VERSION, fractions_text(STRAW_LEFT))
+lookup_fill <- function(crop) sprintf(paste0("frac_above_removed_0to1,frac_below_removed_0to1,frac_above_to_litter_0to1,",
+                                             "frac_below_to_litter_0to1<-harvest_lookup:%s"), crop)
+STRAW_FILL <- lookup_fill(CROP)
 LEAF_FILL <- "leaf_c_kg_m2<-prior:us_twt_monitoring_product_median"
 RESIDUE_UNRESOLVED_YEARS <- 2014L   # delta-residue_treatment-0003
 
@@ -162,8 +163,9 @@ add(set_provenance(list(event_type = "fertilization", date = date_of_doy(fill_y,
 ## ------------------------------------------------------------- 2017-2023, the monitoring product
 # The product dates the plantings, harvests and irrigation of these years. Where Knox et al. 2016
 # report a practice for the rice, it carries into the years they do not cover rather than switching
-# to the product: the rice harvest fraction (STRAW_LEFT) and the 2013-2015 single application
-# fertilizer regime. A year in another crop (2022 is G2) keeps the product's values.
+# to the product: the rice harvest practice, straw left (STRAW_LEFT, the lookup's R1 row), and the
+# 2013-2015 single application fertilizer regime. A year in another crop (2022 is G2) keeps the
+# product's harvest date and fertilization, and its harvest takes the lookup's row for that crop.
 KNOX_CARRIED <- paste("Knox et al. (2016) report the practice for 2010-2015 only; it is carried into this year",
                       "instead of the monitoring product's value, since the paper is the more direct source.")
 harv <- parcel_csv(LABEL, "harvest")
@@ -208,8 +210,7 @@ for (i in which(in_monitoring(harv$date))) {
     other <- lookup_harvest(r$CLASS_SUBCLASS)
     add(set_provenance(c(list(event_type = "harvest", date = r$date, crop_display = r$CLASS_SUBCLASS),
                          other,
-                         list(prior_filled = sprintf("frac_above_removed_0to1,frac_above_to_litter_0to1<-harvest_lookup:%s",
-                                                     r$CLASS_SUBCLASS))),
+                         list(prior_filled = lookup_fill(r$CLASS_SUBCLASS))),
                        "imputed", sprintf(paste("Date from the monitoring product harvest row for parcel %s, %s. The crop is",
                                                 "%s, not rice, so Knox's practice does not apply; no record gives its",
                                                 "fractions, so they are the routine %s row of the shared harvest lookup %s",
@@ -344,8 +345,8 @@ write_events(SITE, list(
   note = paste(
     "One continuous 2010-2023 series. 2010-2015 management is from Knox et al. 2016 (cal-val-data),",
     "2016 from their medians, and 2017-2023 dated by the statewide monitoring product, which does not",
-    "cover this parcel before 2017, with Knox's rice harvest fraction and fertilizer regime carried",
-    "into those years. Floods from 2010 to March 2017 follow the AmeriFlux WTD record,",
+    "cover this parcel before 2017, with Knox's rice harvest practice (straw left) and fertilizer regime",
+    "carried into those years. Floods from 2010 to March 2017 follow the AmeriFlux WTD record,",
     sprintf("each held by %d mm every %d d from its onset to its drain; all flood water is soil", FLOOD_MM, FLOOD_EVERY_D),
     "irrigation (method 1). Tillage in every year follows Knox's disking and ring rolling before",
     "planting. Per-event source and provenance_class record which applies to each event.",
