@@ -1,0 +1,6 @@
+$ Rscript validation/align_plot.R --cal-val-data .nmtest/cal-val-data-old --outdir .nmtest/out-old --figdir .nmtest/fig-old   # cal-val-data at 8f88e95, pre-rename variable names
+Error in observation_cells(obs, map, runs) : 
+  no replicate rows for salinas_socs soil_organic_carbon_content, modesto_almond_usda soil_carbon_content_from_total_carbon, modesto_almond_usda N2O_flux, russell_ranch_davis soil_organic_carbon_content, russell_ranch_davis aboveground_dry_biomass; variable names are cal-val-data's after organization#302 (cal-val-data#29)
+Execution halted
+exit=1
+files written to outdir: 0

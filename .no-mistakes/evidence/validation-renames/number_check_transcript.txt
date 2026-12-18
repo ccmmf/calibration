@@ -1,0 +1,149 @@
+== Table 1 (tbl-skill) on the rendered page vs metrics.csv (treatment 'all') ==
+ok   salinas_socs/soil cells                                        cells 56
+ok   salinas_socs/soil obs_mean                                     shown 30.4     table 30.406
+ok   salinas_socs/soil model_mean                                   shown 31.0     table 30.965
+ok   salinas_socs/soil bias                                         shown 0.56     table 0.55855
+ok   salinas_socs/soil mae                                          shown 2.94     table 2.9404
+ok   salinas_socs/soil rmse                                         shown 3.72     table 3.7214
+ok   salinas_socs/soil coverage90                                   shown 0.61     table 0.60714
+ok   salinas_socs/soil_plus_litter cells                            cells 56
+ok   salinas_socs/soil_plus_litter obs_mean                         shown 30.4     table 30.406
+ok   salinas_socs/soil_plus_litter model_mean                       shown 39.9     table 39.933
+ok   salinas_socs/soil_plus_litter bias                             shown 9.53     table 9.5266
+ok   salinas_socs/soil_plus_litter mae                              shown 9.63     table 9.6326
+ok   salinas_socs/soil_plus_litter rmse                             shown 10.9     table 10.942
+ok   salinas_socs/soil_plus_litter coverage90                       shown 0.27     table 0.26786
+ok   modesto_almond_usda/n2o_0000 cells                             cells 18
+ok   modesto_almond_usda/n2o_0000 obs_mean                          shown 1.75     table 1.7543
+ok   modesto_almond_usda/n2o_0000 model_mean                        shown 75.4     table 75.448
+ok   modesto_almond_usda/n2o_0000 bias                              shown 73.7     table 73.694
+ok   modesto_almond_usda/n2o_0000 mae                               shown 73.7     table 73.724
+ok   modesto_almond_usda/n2o_0000 rmse                              shown 114      table 113.91
+ok   modesto_almond_usda/n2o_0000 coverage90                        shown 0.06     table 0.055556
+ok   modesto_almond_usda/n2o_daymean cells                          cells 18
+ok   modesto_almond_usda/n2o_daymean obs_mean                       shown 1.75     table 1.7543
+ok   modesto_almond_usda/n2o_daymean model_mean                     shown 76.8     table 76.837
+ok   modesto_almond_usda/n2o_daymean bias                           shown 75.1     table 75.083
+ok   modesto_almond_usda/n2o_daymean mae                            shown 75.3     table 75.338
+ok   modesto_almond_usda/n2o_daymean rmse                           shown 116      table 116.17
+ok   modesto_almond_usda/n2o_daymean coverage90                     shown 0.00     table 0
+ok   modesto_almond_usda/soil cells                                 cells 2
+ok   modesto_almond_usda/soil obs_mean                              shown 48.5     table 48.474
+ok   modesto_almond_usda/soil model_mean                            shown 50.8     table 50.82
+ok   modesto_almond_usda/soil bias                                  shown 2.35     table 2.3463
+ok   modesto_almond_usda/soil mae                                   shown 10.9     table 10.878
+ok   modesto_almond_usda/soil rmse                                  shown 11.1     table 11.128
+ok   modesto_almond_usda/soil coverage90                            shown 0.00     table 0
+ok   modesto_almond_usda/soil_plus_litter cells                     cells 2
+ok   modesto_almond_usda/soil_plus_litter obs_mean                  shown 48.5     table 48.474
+ok   modesto_almond_usda/soil_plus_litter model_mean                shown 55.0     table 54.989
+ok   modesto_almond_usda/soil_plus_litter bias                      shown 6.51     table 6.5149
+ok   modesto_almond_usda/soil_plus_litter mae                       shown 8.57     table 8.5712
+ok   modesto_almond_usda/soil_plus_litter rmse                      shown 10.8     table 10.766
+ok   modesto_almond_usda/soil_plus_litter coverage90                shown 0.50     table 0.5
+ok   russell_ranch_davis/soil cells                                 cells 2
+ok   russell_ranch_davis/soil obs_mean                              shown 42.3     table 42.262
+ok   russell_ranch_davis/soil model_mean                            shown 24.1     table 24.13
+ok   russell_ranch_davis/soil bias                                  shown -18.1    table -18.132
+ok   russell_ranch_davis/soil mae                                   shown 23.5     table 23.518
+ok   russell_ranch_davis/soil rmse                                  shown 29.7     table 29.696
+ok   russell_ranch_davis/soil coverage90                            shown 0.50     table 0.5
+ok   russell_ranch_davis/agb_season_max cells                       cells 16
+ok   russell_ranch_davis/agb_season_max obs_mean                    shown 27,850   table 27850
+ok   russell_ranch_davis/agb_season_max model_mean                  shown 203      table 203.13
+ok   russell_ranch_davis/agb_season_max bias                        shown -27,650  table -27647
+ok   russell_ranch_davis/agb_season_max mae                         shown 27,650   table 27647
+ok   russell_ranch_davis/agb_season_max rmse                        shown 27,890   table 27887
+ok   russell_ranch_davis/agb_season_max coverage90                  shown 0.00     table 0
+
+== Table 2 (tbl-effects) on the rendered page vs treatment_effects.csv ==
+ok   pair 1 salinas observed effect                                 shown 8.57     table 8.5652
+ok   pair 1 salinas observed SE                                     shown 0.89     table 0.89338
+ok   pair 1 salinas soil mean                                       shown 8.54     table 8.5423
+ok   pair 1 salinas soil q05                                        shown 6.82     table 6.8171
+ok   pair 1 salinas soil q95                                        shown 10.16    table 10.161
+ok   pair 1 salinas soil_plus_litter mean                           shown 17.38    table 17.377
+ok   pair 1 salinas soil_plus_litter q05                            shown 13.08    table 13.082
+ok   pair 1 salinas soil_plus_litter q95                            shown 20.82    table 20.815
+ok   pair 2 salinas observed effect                                 shown 2.81     table 2.812
+ok   pair 2 salinas observed SE                                     shown 1.03     table 1.0296
+ok   pair 2 salinas soil mean                                       shown 3.15     table 3.1506
+ok   pair 2 salinas soil q05                                        shown 1.91     table 1.9074
+ok   pair 2 salinas soil q95                                        shown 4.49     table 4.4905
+ok   pair 2 salinas soil_plus_litter mean                           shown 3.44     table 3.4426
+ok   pair 2 salinas soil_plus_litter q05                            shown 2.14     table 2.1424
+ok   pair 2 salinas soil_plus_litter q95                            shown 4.83     table 4.83
+ok   pair 3 salinas observed effect                                 shown -0.65    table -0.64643
+ok   pair 3 salinas observed SE                                     shown 0.51     table 0.50934
+ok   pair 3 salinas soil mean                                       shown -0.36    table -0.36366
+ok   pair 3 salinas soil q05                                        shown -1.60    table -1.5996
+ok   pair 3 salinas soil q95                                        shown 0.83     table 0.83122
+ok   pair 3 salinas soil_plus_litter mean                           shown -0.38    table -0.38088
+ok   pair 3 salinas soil_plus_litter q05                            shown -1.62    table -1.6193
+ok   pair 3 salinas soil_plus_litter q95                            shown 0.81     table 0.81217
+ok   pair 4 salinas observed effect                                 shown -0.81    table -0.80804
+ok   pair 4 salinas observed SE                                     shown 0.92     table 0.92083
+ok   pair 4 salinas soil mean                                       shown -0.81    table -0.80565
+ok   pair 4 salinas soil q05                                        shown -2.78    table -2.7789
+ok   pair 4 salinas soil q95                                        shown 1.01     table 1.0142
+ok   pair 4 salinas soil_plus_litter mean                           shown -0.83    table -0.82734
+ok   pair 4 salinas soil_plus_litter q05                            shown -2.80    table -2.8015
+ok   pair 4 salinas soil_plus_litter q95                            shown 0.99     table 0.99326
+ok   pair 5 salinas observed effect                                 shown -0.16    table -0.16161
+ok   pair 5 salinas observed SE                                     shown 0.88     table 0.87586
+ok   pair 5 salinas soil mean                                       shown -0.44    table -0.44199
+ok   pair 5 salinas soil q05                                        shown -2.43    table -2.4295
+ok   pair 5 salinas soil q95                                        shown 1.23     table 1.2302
+ok   pair 5 salinas soil_plus_litter mean                           shown -0.45    table -0.44646
+ok   pair 5 salinas soil_plus_litter q05                            shown -2.44    table -2.4352
+ok   pair 5 salinas soil_plus_litter q95                            shown 1.22     table 1.2222
+ok   pair 9 soil observed effect                                    shown 22.6     table 22.609
+ok   pair 9 soil observed SE                                        shown 9.3      table 9.2582
+ok   pair 9 soil soil mean                                          shown 0.85     table 0.85244
+ok   pair 9 soil soil q05                                           shown 0.27     table 0.26822
+ok   pair 9 soil soil q95                                           shown 1.66     table 1.6562
+ok   pair 9 soil soil_plus_litter mean                              shown 5.47     table 5.4666
+ok   pair 9 soil soil_plus_litter q05                               shown 3.00     table 3.0035
+ok   pair 9 soil soil_plus_litter q95                               shown 7.05     table 7.0511
+ok   pair 9 n2o observed effect                                     shown -0.95    table -0.94852
+ok   pair 9 n2o observed SE                                         shown 0.67     table 0.6736
+ok   pair 9 n2o n2o_0000 mean                                       shown 10.9     table 10.933
+ok   pair 9 n2o n2o_0000 q05                                        shown 2.7      table 2.7364
+ok   pair 9 n2o n2o_0000 q95                                        shown 23.9     table 23.896
+ok   pair 9 n2o n2o_daymean mean                                    shown 11.2     table 11.201
+ok   pair 9 n2o n2o_daymean q05                                     shown 2.8      table 2.8063
+ok   pair 9 n2o n2o_daymean q95                                     shown 24.5     table 24.467
+
+== prose claims on the page and in the README vs aligned.csv ==
+     computed: N2O model/obs ratio 43.0; cells model > obs 17 of 18
+ok   page says 'about 43 times'
+ok   README says 'about 43 times'
+ok   page: model above obs in 17 of 18 cells
+     computed exception: no_compost 2019-03-21 model 5.22 obs 5.49
+ok   page: the one exception's model and observed values
+     computed: 5 x observed mean 8.77; model / that 8.60
+ok   page: mean of highest chambers about 8.8
+ok   page: model exceeds that by factor 8.6
+     computed Modesto compost: obs 59.8 +- 5.1, model 51.2
+     computed Modesto no_compost: obs 37.2 +- 7.7, model 50.4
+ok   page: Modesto observed stocks under compost and without
+ok   page: Modesto modelled stocks 51.2 and 50.4
+     computed Russell soil: model 47.2 -> 1.0 (98% loss of the mean); obs 41.9 +- 1.6 -> 42.7 +- 1.2; bias +5.4, -41.7
+ok   page: Russell model 47.2 -> 1.0
+ok   README: Russell model 47.2 -> 1.0
+ok   page: 47.2 at the 1 September 1993 sample (round-1 fix)
+ok   page: Russell observed 41.9 +- 1.6 to 42.7 +- 1.2
+ok   page: Russell bias +5.4 in 1993 and -41.7 in 2012
+     computed Russell corn cells with 6 rows on 3 plots: 11 of 16
+ok   README: 11 of the 16 Russell corn cells have both halves
+     computed Salinas primary cells outside the run: 16 (years 2003,2004)
+ok   README: 16 Salinas cells before the 2005 run start
+ok   README: 61% Salinas coverage
+ok   page: 61% Salinas coverage
+ok   README: corn 203 against 27,850
+ok   README: Salinas compost effect 8.54 vs 8.57 +/- 0.89
+ok   README: N2O compost effect +10.9 vs -0.95 +/- 0.67
+ok   README: Modesto SOC effect 22.6 +/- 9.3 vs 0.85
+ok   README: Salinas bias 0.56, RMSE 3.72, 56 cells
+
+134 checks, 0 failed

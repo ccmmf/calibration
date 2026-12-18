@@ -1,0 +1,7 @@
+$ Rscript -e "testthat::test_file(\"tests/testthat/test_validation.R\")"
+validation: ..............................................
+
+══ DONE ════════════════════════════════════════════════════════════════════════
+
+failed: 0  errors: 0  skipped: 0  passed expectations: 46 
+exit=0

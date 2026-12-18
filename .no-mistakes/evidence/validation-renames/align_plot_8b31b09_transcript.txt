@@ -1,0 +1,16 @@
+$ Rscript validation/align_plot.R --cal-val-data .nmtest/cal-val-data --outdir .nmtest/out   # cal-val-data at 8b31b09
+172 of 204 aligned rows have a model value; 102 treatment effect rows
+exit=0
+
+$ cmp each regenerated table with the committed validation/output/
+aligned.csv: identical (687d0a1bc80b2cf4)
+metrics.csv: identical (d793be646df3531d)
+treatment_effects.csv: identical (999e74b640ab77dc)
+
+$ ls validation/figures
+106190 modesto_n2o.png
+60220 modesto_soc.png
+36374 russell_corn_biomass.png
+50689 russell_soc.png
+153476 salinas_soc.png
+64188 treatment_effects.png
