@@ -108,7 +108,7 @@ stock.
 | observed variable | model output | model value used | conversion |
 |---|---|---|---|
 | `soil_organic_carbon_content`, 0 to 30 cm (Salinas, Russell) | soil carbon; soil plus litter as a second mapping | the 00:00 state on the midpoint of the sampling window, the calibration's `read_output_to_G` operator (a 1 October to 1 November window reads 17 October) | kg C m-2 x 10 = Mg C ha-1 |
-| Modesto `soil_total_carbon_concentration` (% dry weight), 0 to 30 cm, scored as `soil_carbon_content_from_total_carbon` | soil carbon; soil plus litter | as above | observed stock = total C % x the treatment's mean ring `soil_bulk_density` (g cm-3) x 30 cm, in Mg C ha-1 |
+| Modesto `soil_total_carbon_concentration` (% dry weight), 0 to 30 cm, scored as `soil_carbon_content_from_total_carbon` | soil carbon; soil plus litter | as above | observed stock = total C % x the treatment's mean ring `soil_bulk_density` (g cm-3) x 30 cm, in Mg C ha-1; total C is taken as organic C (soil pH 6.2 to 6.7, so carbonate is small) |
 | `N2O_flux` (Modesto, g N2O-N ha-1 day-1) | `N2O_flux` | the flux at the 00:00 step of the sampling day; the day's mean flux as a second mapping | kg N m-2 s-1 x 8.64e11 = g N ha-1 day-1 |
 | `aboveground_dry_biomass`, crop `corn` (Russell) | `AGB` | the largest value from 1 January to the harvest date, in the phase run that grows corn that year (`runs/russell_ranch/events_treatments/phase_year_summary.csv`) | kg C m-2 x 1e4 / 0.45 = kg dry matter ha-1; the 0.45 g C per g dry matter is assumed |
 

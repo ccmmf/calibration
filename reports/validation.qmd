@@ -190,12 +190,13 @@ stock falls from 47.2 to 1.0 Mg C ha^-1^. Member by member, the loss is 46.2
 Mg C ha^-1^ on average (5th to 95th percentile 33.0 to 64.6), 98% of the 1993
 stock (93% to 99% across the 20 members), or 2.4 Mg C ha^-1^ yr^-1^. The decline
 starts at the beginning of the run: the ensemble mean is 65.5 Mg C ha^-1^ on
-1 January 1992 and 47.1 by mid September 1993. Over the same interval the
-observed stock changes from 41.9 ± 1.6 to 42.7 ± 1.2 Mg C ha^-1^, a difference
-within the standard errors. With almost no crop input, the soil pool decays
-without replacement; the decline reflects the uncalibrated crop parameters and
-the run inputs, not a prediction for the site. The site level bias of -18.1
-Mg C ha^-1^ averages two different errors: +5.4 in 1993 and -41.7 in 2012.
+1 January 1992 and 47.2 at the 1 September 1993 sample. Between the 1993 and
+2012 samples the observed stock changes from 41.9 ± 1.6 to 42.7 ± 1.2
+Mg C ha^-1^, a difference within the standard errors. With almost no crop
+input, the soil pool decays without replacement; the decline reflects the
+uncalibrated crop parameters and the run inputs, not a prediction for the site.
+The site level bias of -18.1 Mg C ha^-1^ averages two different errors: +5.4
+in 1993 and -41.7 in 2012.
 
 ![Soil organic carbon, 0 to 30 cm by equivalent soil mass, in the Russell Ranch conventional corn and tomato rotation. Orange points are observed means ± 1 SE of six plots in September 1993 and October 2012. The blue line and band are the median and 5th to 95th percentile of 20 uncalibrated members, each the mean of the two rotation phase runs. The runs carry no litter, so soil and soil plus litter coincide.](../validation/figures/russell_soc.png){#fig-russell-soc width=80%}
 
@@ -236,7 +237,8 @@ conventional corn and tomato rotation was run.
   composition (20% C, 1.6% N), and lack spring 2018 fertigation, which is not in
   the record.
 - Depth and basis differ: Salinas and Russell Ranch stocks are 0 to 30 cm by
-  equivalent soil mass, the Modesto stock is fixed depth, and the model soil
+  equivalent soil mass, the Modesto stock is fixed depth and uses total C as
+  organic C (soil pH 6.2 to 6.7, so carbonate is small), and the model soil
   pool has no depth.
 - Russell Ranch soil carbon pairs the two rotation phase runs member by member,
   but the phases drew their parameters separately, so the pairing is arbitrary.
