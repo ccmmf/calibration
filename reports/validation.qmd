@@ -114,12 +114,12 @@ contrasts.
 
 The modelled N2O flux exceeds the observed mean in 17 of the 18 date and
 treatment cells; the exception is the no compost treatment on 21 March 2019,
-5.22 against 5.49 g N2O-N ha^-1^ day^-1^ (@fig-n2o). Averaged over the 18 date and treatment cells, it is 75.4
-g N2O-N ha^-1^ day^-1^ against 1.75 observed. The modelled compost effect is
-+10.9 g N2O-N ha^-1^ day^-1^ (5th to 95th percentile 2.7 to 23.9), while the
-observed compost treatment emitted less, -0.95 ± 0.67. The day's mean flux gives
-the same result as the 00:00 step (@tbl-skill), so the gap does not come from
-the time of day read.
+5.22 against 5.49 g N2O-N ha^-1^ day^-1^ (@fig-n2o). Averaged over the 18 date
+and treatment cells, it is 75.4 g N2O-N ha^-1^ day^-1^ against 1.75 observed.
+The modelled compost effect is +10.9 g N2O-N ha^-1^ day^-1^ (5th to 95th
+percentile 2.7 to 23.9), while the observed compost treatment emitted
+less, -0.95 ± 0.67. The day's mean flux gives the same result as the 00:00
+step (@tbl-skill), so the gap does not come from the time of day read.
 
 ![N2O flux at Modesto, December 2018 to August 2019. Orange points are the observed emitter-level flux, mean ± 1 SE of three replicate chamber arrays on each of 9 dates. The blue line and band are the model's daily mean flux, median and 5th to 95th percentile of 50 calibrated members; the blue bars are the 5th to 95th percentile of the flux at the 00:00 step on each sampling date, the value scored. These data were withheld from the calibration.](../validation/figures/modesto_n2o.png){#fig-n2o width=100%}
 
