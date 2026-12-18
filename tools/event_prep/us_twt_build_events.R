@@ -36,14 +36,15 @@ KG_HA_TO_KG_M2 <- 1e-4
 
 # Rice straw is not removed at this site: the curated Knox records say the residue is chopped and
 # left on the soil surface over the winter fallow, and the fields are reflooded November to
-# February to decompose it. Grain is about half the aboveground biomass.
-STRAW_LEFT <- harvest_fractions(above_removed = 0.5, below_removed = 0, above_to_litter = 0.5, below_to_litter = 1)
-STRAW_NOTE <- paste(
-  "Grain removed, straw chopped and left on the field as Knox et al. (2016) describe. 0.5 is the",
-  "harvest index for medium-grain Calrose rice (M-104, M-206), so grain is about half of",
-  "aboveground biomass. Replaces the monitoring product's generic annual-crop default of 0.8, which",
-  "is not rice- or site-specific and would remove the straw the source says stayed.")
-STRAW_FILL <- "frac_above_removed_0to1,frac_above_to_litter_0to1<-prior:rice_harvest_index"
+# February to decompose it. Knox gives no removal fraction, so the grain share is the shared harvest
+# lookup's routine R1 row, which already leaves the straw and roots on the field.
+STRAW_LEFT <- lookup_harvest(CROP)
+STRAW_NOTE <- sprintf(paste(
+  "Grain removed, straw chopped and left on the field as Knox et al. (2016) describe. Knox gives no",
+  "removal fraction, so the fractions are the routine %s row of the shared harvest lookup %s (%s),",
+  "which leaves the straw the source says stayed. The monitoring product's own fractions come from an",
+  "earlier lookup and are not used."), CROP, HARVEST_LOOKUP_VERSION, fractions_text(STRAW_LEFT))
+STRAW_FILL <- sprintf("frac_above_removed_0to1,frac_above_to_litter_0to1<-harvest_lookup:%s", CROP)
 LEAF_FILL <- "leaf_c_kg_m2<-prior:us_twt_monitoring_product_median"
 RESIDUE_UNRESOLVED_YEARS <- 2014L   # delta-residue_treatment-0003
 
@@ -110,7 +111,7 @@ for (i in seq_len(nrow(knox))) {
   } else if (r$mgmttype == "harvest") {
     note <- paste(c(dnote, STRAW_NOTE, if (y %in% RESIDUE_UNRESOLVED_YEARS) sprintf(paste(
       "Knox does not state the %d residue treatment, so this year's fraction is carried from the",
-      "others rather than sourced."), y), paste("The fractions come from prior:rice_harvest_index,",
+      "others rather than sourced."), y), paste("The fractions come from the shared harvest lookup,",
       "not from Knox, so the event is assumed.")), collapse = " ")
     e <- c(list(event_type = "harvest", date = md, crop_display = r$crop_name), STRAW_LEFT,
            list(prior_filled = STRAW_FILL))
@@ -204,12 +205,18 @@ for (i in which(in_monitoring(harv$date))) {
                                         "The practice is carried into a year Knox does not cover, so the event is imputed."),
                        source = "monitoring_product:harvest/v1.0"))
   } else {
+    other <- lookup_harvest(r$CLASS_SUBCLASS)
     add(set_provenance(c(list(event_type = "harvest", date = r$date, crop_display = r$CLASS_SUBCLASS),
-                         harvest_fractions(round(r$frac_above_removed_0to1, 4), round(r$frac_below_removed_0to1, 4),
-                                           round(r$frac_above_to_litter_0to1, 4), round(r$frac_below_to_litter_0to1, 4))),
-                       "published", sprintf(paste("Monitoring product harvest row for parcel %s, %s, with its four fractions;",
-                                                  "the crop is %s, not rice, so Knox's practice does not apply."),
-                                            PARCEL, substr(r$date, 1, 4), r$CLASS_SUBCLASS),
+                         other,
+                         list(prior_filled = sprintf("frac_above_removed_0to1,frac_above_to_litter_0to1<-harvest_lookup:%s",
+                                                     r$CLASS_SUBCLASS))),
+                       "imputed", sprintf(paste("Date from the monitoring product harvest row for parcel %s, %s. The crop is",
+                                                "%s, not rice, so Knox's practice does not apply; no record gives its",
+                                                "fractions, so they are the routine %s row of the shared harvest lookup %s",
+                                                "(%s). The product's own fractions (%s) come from an earlier lookup and are",
+                                                "not used."),
+                                            PARCEL, substr(r$date, 1, 4), r$CLASS_SUBCLASS, r$CLASS_SUBCLASS,
+                                            HARVEST_LOOKUP_VERSION, fractions_text(other), product_fracs(r)),
                        source = "monitoring_product:harvest/v1.0"))
   }
 }

@@ -110,3 +110,6 @@ say "done. next: extract_parcel_csvs.R to build the per-parcel CSVs the Delta bu
 say "  Rscript extract_parcel_csvs.R us_bi1 328163"
 say "  Rscript extract_parcel_csvs.R us_bi2 565118"
 say "  Rscript extract_parcel_csvs.R us_twt 590073"
+say "the Delta builders also read the shared harvest lookup v2, which is not on S3: copy"
+say "  /projectnb/dietzelab/ccmmf/management/inventory_v6/traits/harvest/harvest_lookup.csv (SCC)"
+say "  to $MGMT/plant_traits/v2/harvest_lookup.csv, or set HARVEST_LOOKUP (README, Harvest fractions)"

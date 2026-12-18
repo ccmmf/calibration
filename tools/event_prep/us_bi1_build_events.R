@@ -25,11 +25,14 @@ args <- builder_args("us_bi1_build_events.R <managements.csv> <out.json> [member
 LABEL <- "us_bi1"; SITE <- "US-Bi1"; PARCEL <- 328163L; CROP <- "P1"
 RUN_START <- "2017-01-01"; RUN_END <- "2023-12-31"
 
-# An intermediate cutting removes the shared harvest lookup's P1 share (0.85) and leaves the rest
-# as living stubble, with the roots alive, so the stand regrows after every cutting.
-CUT <- harvest_fractions(above_removed = 0.85, below_removed = 0, above_to_litter = 0, below_to_litter = 0)
-CUT_NOTE <- paste("Alfalfa cutting: the shared harvest lookup's P1 share (0.85) removed, the stubble and",
-                  "roots left alive so the stand regrows.")
+# The site record gives no removal fraction for the cuttings, so they take the shared harvest
+# lookup's routine P1 row: its share of the shoots removed, nothing to litter, the stubble and roots
+# left alive so the stand regrows. The stubble in the initial condition (us_bi1_stand_ic.R) is the
+# same row's share left standing after a cut.
+CUT <- lookup_harvest(CROP)
+CUT_NOTE <- sprintf(paste("Alfalfa cutting: the site record gives no removal fraction, so the fractions",
+                          "are the routine %s row of the shared harvest lookup %s (%s). The stubble and roots stay alive",
+                          "so the stand regrows."), CROP, HARVEST_LOOKUP_VERSION, fractions_text(CUT))
 WANG <- "Wang 2024, UC Berkeley PhD dissertation, Fig. 3.1 (US-Bi1 tower NDVI)"
 HEMES <- "10.1016/j.agrformet.2019.01.017 (Hemes et al. 2019), Fig. S2 (daily NEE)"
 BADM <- "10.17190/AMF/1480317 (AmeriFlux US-Bi1 BADM); cal-val-data delta-harvest-0012"
@@ -60,12 +63,12 @@ stopifnot(identical(names(cuts), c("date", "basis", "note")), all(nzchar(cuts$no
 for (i in seq_len(nrow(cuts))) {
   d <- cuts$date[i]
   e <- c(list(event_type = "harvest", date = d, crop_display = "Alfalfa"), CUT,
-         list(harvest_lookup_row = "P1", harvest_fraction_note = CUT_NOTE))
+         list(harvest_fraction_note = CUT_NOTE))
   events[[length(events) + 1L]] <- switch(cuts$basis[i],
     badm_mowing = set_provenance(e, "assumed", source = BADM, note = paste(
       "The date is recorded: mowing the site record fixes from 'Mowed five days ago, baling today' on",
-      "2020-06-09. The fractions are the shared lookup's P1 share (0.85, IPCC) with nothing sent to",
-      "litter so the stand regrows, so the event is assumed.", cuts$note[i])),
+      "2020-06-09. The fractions are the shared lookup's P1 row (harvest_fraction_note), so the event",
+      "is assumed.", cuts$note[i])),
     hemes2019_nee = set_provenance(e, "imputed", source = HEMES, note = paste(
       "No record dates this cutting; dated from the jump in daily NEE in Hemes et al. 2019 Fig. S2,",
       "so the event is imputed. The site record gives about six cuttings a year (delta-harvest-0010).",
@@ -101,7 +104,9 @@ write_events(SITE, list(
   note = paste(
     "One alfalfa stand for the whole run. It is already there at the start, carried by the initial",
     "condition (tools/event_prep/us_bi1_stand_ic.R), so there is no planting, and the",
-    sprintf("%d cuttings each remove 0.85 of the shoots and leave the stubble and roots alive.", nrow(cuts)),
+    sprintf("%d cuttings each remove %s of the shoots (the shared harvest lookup's %s row) and leave",
+            nrow(cuts), CUT$frac_above_removed_0to1, CUT$harvest_lookup_row),
+    "the stubble and roots alive.",
     "Cutting dates are read from the tower NDVI (Wang 2024 Fig. 3.1) and daily NEE (Hemes et al.",
     "2019 Fig. S2), except the recorded 2020-06-04 mowing. No tillage and no fertilization: the",
     "stand is not tilled and the site record gives no fertilizer. Winter sheep grazing",

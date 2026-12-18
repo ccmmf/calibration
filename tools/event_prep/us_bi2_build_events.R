@@ -19,12 +19,12 @@
 # 343 kg N/ha a year, 343 in 2019; and the 2019 harvest on 2019-10-03. So the G6 cycle and every
 # fertilization product row are dropped, and the product gives only the days the record lacks.
 #
-# Water (decided 2026-07-16): the irrigation product's events are kept as given, and the field's
-# water table is represented by the winter floods and the run's flood configuration, since SIPNET
-# does not draw water up from a water table and a run without them goes too dry. The decision was
-# made on irrigation v1.1, which had events only in 2021 and 2022; v5.5 has three or four canopy
-# applications every year. The winters the record dates are written as floods
-# held by the rule US-Twt uses; the spud ditch sub-irrigation is not written.
+# Water (decided 2026-12-17): the site record has the field irrigated through spud ditches every
+# growing season (delta-irrigation-0003 to 0007) but gives no dates or amounts, so the irrigation
+# product's v5.5 days and amounts are used every year and written as soil irrigation, since spud
+# ditches wet the soil, not the canopy. This replaces the 2026-07-16 decision, which kept the product's
+# events as given when irrigation v1.1 had them only in 2021 and 2022. The winters the record dates
+# are written as floods held by the rule US-Twt uses.
 
 script_file <- gsub("~+~", " ", sub("^--file=", "", grep("^--file=", commandArgs(trailingOnly = FALSE), value = TRUE)),
                     fixed = TRUE)
@@ -54,16 +54,14 @@ FLOOD_RULE <- sprintf(paste("%d mm every %d d, the hold rule US-Twt uses (the me
 FIG2 <- c("2019" = "2019-05-01", "2020" = "2020-05-04")
 
 # The site record says the corn is usually cut for silage (delta-harvest-0014), which takes the
-# whole aboveground plant, not the grain the F16 row (0.752 removed) stands for. The shared harvest
-# lookup has no silage row; its hay row (class P, PFT hay, swat, n = 8; 0.892 as rounded on
-# calibration#10, the row russell_harvest_lookup.csv carries) stands in, agreed on
-# calibration#19 (2026-11-17).
-SILAGE <- harvest_fractions(above_removed = 0.892, below_removed = 0, above_to_litter = 0.108, below_to_litter = 1)
-SILAGE_NOTE <- paste(
-  "Assumed: the site record says the corn is usually cut for silage (delta-harvest-0014), which",
-  "takes the whole aboveground plant. The shared harvest lookup has no silage row, so its hay row",
-  "(0.892 removed, 0.108 to litter, the roots to litter) stands in for the F16 grain row (0.752),",
-  "as agreed on calibration#19.")
+# whole aboveground plant, not the grain-silage mix the lookup's F16 row stands for. The record gives
+# no removal fraction, so the fractions are the corn silage row of harvest_lookup_additions.csv: the
+# silage value the shared lookup blends into its F16 row, kept apart until the lookup has a silage row.
+SILAGE <- lookup_harvest("corn_silage")
+SILAGE_NOTE <- sprintf(paste(
+  "Assumed: the site record says the corn is usually cut for silage (delta-harvest-0014) and gives",
+  "no removal fraction, so the fractions are the corn silage row of harvest_lookup_additions.csv (%s)."),
+  fractions_text(SILAGE))
 
 ## ------------------------------------------------------------- site record
 rec <- site_record(args$managements, c(
@@ -148,7 +146,7 @@ for (y in YEARS) {
 
   # harvest: the recorded 2019 day, the product's day otherwise; silage fractions
   h <- c(list(event_type = "harvest", crop_display = "Corn"), SILAGE,
-         list(harvest_lookup_row = "P (hay)", harvest_fraction_note = SILAGE_NOTE))
+         list(harvest_fraction_note = SILAGE_NOTE))
   h <- if (y == 2019) {
     set_provenance(c(list(date = substr(rec["delta-harvest-0016", "min_date"], 1, 10)), h), "assumed",
                    source = paste0(BIF, "; cal-val-data delta-harvest-0016"), note = paste(
@@ -168,20 +166,22 @@ year_of <- function(t) setNames(vapply(Filter(function(e) e$event_type == t, eve
                                 vapply(Filter(function(e) e$event_type == t, events), function(e) substr(e$date, 1, 4), ""))
 plant_on <- year_of("planting"); harvest_on <- year_of("harvest")
 
-# Surface irrigation: the monitoring product's events for this parcel, kept (2026-07-16). The record
-# has the field irrigated through spud ditches (delta-irrigation-0003) but not on these dates.
+# Growing season irrigation: the record has the field irrigated through spud ditches every season
+# (delta-irrigation-0003 to 0007) with no dates or amounts, so the monitoring product's days and
+# amounts are used and written as soil irrigation (2026-12-17).
 irr <- irrigation_member_rows(parcel_csv("us_bi2", "irrigation"), args$irrigation_member,
                               sprintf("%d-01-01", min(YEARS)), sprintf("%d-12-31", max(YEARS)))
 irr_src <- irrigation_source(irr, args$irrigation_member)
 for (i in seq_len(nrow(irr))) {
   r <- irr[i, ]
   add(set_provenance(list(event_type = "irrigation", date = r$date, amount_mm = round(as.numeric(r$amount_mm), 4),
-                          method = r$method),
+                          method = "soil"),
                      "imputed", source = irr_src, note = paste(
-    sprintf("Date, amount and method from the monitoring product for this parcel (irrigation %s), kept",
+    sprintf("Date and amount from the monitoring product for this parcel (irrigation %s, which has it as",
             irrigation_version(irr)),
-    "as decided on 2026-07-16. The site record has the field irrigated (spud ditches,",
-    "delta-irrigation-0003) but not on this date, so the event is imputed.")))
+    sprintf("%s irrigation), written as soil irrigation because the site record has the field irrigated", r$method),
+    "through spud ditches every season (delta-irrigation-0003 to 0007) with no dates or amounts,",
+    "as decided on 2026-12-17. The event is imputed.")))
 }
 
 # Winter floods: every US-Bi2 flooding row of the site record with a dated window, held by the
@@ -244,10 +244,11 @@ write_events(SITE, list(
     "March 2019. UAN at 118 kg N/ha once a year at planting (Anthony and Silver 2021) replaces the",
     "fertilization product's rows. The 2019 and 2020 planting and fertilization days are read from",
     "Anthony and Silver 2021 Fig. 2; the 2019 harvest is the recorded 2019-09-11. Harvests use the",
-    "shared lookup's hay row for silage, as agreed on calibration#19. No tillage: the monitoring",
-    "product's tillage is not used. Water, as decided on 2026-07-16: the irrigation product's 2021",
-    "and 2022 events, and the record's dated winter floods (delta-flooding-0009, 0012, 0013, 0014)",
-    sprintf("held by %d mm every %d d as soil irrigation. The spud ditch sub-irrigation", FLOOD_MM, FLOOD_EVERY_D),
-    "(delta-irrigation-0004 to 0007) is subsurface water left to the water table and the run's flood",
-    "configuration, which this file does not set. See tools/event_prep/README.md.")),
+    "corn silage fractions of harvest_lookup_additions.csv, since the record gives none.",
+    "No tillage: the monitoring product's tillage is not used. Water, as decided on 2026-12-17: the",
+    sprintf("irrigation product's %s days and amounts every year as soil irrigation, standing in for the",
+            irrigation_version(irr)),
+    "spud ditch irrigation the record gives without dates (delta-irrigation-0003 to 0007), and the",
+    "record's dated winter floods (delta-flooding-0009, 0012, 0013, 0014)",
+    sprintf("held by %d mm every %d d as soil irrigation. See tools/event_prep/README.md.", FLOOD_MM, FLOOD_EVERY_D))),
   events, args$out)

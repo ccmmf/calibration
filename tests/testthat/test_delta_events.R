@@ -66,7 +66,9 @@ test_that("US-Bi1 is one alfalfa stand: no planting and 39 cuttings that leave i
   expect_length(lines_of(ln, "plant"), 0L)
   harv <- lines_of(ln, "harv")
   expect_length(harv, 39L)
-  for (h in harv) expect_equal(h$values, c(0.85, 0, 0, 0))
+  # the shared harvest lookup v2's routine P1 row: 0.744 of the shoots removed
+  for (h in harv) expect_equal(h$values, c(0.744, 0, 0, 0))
+  expect_true(all(field(of_type(ev, "harvest"), "harvest_lookup_row") == "P1 (harvest lookup v2)"))
   # nothing goes to litter: a non-zero third or fourth field would end the stand
   expect_false(any(vapply(harv, function(h) any(h$values[3:4] != 0), TRUE)))
 })
@@ -154,7 +156,8 @@ test_that("US-Bi2 has one corn cycle a year with 118 kg N/ha of UAN at planting"
   n_kg_ha <- tapply(vapply(fert, function(l) l$values[3], 0) * 10, vapply(fert, `[[`, 0L, "year"), sum)
   expect_equal(as.vector(n_kg_ha), rep(118, 8))
   expect_true(all(vapply(fert, function(l) all(l$values[1:2] == 0), TRUE)))
-  for (h in lines_of(ln, "harv")) expect_equal(h$values, c(0.892, 0, 0.108, 1))
+  # whole plant silage (harvest_lookup_additions.csv): 0.9 of the shoots removed, the rest and the roots to litter
+  for (h in lines_of(ln, "harv")) expect_equal(h$values, c(0.9, 0, 0.1, 1))
   expect_equal(as.vector(table(vapply(lines_of(ln, "plant"), `[[`, 0L, "year"))), rep(1L, 8))
 })
 
@@ -162,11 +165,12 @@ test_that("US-Bi2 gets its water: the product's summer irrigation and the record
   ev <- read_events("us_bi2")$events
   irr <- of_type(ev, "irrigation")
   product <- Filter(function(e) startsWith(e$source, "monitoring_product:irrigation/v5.5"), irr)
-  # irrigation v5.5 waters the corn three or four times every year, as given (canopy)
+  # irrigation v5.5 waters the corn three or four times every year; the spud ditches wet the soil,
+  # so its days and amounts go on as soil irrigation, never canopy
   per_year <- table(substr(dates(product), 1, 4))
   expect_equal(names(per_year), as.character(2016:2023))
   expect_true(all(per_year %in% 3:4))
-  expect_true(all(field(product, "method") == "canopy"))
+  expect_true(all(field(irr, "method") == "soil"))
   floods <- Filter(function(e) startsWith(e$source, "calval:managements/delta-flooding-"), irr)
   expect_equal(length(product) + length(floods), length(irr))
   expect_true(all(field(irr, "provenance_class") == "imputed"))
@@ -282,13 +286,15 @@ test_that("US-Twt carries Knox's rice harvest fraction and fertilizer regime int
   rice <- vapply(harv, function(e) e$crop_display == "R1", TRUE)
   fr <- function(e) unlist(e[c("frac_above_removed_0to1", "frac_below_removed_0to1",
                                "frac_above_to_litter_0to1", "frac_below_to_litter_0to1")])
-  # every rice harvest keeps the straw as in the Knox years; 2022, a G2 grain crop, keeps the product's
-  for (e in harv[rice]) expect_equal(unname(fr(e)), c(0.5, 0, 0.5, 1), info = e$date)
+  # every rice harvest keeps the straw as in the Knox years (the lookup's routine R1 row); 2022, a G2
+  # grain crop, takes the lookup's routine G2 row
+  for (e in harv[rice]) expect_equal(unname(fr(e)), c(0.451, 0, 0.549, 1), info = e$date)
   # a carried practice is imputed, the weakest class, as the carried fertilization and tillage are
   expect_true(all(field(harv[rice], "provenance_class") == "imputed"))
-  expect_true(all(grepl("rice_harvest_index", field(harv[rice], "prior_filled"))))
+  expect_true(all(grepl("harvest_lookup:R1", field(harv[rice], "prior_filled"))))
   expect_equal(dates(harv[!rice]), "2022-10-25")
-  expect_equal(unname(fr(harv[!rice][[1]])), c(0.8, 0, 0.2, 1))
+  expect_equal(unname(fr(harv[!rice][[1]])), c(0.41, 0, 0.59, 1))
+  expect_equal(harv[!rice][[1]]$harvest_lookup_row, "G2 (harvest lookup v2)")
   # one application of the 2013-2015 regime in every rice year: 100 lb/ac of 15-15-15 on 30 or 31 May
   fert <- of_type(late, "fertilization")
   yrs <- substr(dates(fert), 1, 4)
@@ -305,4 +311,34 @@ test_that("US-Twt carries Knox's rice harvest fraction and fertilizer regime int
   # no organic application from the product survives, and 2022 keeps the product's one row
   expect_false(any(vapply(fert, function(e) isTRUE(e$org_c_kg_m2 > 0), TRUE)))
   expect_true(startsWith(fert[yrs == "2022"][[1]]$source, "monitoring_product:fertilization/v1.0"))
+})
+
+test_that("lookup_harvest() takes the routine row, the additions row, and refuses an unpinned lookup", {
+  skip_if_not_installed("arrow")
+  env <- new.env()
+  env$here <- file.path(root, "tools", "event_prep")
+  sys.source(file.path(env$here, "fill_order.R"), envir = env)
+  sys.source(file.path(env$here, "delta_inputs.R"), envir = env)
+  params <- c("AGB_REMOVED", "BGB_REMOVED", "AGB_LITTER", "BGB_LITTER")
+  lk <- withr::local_tempfile(fileext = ".csv")
+  write.csv(data.frame(level = "subclass", source = "s", PFT = "hay", destructive = rep(c("False", "True"), each = 4),
+                       class = "P", subclass = "1", crop_desc = "alfalfa", param = rep(params, 2),
+                       mean_obs = c(0.744, 0, 0, 0, 0.9, 0, 0.1, 1), sd_obs = "", n_obs = "", value_level = "",
+                       citation = "a source"), lk, row.names = FALSE)
+  env$HARVEST_LOOKUP <- lk
+  # a lookup other than the pinned one stops the build instead of changing the fractions
+  expect_error(env$lookup_harvest("P1"), "not the pinned")
+  env$HARVEST_LOOKUP_MD5 <- unname(tools::md5sum(lk))
+  h <- env$lookup_harvest("P1")
+  # the routine row, not the destructive one
+  expect_equal(unname(unlist(h[HARVEST_FRACTIONS])), c(0.744, 0, 0, 0))
+  expect_equal(h$harvest_lookup_row, "P1 (harvest lookup v2)")
+  expect_equal(h$harvest_fraction_source, "a source")
+  expect_error(env$lookup_harvest("R1"), "no single routine subclass row for R1")
+  # corn silage comes from harvest_lookup_additions.csv, with its source, even with no lookup at all
+  env$HARVEST_LOOKUP <- file.path(withr::local_tempdir(), "absent.csv")
+  s <- env$lookup_harvest("corn_silage")
+  expect_equal(unname(unlist(s[HARVEST_FRACTIONS])), c(0.9, 0, 0.1, 1))
+  expect_match(s$harvest_fraction_source, "Sawyer and Mallarino 2012")
+  expect_error(env$lookup_harvest("P1"), "not found")
 })

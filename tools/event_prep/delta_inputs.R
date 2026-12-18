@@ -97,6 +97,59 @@ v5_parcel_rows <- function(product, parcel) {
   d[order(d$date), , drop = FALSE]
 }
 
+## ------------------------------------------------------------- harvest fractions
+# A harvest takes its fractions from the site record when the record reports them, and otherwise
+# from the shared harvest lookup the monitoring inventory uses (traits/harvest/harvest_lookup.csv,
+# v2, built 2026-12-01 for inventory v6). The lookup is not on S3: copy it from the inventory to
+# HARVEST_LOOKUP (README). It is pinned by checksum, so a rebuilt lookup cannot change the
+# fractions unnoticed; move the pin only after re-running the builders and diffing
+# runs/*/events.json. A crop the lookup has no row for (corn silage) is a row of
+# harvest_lookup_additions.csv next to this script, with its source, until the lookup carries it.
+HARVEST_LOOKUP_VERSION <- "v2"
+HARVEST_LOOKUP_MD5 <- "b061eb7365cb1db1304036688b286283"
+HARVEST_LOOKUP <- Sys.getenv("HARVEST_LOOKUP", file.path(PRODUCTS_INVENTORY, "management", "plant_traits",
+                                                         HARVEST_LOOKUP_VERSION, "harvest_lookup.csv"))
+HARVEST_LOOKUP_PARAMS <- c(above_removed = "AGB_REMOVED", below_removed = "BGB_REMOVED",
+                           above_to_litter = "AGB_LITTER", below_to_litter = "BGB_LITTER")
+
+#' The fractions of a routine (non destructive) harvest for one crop
+#'
+#' crop is a LandIQ class and subclass (P1, R1, G2) for a row of the shared lookup, or a crop
+#' name in harvest_lookup_additions.csv (corn_silage). Returns the four fractions, ready to splice
+#' into a harvest event, with harvest_lookup_row and harvest_fraction_source naming where they come
+#' from.
+lookup_harvest <- function(crop) {
+  extra <- read.csv(file.path(here, "harvest_lookup_additions.csv"), colClasses = "character")
+  if (crop %in% extra$crop) {
+    r <- extra[extra$crop == crop, ]
+    stopifnot(nrow(r) == 1L, nzchar(r$source))
+    fr <- harvest_fractions(as.numeric(r$above_removed), as.numeric(r$below_removed),
+                            as.numeric(r$above_to_litter), as.numeric(r$below_to_litter))
+    return(c(fr, list(harvest_lookup_row = paste0("harvest_lookup_additions.csv:", crop),
+                      harvest_fraction_source = r$source)))
+  }
+  if (!file.exists(HARVEST_LOOKUP)) stop(HARVEST_LOOKUP, " not found; copy the shared harvest lookup there (README)")
+  md5 <- unname(tools::md5sum(HARVEST_LOOKUP))
+  if (md5 != HARVEST_LOOKUP_MD5) stop(sprintf(paste(
+    "%s has md5 %s, not the pinned %s (harvest lookup %s). Re-pin HARVEST_LOOKUP_MD5 only after",
+    "re-running the builders and diffing runs/*/events.json."), HARVEST_LOOKUP, md5, HARVEST_LOOKUP_MD5,
+    HARVEST_LOOKUP_VERSION))
+  lk <- read.csv(HARVEST_LOOKUP, colClasses = "character", na.strings = character())
+  r <- lk[lk$level == "subclass" & lk$destructive == "False" & paste0(lk$class, lk$subclass) == crop, ]
+  if (!setequal(r$param, HARVEST_LOOKUP_PARAMS) || anyDuplicated(r$param))
+    stop(sprintf("harvest lookup %s has no single routine subclass row for %s", HARVEST_LOOKUP_VERSION, crop))
+  v <- setNames(as.numeric(r$mean_obs), r$param)[HARVEST_LOOKUP_PARAMS]
+  fr <- harvest_fractions(v[["AGB_REMOVED"]], v[["BGB_REMOVED"]], v[["AGB_LITTER"]], v[["BGB_LITTER"]])
+  cite <- unique(r$citation)
+  c(fr, list(harvest_lookup_row = sprintf("%s (harvest lookup %s)", crop, HARVEST_LOOKUP_VERSION),
+             harvest_fraction_source = paste(cite, collapse = "; ")))
+}
+
+#' The four fractions of a lookup_harvest() result as text, for notes
+fractions_text <- function(h) sprintf("%s removed, %s to litter above ground; %s removed, %s to litter below",
+                                      h$frac_above_removed_0to1, h$frac_above_to_litter_0to1,
+                                      h$frac_below_removed_0to1, h$frac_below_to_litter_0to1)
+
 #' Circular median day of year, so dates either side of 1 January stay together; assumes one crop cycle a year
 median_doy <- function(doy) {
   doy <- na.omit(doy); doy[doy == 366] <- 365
