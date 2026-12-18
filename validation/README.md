@@ -76,7 +76,8 @@ names; the `obs_variable` keys of `data/model_at_obs.csv` were then renamed. Its
 from the current names, so the model values did not need a new extraction.
 
 The site page shows the figures that `align_plot.R` writes to
-`validation/figures/`, which are not committed; run `align_plot.R` before
+`validation/figures/`, which are not committed; run `align_plot.R` against
+cal-val-data `8b31b09`, the commit the page's numbers come from, before
 rendering or publishing the site.
 
 | file | what it is |

@@ -9,8 +9,9 @@ format:
 ---
 
 <!-- The figures are written by validation/align_plot.R to validation/figures/
-and are not committed; run it before rendering this page. The numbers below are
-from validation/output/metrics.csv and validation/output/treatment_effects.csv. -->
+and are not committed; run it against cal-val-data 8b31b09 before rendering this
+page. The numbers below are from validation/output/metrics.csv and
+validation/output/treatment_effects.csv, built from that commit. -->
 
 This page asks how closely the SIPNET ensembles behind the CCMMF soil carbon and
 greenhouse gas estimates reproduce field measurements, and whether they
@@ -52,6 +53,13 @@ system to the Salinas 2005 to 2011 soil carbon period mean and treatment
 contrasts, using the soil pool alone, and withheld the Modesto N2O contrast. The
 Russell Ranch runs use the uncalibrated annual crop parameter distribution, 20
 members for each of the two rotation phases.
+
+The [Site-Level Calibration](site_calibration.qmd) page reports the September
+2026 calibration run (run record
+[ccmmf/organization#272](https://github.com/ccmmf/organization/issues/272))
+against an earlier cal-val-data version, while this page uses the later joint
+calibration run scored against cal-val-data `8b31b09`, so the observed and
+calibrated values on the two pages differ.
 
 Each observation cell (one site, treatment, variable, depth and sampling window)
 is paired with one model value per ensemble member, read over the same
@@ -97,7 +105,8 @@ Mg C ha^-1^ and 61% of observed means inside the ensemble range
 39.9 Mg C ha^-1^, because the calibration fitted the measured stock to the soil
 pool alone. The paired effects follow the same pattern (@tbl-effects): for the
 soil pool, all five Salinas effects lie within one observed SE of the observed
-effect, as expected for quantities that were in the calibration's likelihood.
+effect, as expected for quantities built from the calibration's fitted
+contrasts.
 
 ![Soil organic carbon, 0 to 30 cm, in the eight Salinas cropping systems. Orange points are observed means ± 1 SE across blocks; hollow points are the 2003 and 2004 samples, taken before the runs start in 2005. The solid blue line is the ensemble median of the model soil pool and the band its 5th to 95th percentile across the 50 calibrated parameter sets; the dashed line is the median of soil plus litter. The model was calibrated to these 2005 to 2011 stocks, so agreement here measures fit.](../validation/figures/salinas_soc.png){#fig-salinas width=100%}
 
@@ -206,7 +215,8 @@ Mg C ha^-1^ averages two different errors: +5.4 in 1993 and -41.7 in 2012.
 
 : Practice minus baseline effects for the registered treatment pairs whose two treatments were both run. Salinas and Modesto N2O rows are means of the per date effects; the observed SE is the spread of the per date effects over the square root of their number. For Modesto N2O the last two columns are the 00:00 step and the daily mean, not soil and soil plus litter. {#tbl-effects}
 
-Salinas pairs 1 and 2 are differences of calibrated contrasts, so their
+All five Salinas pairs are built from the calibration's contrasts against
+system 1 (pair 1 is one of them, pairs 2 to 5 are differences of two), so their
 agreement is expected. The Russell Ranch pairs are not scored, because only the
 conventional corn and tomato rotation was run.
 
