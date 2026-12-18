@@ -39,9 +39,9 @@ BIF <- "10.17190/AMF/1419513 (AmeriFlux US-Bi2 BIF)"
 PRODUCT <- "monitoring_product:%s/v5.0 (parcel 565118)"
 KG_HA_TO_KG_M2 <- 1e-4
 
-# The hold rule us_twt_build_events.R uses: 69 mm every 7 d, the median amount (69.46 mm, rounded)
+# The hold rule us_twt_build_events.R uses: 69 mm every 7 d, the median amount (68.78 mm, rounded)
 # and modal interval of the monitoring product's flood events for US-Twt (parcel 590073, irr_ens_001,
-# 2017-2023; 69.43 mm in irrigation v1.1 and 68.78 mm in v5.5, so 69 either way, and 7 d in both).
+# 2017-2023; 68.78 mm in irrigation v5.5 and 69.46 mm in v1.1, so 69 either way, and 7 d in both).
 # A reported winter flood window is held from its first day to its last.
 FLOOD_MM <- 69; FLOOD_EVERY_D <- 7L; FLOOD_METHOD <- "soil"
 FLOOD_RULE <- sprintf(paste("%d mm every %d d, the hold rule US-Twt uses (the median amount and modal interval of",

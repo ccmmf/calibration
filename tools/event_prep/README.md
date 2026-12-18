@@ -8,11 +8,11 @@ derivation is reviewable and re-runnable; previously the files named a generator
 |---|---|---|
 | `pull_inputs.sh` | local copy of the monitoring product | CCMMF S3 (`s3://carb/management/`) |
 | `extract_parcel_csvs.R` | per-parcel `own_*.csv` | the pulled statewide products |
-| `us_bi1_build_events.R` | `runs/us_bi1/events.json` | `cal-val-data` managements (the site record), `us_bi1_cuttings.csv`, monitoring irrigation v5.5 |
+| `us_bi1_build_events.R` | `runs/us_bi1/events.json` | `cal-val-data` managements (the site record), `us_bi1_cuttings.csv`, monitoring irrigation v5.5, the shared harvest lookup v2 (P1) |
 | `us_bi1_stand_ic.R` | the US-Bi1 initial condition with the alfalfa stand in it, and `stand_params.csv` | the bare US-Bi1 IC files, with no plant (calval_sa_inputs v0.4 `US-Bi1/IC` as of its 2026-11-30 update), Cela et al. 2013, cal-val-data Russell Ranch alfalfa yields |
-| `us_bi2_build_events.R` | `runs/us_bi2/events.json` | `cal-val-data` managements (the site record), Anthony and Silver 2021, monitoring planting and harvest v5.0 and irrigation v5.5 |
-| `us_twt_build_events.R` | `runs/us_twt/events.json`, 2010-2023 | `cal-val-data` managements (Knox et al. 2016), `us_twt_wtd_water_dates.csv`, monitoring planting and harvest v1.0, irrigation v5.5, fertilization v1.0 |
-| `delta_inputs.R` | no file: the paths, product readers and writer the three Delta builders share | |
+| `us_bi2_build_events.R` | `runs/us_bi2/events.json` | `cal-val-data` managements (the site record), Anthony and Silver 2021, monitoring planting and harvest v5.0 and irrigation v5.5, `harvest_lookup_additions.csv` (corn silage) |
+| `us_twt_build_events.R` | `runs/us_twt/events.json`, 2010-2023 | `cal-val-data` managements (Knox et al. 2016), `us_twt_wtd_water_dates.csv`, monitoring planting and harvest v1.0, irrigation v5.5, fertilization v1.0, the shared harvest lookup v2 (R1, G2) |
+| `delta_inputs.R` | no file: the paths, product readers, harvest lookup reader (`lookup_harvest()`) and writer the three Delta builders share | |
 | `step3_delta_ensemble.R` | 20-member event ensembles for one Delta site | its builder, run once per member of the monitoring product |
 | `russell_split_phases.R` | Russell Ranch, one file per treatment and rotation phase | `generator_stacked/` + Century Experiment package (`10.1002/ecy.2105`) + `russell_treatments.csv`, `russell_source_corrections.csv`, `russell_harvest_lookup.csv` |
 | `russell_monitoring_tillage.R` | `monitoring_tillage_near_russell.csv`, tillage timing and intensity near Russell Ranch | monitoring tillage, harvest and planting v5.0 + crop table v4.1 |
@@ -318,13 +318,13 @@ through that tillage: it has to end a segment before the tillage or accept the o
 | 2016 planting, harvest, fertilization | no record: the medians of the Knox years (2016-04-18, 2016-10-06; 100 lb/ac of 15-15-15 on 2016-05-30, the 2013-2015 regime). Tagged `imputed` (was `assumed`) | imputed |
 | 2017-2023 plantings, harvests, fertilization | dates from the monitoring product (planting and harvest v1.0); 2017, which those products lack, takes the median day of its other R1 years, with leaf C 0.02455947 kg C/m2. Where Knox report a practice for the rice it carries into the years they do not cover, instead of the product's values: every rice harvest takes the lookup's R1 row as in the Knox years (the product has 0.8, 0, 0.2, 1), and every rice year gets one application of the 2013-2015 regime, 100 lb/ac of 15-15-15 (16.8 kg N/ha) on its median day, 30 or 31 May (the product has 125 to 153 kg N/ha). The product's R1 applications are not used, including member 1's organic one on 2018-02-02 (0.44 kg C/m2, 186 kg N/ha organic N). 2022, which the product has as G2, keeps its harvest date with the lookup's G2 row (0.41, 0, 0.59, 1; the product has 0.8, 0, 0.2, 1) and its one application (115 kg N/ha mineral N) | plantings 6 published, 1 imputed (2017); harvests 7 imputed (Knox's practice carried, 2017 also dated by the median; 2022 the lookup's G2 row); fertilization 6 imputed, 1 published (2022) |
 | 14 flood onsets | dated from the AmeriFlux US-Twt BASE-BADM 7-5 water table record, `us_twt_wtd_water_dates.csv`: 7 growing season and 7 winter onsets, 2010-06-15 to 2016-11-17. The date is derived but the 69 mm is the rule's, so each onset is imputed and its `source` names both | imputed |
-| 179 flood repeats | each WTD flood held from its onset (or, for the winter flood in place on 2010-01-01, from the first day) to its WTD drain by 69 mm every 7 d, the median amount (69.46 mm, rounded) and modal interval of the product's 129 flood events for the parcel in 2017-2023 (70 mm, from the mean, before 2026-11-08). The 2016-11-17 winter flood now runs to its drain on 2017-03-11 (17 events) instead of stopping at 2016-12-31 (7) | imputed |
+| 179 flood repeats | each WTD flood held from its onset (or, for the winter flood in place on 2010-01-01, from the first day) to its WTD drain by 69 mm every 7 d, the median amount (68.78 mm in irrigation v5.5, rounded) and modal interval of the product's 129 flood events for the parcel in 2017-2023 (70 mm, from the mean, before 2026-11-08). The 2016-11-17 winter flood now runs to its drain on 2017-03-11 (17 events) instead of stopping at 2016-12-31 (7) | imputed |
 | 135 monitoring irrigation | the product's irrigation v5.5 (`irr_ens_001`), 2017-05-10 to 2023-11-25: 129 flood events of 64.84 to 76.30 mm, written as soil irrigation, and the 6 canopy events of 155.53 mm in 2022, when the product has G2, which stay canopy. v5.5 calls every rice season application flood, so none is read as flood from canopy (v1.1 had four such in 2017) | published |
 | 28 tillage | Knox's disking (`delta-tillage-0001`, tillage_eff 0.5) and ring rolling (`delta-tillage-0002`, 0.2) at 21 and 7 d before every planting, the monitoring years included (decided 2026-08-29, literature first). Ring rolling in 2017-2023 cited `delta-tillage-0001` before. In 2010-2015 Knox reports the operations and only the offsets are assumed; in 2016-2023 the practice is carried from Knox 2010-2015 into years no site record covers and dated from that year's imputed or monitoring planting, carried because Knox describe it as the usual practice (decided 2026-12-03, below) | 12 assumed (2010-2015), 16 imputed (2016-2023) |
 
 Leaf C backfilled from the monitoring product is a median, less swayed by one odd year than a
 mean: the US-Twt 2017 fill is 0.02455947 kg C/m2, where the mean gave 0.02618692. The flood rule
-moved to the median too: 69.46 mm, which rounds to
+moved to the median too: 69.46 mm (irrigation v1.1), which rounds to
 69 mm where the mean (69.65 mm) gave 70, so every rule flood event at US-Twt and US-Bi2 is 69 mm.
 
 **US-Twt from 2017, settled 2026-11-17.** For both the fertilization rate and the harvest
@@ -470,7 +470,7 @@ needed:
 | `management/planting/v5.0/`, `management/harvest/v5.0/` | `$PRODUCTS_INVENTORY/management/{planting,harvest}/v5.0/` | `us_bi2_build_events.R` |
 | `management/tillage/v1.0/` | `$PRODUCTS_INVENTORY/management/tillage/v1.0/` | none of the builders; kept for checking the US-Twt tillage |
 | `management/fertilization/v1.0/` | `$EVENT_OUTPUT_DIR/fertilization.parquet/` | `us_twt_build_events.R` |
-| none: harvest lookup v2 is on SCC, `/projectnb/dietzelab/ccmmf/management/inventory_v6/traits/harvest/harvest_lookup.csv` | `$PRODUCTS_INVENTORY/management/plant_traits/v2/harvest_lookup.csv`, or that SCC file itself through `HARVEST_LOOKUP` | `lookup_harvest()` in `delta_inputs.R`, every Delta builder |
+| none: harvest lookup v2 is on SCC, `/projectnb/dietzelab/ccmmf/management/inventory_v6/traits/harvest/harvest_lookup.csv` | `$PRODUCTS_INVENTORY/management/plant_traits/v2/harvest_lookup.csv`, or that SCC file itself through `HARVEST_LOOKUP` | `lookup_harvest()` in `delta_inputs.R`, for the US-Bi1 and US-Twt builders (US-Bi2 reads `harvest_lookup_additions.csv`) |
 
 Fertilization is Hive-partitioned by `event_member_id`; it is opened as an Arrow dataset, so
 the local name `fertilization.parquet` is a directory, not a file.

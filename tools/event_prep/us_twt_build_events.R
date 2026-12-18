@@ -111,8 +111,8 @@ for (i in seq_len(nrow(knox))) {
                                         "monitoring product, so the event is imputed."), src))
   } else if (r$mgmttype == "harvest") {
     note <- paste(c(dnote, STRAW_NOTE, if (y %in% RESIDUE_UNRESOLVED_YEARS) sprintf(paste(
-      "Knox does not state the %d residue treatment, so this year's fraction is carried from the",
-      "others rather than sourced."), y), paste("The fractions come from the shared harvest lookup,",
+      "Knox does not state the %d residue treatment, so this year's practice (straw left) is carried",
+      "from the others rather than sourced."), y), paste("The fractions come from the shared harvest lookup,",
       "not from Knox, so the event is assumed.")), collapse = " ")
     e <- c(list(event_type = "harvest", date = md, crop_display = r$crop_name), STRAW_LEFT,
            list(prior_filled = STRAW_FILL))
