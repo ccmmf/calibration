@@ -1,0 +1,2 @@
+crop,above_removed,below_removed,above_to_litter,below_to_litter,source
+corn_silage,0.9,0,0.1,1,"Whole plant corn silage: 0.90 of aboveground biomass removed (Sawyer and Mallarino 2012, ISU Integrated Crop Management Conference: 90 to 95% removed as silage), the silage value the shared harvest lookup v2 blends into its F16 row (inventory plant_traits/lookup_revision/harvest_sources/harvest_ca_overrides.csv). The stubble goes to litter and the roots stay in the soil as litter, as in the F16 row. Not a row of the shared lookup yet; to be added there."
