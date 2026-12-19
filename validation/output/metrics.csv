@@ -1,0 +1,37 @@
+sitename,obs_variable,mapping,treatment_id,comparison_unit,primary,calibration_role,n_cells,obs_mean,model_mean,bias,mae,rmse,coverage90
+modesto_almond_usda,N2O_flux,n2o_0000,all,g N2O-N ha-1 day-1,TRUE,held_out,18,1.7543,75.448,73.694,73.724,113.91,0.055556
+modesto_almond_usda,N2O_flux,n2o_0000,compost,g N2O-N ha-1 day-1,TRUE,held_out,9,1.28,80.914,79.634,79.634,122.73,0
+modesto_almond_usda,N2O_flux,n2o_0000,no_compost,g N2O-N ha-1 day-1,TRUE,held_out,9,2.2285,69.982,67.753,67.814,104.35,0.11111
+modesto_almond_usda,N2O_flux,n2o_daymean,all,g N2O-N ha-1 day-1,FALSE,held_out,18,1.7543,76.837,75.083,75.338,116.17,0
+modesto_almond_usda,N2O_flux,n2o_daymean,compost,g N2O-N ha-1 day-1,FALSE,held_out,9,1.28,82.438,81.158,81.158,125.14,0
+modesto_almond_usda,N2O_flux,n2o_daymean,no_compost,g N2O-N ha-1 day-1,FALSE,held_out,9,2.2285,71.237,69.008,69.518,106.44,0
+modesto_almond_usda,soil_carbon_content_from_total_carbon,soil,all,Mg C ha-1,TRUE,not_in_calibration,2,48.474,50.82,2.3463,10.878,11.128,0
+modesto_almond_usda,soil_carbon_content_from_total_carbon,soil,compost,Mg C ha-1,TRUE,not_in_calibration,1,59.778,51.246,-8.532,8.532,8.532,0
+modesto_almond_usda,soil_carbon_content_from_total_carbon,soil,no_compost,Mg C ha-1,TRUE,not_in_calibration,1,37.169,50.394,13.225,13.225,13.225,0
+modesto_almond_usda,soil_carbon_content_from_total_carbon,soil_plus_litter,all,Mg C ha-1,FALSE,not_in_calibration,2,48.474,54.989,6.5149,8.5712,10.766,0.5
+modesto_almond_usda,soil_carbon_content_from_total_carbon,soil_plus_litter,compost,Mg C ha-1,FALSE,not_in_calibration,1,59.778,57.722,-2.0563,2.0563,2.0563,1
+modesto_almond_usda,soil_carbon_content_from_total_carbon,soil_plus_litter,no_compost,Mg C ha-1,FALSE,not_in_calibration,1,37.169,52.255,15.086,15.086,15.086,0
+russell_ranch_davis,aboveground_dry_biomass,agb_season_max,all,kg ha-1,TRUE,uncalibrated,16,27850,203.13,-27647,27647,27887,0
+russell_ranch_davis,aboveground_dry_biomass,agb_season_max,conv_corn_tomato,kg ha-1,TRUE,uncalibrated,16,27850,203.13,-27647,27647,27887,0
+russell_ranch_davis,soil_organic_carbon_content,soil,all,Mg C ha-1,TRUE,uncalibrated,2,42.262,24.13,-18.132,23.518,29.696,0.5
+russell_ranch_davis,soil_organic_carbon_content,soil,conv_corn_tomato,Mg C ha-1,TRUE,uncalibrated,2,42.262,24.13,-18.132,23.518,29.696,0.5
+russell_ranch_davis,soil_organic_carbon_content,soil_plus_litter,all,Mg C ha-1,FALSE,uncalibrated,2,42.262,24.13,-18.132,23.518,29.696,0.5
+russell_ranch_davis,soil_organic_carbon_content,soil_plus_litter,conv_corn_tomato,Mg C ha-1,FALSE,uncalibrated,2,42.262,24.13,-18.132,23.518,29.696,0.5
+salinas_socs,soil_organic_carbon_content,soil,all,Mg C ha-1,TRUE,fitted,56,30.406,30.965,0.55855,2.9404,3.7214,0.60714
+salinas_socs,soil_organic_carbon_content,soil,socs_sys1,Mg C ha-1,TRUE,fitted,7,21.235,21.425,0.19009,1.3693,2.1657,0.71429
+salinas_socs,soil_organic_carbon_content,soil,socs_sys2,Mg C ha-1,TRUE,fitted,7,29.8,29.968,0.16725,2.7747,3.9504,0.71429
+salinas_socs,soil_organic_carbon_content,soil,socs_sys3,Mg C ha-1,TRUE,fitted,7,30.996,31.467,0.4706,2.9847,3.6815,0.57143
+salinas_socs,soil_organic_carbon_content,soil,socs_sys4,Mg C ha-1,TRUE,fitted,7,32.612,33.118,0.50592,3.5454,3.8974,0.42857
+salinas_socs,soil_organic_carbon_content,soil,socs_sys5,Mg C ha-1,TRUE,fitted,7,31.966,32.755,0.78869,3.1906,3.6334,0.57143
+salinas_socs,soil_organic_carbon_content,soil,socs_sys6,Mg C ha-1,TRUE,fitted,7,32.257,33.293,1.0362,3.9221,4.5569,0.57143
+salinas_socs,soil_organic_carbon_content,soil,socs_sys7,Mg C ha-1,TRUE,fitted,7,31.804,32.313,0.50831,2.5598,3.7262,0.71429
+salinas_socs,soil_organic_carbon_content,soil,socs_sys8,Mg C ha-1,TRUE,fitted,7,32.58,33.381,0.80137,3.1763,3.728,0.57143
+salinas_socs,soil_organic_carbon_content,soil_plus_litter,all,Mg C ha-1,FALSE,fitted,56,30.406,39.933,9.5266,9.6326,10.942,0.26786
+salinas_socs,soil_organic_carbon_content,soil_plus_litter,socs_sys1,Mg C ha-1,FALSE,fitted,7,21.235,22.45,1.2145,2.0619,2.6124,0.71429
+salinas_socs,soil_organic_carbon_content,soil_plus_litter,socs_sys2,Mg C ha-1,FALSE,fitted,7,29.8,39.827,10.027,10.027,10.979,0.14286
+salinas_socs,soil_organic_carbon_content,soil_plus_litter,socs_sys3,Mg C ha-1,FALSE,fitted,7,30.996,41.546,10.55,10.55,11.508,0.14286
+salinas_socs,soil_organic_carbon_content,soil_plus_litter,socs_sys4,Mg C ha-1,FALSE,fitted,7,32.612,43.27,10.657,10.657,11.656,0.28571
+salinas_socs,soil_organic_carbon_content,soil_plus_litter,socs_sys5,Mg C ha-1,FALSE,fitted,7,31.966,42.889,10.923,10.923,11.741,0.28571
+salinas_socs,soil_organic_carbon_content,soil_plus_litter,socs_sys6,Mg C ha-1,FALSE,fitted,7,32.257,43.48,11.223,11.223,12.545,0.14286
+salinas_socs,soil_organic_carbon_content,soil_plus_litter,socs_sys7,Mg C ha-1,FALSE,fitted,7,31.804,42.442,10.638,10.638,11.255,0.14286
+salinas_socs,soil_organic_carbon_content,soil_plus_litter,socs_sys8,Mg C ha-1,FALSE,fitted,7,32.58,43.561,10.981,10.981,11.844,0.28571

@@ -126,6 +126,8 @@ run report renders from the package alone. Unpack it under your
 - `vignettes/` the demo.
 - `runs/` per-site SIPNET run configs for the cal/val sites.
 - `tools/event_prep/` the scripts that generate the `events.json` files.
+- `validation/` the model ensembles scored against field observations; see
+  `validation/README.md`.
 
 ## Cal/val run configs (`runs/`)
 

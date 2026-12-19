@@ -1,0 +1,10 @@
+sitename,obs_variable,obs_crop,mapping,model_variable,operator,model_unit,comparison_unit,factor,carbon_fraction,phase_rule,band,primary,calibration_role
+salinas_socs,soil_organic_carbon_content,,soil,soil,point,kg C m-2,Mg C ha-1,10,,,weekly,TRUE,fitted
+salinas_socs,soil_organic_carbon_content,,soil_plus_litter,soil_plus_litter,point,kg C m-2,Mg C ha-1,10,,,weekly,FALSE,fitted
+modesto_almond_usda,soil_carbon_content_from_total_carbon,,soil,soil,point,kg C m-2,Mg C ha-1,10,,,weekly,TRUE,not_in_calibration
+modesto_almond_usda,soil_carbon_content_from_total_carbon,,soil_plus_litter,soil_plus_litter,point,kg C m-2,Mg C ha-1,10,,,weekly,FALSE,not_in_calibration
+modesto_almond_usda,N2O_flux,,n2o_0000,N2O_flux,point,kg N m-2 s-1,g N2O-N ha-1 day-1,8.64e11,,,,TRUE,held_out
+modesto_almond_usda,N2O_flux,,n2o_daymean,N2O_flux,day_mean,kg N m-2 s-1,g N2O-N ha-1 day-1,8.64e11,,,daily,FALSE,held_out
+russell_ranch_davis,soil_organic_carbon_content,,soil,soil,point,kg C m-2,Mg C ha-1,10,,mean,weekly,TRUE,uncalibrated
+russell_ranch_davis,soil_organic_carbon_content,,soil_plus_litter,soil_plus_litter,point,kg C m-2,Mg C ha-1,10,,mean,weekly,FALSE,uncalibrated
+russell_ranch_davis,aboveground_dry_biomass,corn,agb_season_max,AGB,season_max,kg C m-2,kg ha-1,1e4,0.45,crop:Corn,,TRUE,uncalibrated
