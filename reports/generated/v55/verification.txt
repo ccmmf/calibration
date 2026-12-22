@@ -1,3 +1,3 @@
-Run fullrun_20261219, 20 members; all 11 manifest checksums verified.
+Run fullrun_jan1_20261222, 20 members; all 11 manifest checksums verified.
 Reproduced from the run's rows: overall soil C change for five contrasts, cover per eligible year, EF slope median.
 Synthesis targets and archived scorecard checked against the archived manifest.

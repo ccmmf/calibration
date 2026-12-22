@@ -113,9 +113,9 @@ Shcherbak et al. (2014) report.
 - **Flooded-season methane.** The run gives 2016–2023 totals, not flooded-season
   totals, and the flooded reference makes almost no methane, so there is no
   seasonal ratio to set against Jiang et al. (2019).
-- **Pools and depth.** Cover and tillage are soil plus litter because litter was
-  not extracted for those arms, and the model has no sampling depth to match
-  0–30 cm or the 22 cm mean of the cover crop studies.
+- **Pools and depth.** Cover and tillage are soil plus litter, the model's
+  total soil carbon; soil alone is in the model quantities table. The model has
+  no sampling depth to match 0–30 cm or the 22 cm mean of the cover crop studies.
 - **Exposure years.** Eight simulated years, against 5 to 47 years (Sun et al.
   2020), up to 54 (Poeplau and Don 2015), a median of 10 (Bai et al. 2023) and
   under 10 (van Kessel et al. 2013). Cover divides by eligible cover years and
@@ -130,9 +130,15 @@ Shcherbak et al. (2014) report.
   eligible, because the preparer also needs a long enough fallow gap after a
   recorded harvest.
 - **Uncertainty.** The model interval covers 20 prior draws at fixed points, and
-  the nitrogen parameters are not calibrated. In this run the first model segment
-  at 53 of the 100 points (counted in member 1) uses the site's PFT rather than
-  that of its first V5.5 crop; a rerun with that fixed is in progress.
+  the nitrogen parameters are not calibrated.
+- **Start of the run.** Each point starts on the PFT of its first V5.5 crop, with
+  standing vegetation only where that PFT is woody or grass, in every arm. An
+  established alfalfa stand therefore starts bare until its first recorded
+  planting.
+- **Excluded runs.** Two almond points in one member end with NaN soil C in
+  every non rice arm after the trees die in 2020, and two baseline runs, which no
+  comparison uses, do the same. These site-members are left out of the soil C
+  numbers and kept for N2O and CH4 (`generated/v55/excluded_runs.csv`).
 - **Weights.** The curated targets do not record the study weights for Bai et
   al. (2023), Jiang et al. (2019) or van Kessel et al. (2013).
 
