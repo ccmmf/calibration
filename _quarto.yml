@@ -12,6 +12,7 @@ project:
 
   resources:
     - reports/data/statewide/**
+    - reports/data/statewide_v55/**
     - reports/R/*.R
     - examples/4_controlled_benchmark/*.csv
     - examples/4_controlled_benchmark/*.json

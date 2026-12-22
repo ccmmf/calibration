@@ -1,0 +1,73 @@
+{
+  "run_id": "fullrun_20261219",
+  "frozen_utc": "2026-12-22T09:08:33Z",
+  "scope": "Paired V5.5 practice contrasts: the analysis/ folder of a contrasts_v55 run, whose contrast_summary.md records its configuration. site_year_class_v55.csv and eligible_pairs_v55.csv are the V5.5 eligibility recount for organization#288. Synthesis targets are the archived report's frozen summarized_targets.csv.",
+  "files": [
+    {
+      "file": "contrast_summary.md",
+      "location": "run",
+      "source": "/projectnb/dietzelab/ccmmf/usr/adey2/tmp/contrasts_v55/fullrun_20261219/analysis/contrast_summary.md",
+      "sha256": "3d3000a61b4bf5215401eb7976788271bb22c2471945cd99d67dc85eace221a6"
+    },
+    {
+      "file": "contrast_by_site_member_v2.csv",
+      "location": "run",
+      "source": "/projectnb/dietzelab/ccmmf/usr/adey2/tmp/contrasts_v55/fullrun_20261219/analysis/contrast_by_site_member_v2.csv",
+      "sha256": "4319c5c2d26a69c1523b9a70799a3eb509a27fc16fe158dc67293e35c4e73f69"
+    },
+    {
+      "file": "contrast_overall_v2.csv",
+      "location": "run",
+      "source": "/projectnb/dietzelab/ccmmf/usr/adey2/tmp/contrasts_v55/fullrun_20261219/analysis/contrast_overall_v2.csv",
+      "sha256": "2746caf10536fba08816bc2b8e70bf0de21a3a356a26f914f32c53b9bcd4d97d"
+    },
+    {
+      "file": "cover_per_site_year_v2.csv",
+      "location": "run",
+      "source": "/projectnb/dietzelab/ccmmf/usr/adey2/tmp/contrasts_v55/fullrun_20261219/analysis/cover_per_site_year_v2.csv",
+      "sha256": "9c1650a6d452e3a7b9cde10548f635dbfe4488587f85bbb4035f1dc69a4dd0a0"
+    },
+    {
+      "file": "arm_totals_full.csv",
+      "location": "run",
+      "source": "/projectnb/dietzelab/ccmmf/usr/adey2/tmp/contrasts_v55/fullrun_20261219/analysis/arm_totals_full.csv",
+      "sha256": "9d2fb2fa469cd920a720a8e7db558e81fca7f939bd504eb4bef4bc1d3943f336"
+    },
+    {
+      "file": "arm_totals_batch2.csv",
+      "location": "run",
+      "source": "/projectnb/dietzelab/ccmmf/usr/adey2/tmp/contrasts_v55/fullrun_20261219/analysis/arm_totals_batch2.csv",
+      "sha256": "a4b2cc2948ff84457f3236affeb9934976733e5330f5919b37f39ede097f5e53"
+    },
+    {
+      "file": "n2o_ef_by_site_member.csv",
+      "location": "run",
+      "source": "/projectnb/dietzelab/ccmmf/usr/adey2/tmp/contrasts_v55/fullrun_20261219/analysis/n2o_ef_by_site_member.csv",
+      "sha256": "21f86cff014e915c43135053ec225d154b79a01f24b328dede20f477dd2a97b0"
+    },
+    {
+      "file": "n2o_ef_summary.csv",
+      "location": "run",
+      "source": "/projectnb/dietzelab/ccmmf/usr/adey2/tmp/contrasts_v55/fullrun_20261219/analysis/n2o_ef_summary.csv",
+      "sha256": "95bcc204ba10e6e1add5c52a25e91cfa3cd522d9c4ba51043e180b8bea4b6248"
+    },
+    {
+      "file": "events_identical.csv",
+      "location": "run",
+      "source": "/projectnb/dietzelab/ccmmf/usr/adey2/tmp/contrasts_v55/fullrun_20261219/analysis/events_identical.csv",
+      "sha256": "846fe552525a8ad2c161480ef37b387d3273cd79d4a12d6705527fb2c4337bc7"
+    },
+    {
+      "file": "site_year_class_v55.csv",
+      "location": "repo",
+      "source": "/projectnb/dietzelab/ccmmf/usr/adey2/tmp/contrasts_v55/out/site_year_class_v55.csv",
+      "sha256": "79994498fb60400c35219ffd4090e459d8ac8b65916559835a2b3c70d3f61dce"
+    },
+    {
+      "file": "eligible_pairs_v55.csv",
+      "location": "repo",
+      "source": "/projectnb/dietzelab/ccmmf/usr/adey2/tmp/contrasts_v55/out/eligible_pairs_v55.csv",
+      "sha256": "18b6aa12f4ade9d8a24df590131a12389d353a8568d8b65b02613b6f048c5de7"
+    }
+  ]
+}
