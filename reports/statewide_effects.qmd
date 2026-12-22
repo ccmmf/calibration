@@ -33,6 +33,115 @@ infrastructure. It identifies crop-growth and rice-drying requirements to resolv
 before propagating the calibrated parameter ensemble. Agreement with the
 literature is an outcome of that test, not a condition for retaining a result.
 
+## Paired V5.5 ensemble, December 2026 {#v55}
+
+This section compares the December 2026 paired runs with the same synthesis
+targets (organization#288). Fifteen management arms were run at the 100 design
+points, or the 8 rice points for the rice arms, with 20 members each over
+2016–2023. Management comes from V5.5, the changed crop PFTs use the v1.6 priors,
+and no parameter is calibrated. Each treatment shares weather, initial conditions
+and parameter draws with its control and differs only in its events. Values are
+first averaged over the design points within each member, unweighted and with no
+area weights, and then summarized as the mean and the 5th to 95th percentile of
+the 20 member values. That interval spans parameter, weather and
+initial-condition draws together; it is not a calibrated posterior. The September
+archive in the sections after this one is unchanged and is kept for reference.
+
+Each comparison uses the design points that the V5.5 recount makes eligible:
+cover and tillage where a crop year is annual or rice (59 points), organic
+substitution where such a year also has V5.5 mineral N (56), and rice drying
+where a crop year is rice (8). The run applied tillage and organic substitution
+at all 100 points; the other points (41 for tillage, 44 for organic
+substitution) are left out of the comparison and appear only in the model
+quantities table. Pairs are counted three ways:
+eligible in the recount, completed when the treatment's events differ from the
+control's, and used in the estimate.
+
+{{< include generated/v55/headline.md >}}
+
+{{< include generated/v55/comparison_table.md >}}
+
+The model column gives the mean of the 20 member values and their 5th to 95th
+percentile; the site median is the median over all site-members used. Ratios
+are treatment over control, averaged on the log scale. The synthesis spread
+keeps the curated label: an SD describes variation among plots or sites, an SE
+the precision of a synthesis mean, and an assumed spread is a sensitivity scale
+for a sign check. The archive column is the September value at one member, with
+the number of locations it used.
+
+![Paired V5.5 practice effects (blue) against the synthesis targets (orange), with the archived September values (grey circles). Blue bars span the 5th to 95th percentile of the 20 member means and triangles mark the site-member median. Orange bars are one SD for the carbon rates and mean ± 1.96 SE elsewhere; there is no bar where the spread is assumed. Each panel has its own quantity and units.](generated/v55/effects.png){#fig-v55 width=100% fig-alt="Six panels. Carbon: the cover model mean is above the synthesis centre and the tillage means are below it. Organic amendments: the model soil carbon ratio is slightly above the synthesis ratio. Methane: no model ratio because the flooded reference makes almost no methane. N2O-N ratios sit near one while the synthesis ratios are above one. The emission factor level is far above the synthesis, and the dEF/dN medians are far below it."}
+
+### Sources, scope and weights
+
+None of the selected contrast targets comes from a California study. Sun et
+al. (2020) is a subset of a global synthesis chosen for a California-like
+climate, with no California site in it, and Cayuela et al. (2017) is
+Mediterranean; the other targets are global. The California-specific values in
+the evidence, such as statewide N₂O against the inventory (Jeong et al. 2018),
+are absolute levels rather than practice contrasts. Where the curated targets
+do not record how a synthesis weighted its studies, the table says so.
+
+{{< include generated/v55/sources_table.md >}}
+
+### Whether each comparison can be judged
+
+The statuses use the definitions in
+[Which comparisons can be judged](#which-comparisons-can-be-judged). They are
+kept in [`data/comparison_status_v55.csv`](data/comparison_status_v55.csv); the
+numbers in each reason are filled from the run, and the generator stops if the
+run no longer supports a reason.
+
+{{< include generated/v55/status_table.md >}}
+
+### Model quantities
+
+End-stock differences, end-stock ratios and yearly flux totals are kept in
+separate columns, over every site-member the run made (treated site-members only
+for cover). In PEcAn's SIPNET output `TotSoilCarb` is soil plus litter, so the
+end-stock difference is soil plus litter. Soil carbon alone is `TotSoilCarb`
+minus litter, which this run extracted only for the fertilizer arms and reduced
+tillage, whose control lacks it. The run's own summary labels the `TotSoilCarb`
+ratio as soil only and counts litter twice in its soil plus litter ratio; the
+values here use the corrected pools. Its N₂O slope on mineral N is an emission
+factor, the level quantity, not the change in emission factor with N rate that
+Shcherbak et al. (2014) report.
+
+{{< include generated/v55/model_quantities_table.md >}}
+
+### What is not matched yet
+
+- **Flooded-season methane.** The run gives 2016–2023 totals, not flooded-season
+  totals, and the flooded reference makes almost no methane, so there is no
+  seasonal ratio to set against Jiang et al. (2019).
+- **Pools and depth.** Cover and tillage are soil plus litter, the model's
+  total soil carbon; soil alone is in the model quantities table. The model has
+  no sampling depth to match 0–30 cm or the 22 cm mean of the cover crop studies.
+- **Exposure years.** Eight simulated years, against 5 to 47 years (Sun et al.
+  2020), up to 54 (Poeplau and Don 2015), a median of 10 (Bai et al. 2023) and
+  under 10 (van Kessel et al. 2013). Cover divides by eligible cover years and
+  tillage by the 8 simulation years.
+- **Treatment.** Organic substitution adds much more organic C than a like for
+  like swap for mineral N and is compared with a mineral N baseline rather than
+  an unamended control. No reduced tillage target is curated. At the eligible
+  points, tillage and organic substitution are also applied in perennial years.
+- **Crop.** The only crop split is annual against perennial years, plus the
+  mostly alfalfa points for the N-fixing slope.
+- **Completed pairs.** Cover is completed at fewer points than the recount makes
+  eligible, because the preparer also needs a long enough fallow gap after a
+  recorded harvest.
+- **Uncertainty.** The model interval covers 20 prior draws at fixed points, and
+  the nitrogen parameters are not calibrated.
+- **Start of the run.** Each point starts on the PFT of its first V5.5 crop, with
+  standing vegetation only where that PFT is woody or grass, in every arm. An
+  established alfalfa stand therefore starts bare until its first recorded
+  planting.
+- **Excluded runs.** Two almond points in one member end with NaN soil C in
+  every non rice arm after the trees die in 2020, and two baseline runs, which no
+  comparison uses, do the same. These site-members are left out of the soil C
+  numbers and kept for N2O and CH4 (`generated/v55/excluded_runs.csv`).
+- **Weights.** The curated targets do not record the study weights for Bai et
+  al. (2023), Jiang et al. (2019) or van Kessel et al. (2013).
+
 ## Comparisons and coverage
 
 The 100 design points form the fixed environmental sampling frame for this
@@ -224,6 +333,16 @@ checks that all six main model estimators reproduce the archived scorecard.
 Run it from the repository root with
 `Rscript reports/R/build_statewide_report.R`, followed by
 `quarto render reports/statewide_effects.qmd`.
+
+The [December comparison](#v55) has its own
+[generator](R/build_practice_v55.R) and
+[manifest](data/statewide_v55/manifest.json). Its run outputs stay outside the
+repository; the manifest records their source on SCC and their checksums, and
+the generator takes their folder as an argument:
+`Rscript reports/R/build_practice_v55.R <analysis_dir>`. It stops if any file
+differs from the manifest. To use a new run, add
+`--freeze=<source_dir>`, which records that run's checksums and rebuilds the
+tables, figure and headline in one step.
 
 Raw model outputs remain on Geo. The staging manifest describes `setup_v1`,
 whereas the reported numerical outputs come from `pecan_v1`; those identities
