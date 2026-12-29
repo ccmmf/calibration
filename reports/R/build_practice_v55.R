@@ -134,6 +134,14 @@ stopifnot(all(no_mineral_n %in% annual_sites),
           length(rice_sites) == recount("rice_one_dry"),
           all(setdiff(c(annual_sites, n_fixing_sites), gone_sites) %in% unique(sm$site_id)))
 if (length(gone_sites)) message("sites with no complete run in any arm: ", paste(gone_sites, collapse = ", "))
+# The excluded-runs bullet in statewide_effects.qmd quotes these counts; update it when a new run is frozen.
+stopifnot(nrow(tot) == 24480, nrow(excluded) == 1837, !any(nan_soil),
+          sum(grepl("^rounding size negative", excluded$cause)) == 808,
+          sum(grepl("^negative stock at plant death", excluded$cause)) == 119,
+          sum(grepl("^same day harvest", excluded$cause)) == 690,
+          sum(grepl("^not configured", excluded$cause)) == 220,
+          setequal(gone_sites, c("107465", "15499", "237955")),
+          identical(intersect(gone_sites, c(annual_sites, n_fixing_sites, rice_sites)), "237955"))
 
 # Each value is summarized once per member over the sites, then across the members.
 over_members <- function(x, member, back = identity) {
@@ -364,12 +372,12 @@ v <- list(
   rice_two_n2o = pct(model["rice_two_n2o", "model_mean"]),
   fix_median = fmt1(model["minN_dEFdN_N_fixing_crops", "model_median_site_member"], "slope"),
   fix_sites = as.character(length(n_fixing_sites)),
-  fix_below = formatC(syn$target_center[ids == "minN_dEFdN_N_fixing_crops"] /
-                        model["minN_dEFdN_N_fixing_crops", "model_median_site_member"],
+  fix_below = formatC(round(syn$target_center[ids == "minN_dEFdN_N_fixing_crops"] /
+                              model["minN_dEFdN_N_fixing_crops", "model_median_site_member"]),
                       format = "d", big.mark = ","),
   nonfix_median = fmt1(model["minN_dEFdN_non_N_fixing_crops", "model_median_site_member"], "slope"),
-  nonfix_below = formatC(syn$target_center[ids == "minN_dEFdN_non_N_fixing_crops"] /
-                           model["minN_dEFdN_non_N_fixing_crops", "model_median_site_member"],
+  nonfix_below = formatC(round(syn$target_center[ids == "minN_dEFdN_non_N_fixing_crops"] /
+                                 model["minN_dEFdN_non_N_fixing_crops", "model_median_site_member"]),
                          format = "d", big.mark = ","),
   ef_level = sprintf("%s%%", fmt1(model["minN_EF_level", "model_mean"], "percent")),
   ef_median = sprintf("%s%%", fmt1(model["minN_EF_level", "model_median_site_member"], "percent")))
