@@ -383,7 +383,7 @@ stopifnot(
   model["till_zero_n2o", "model_p95"] < 1, mean(nt$lrr < 0) > 0.9,
   # emission factor: slope far below and level far above the targets
   model["minN_dEFdN_non_N_fixing_crops", "model_median_site_member"] <
-    syn$target_center[ids == "minN_dEFdN_non_N_fixing_crops"] / 5,
+    syn$target_center[ids == "minN_dEFdN_non_N_fixing_crops"] / 10,
   model["minN_dEFdN_N_fixing_crops", "model_median_site_member"] <
     syn$target_center[ids == "minN_dEFdN_N_fixing_crops"] / 5,
   model["minN_EF_level", "model_median_site_member"] > 5 * syn$target_center[ids == "minN_EF_level"])
