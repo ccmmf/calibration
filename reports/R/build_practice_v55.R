@@ -374,16 +374,19 @@ v <- list(
   ef_level = sprintf("%s%%", fmt1(model["minN_EF_level", "model_mean"], "percent")),
   ef_median = sprintf("%s%%", fmt1(model["minN_EF_level", "model_median_site_member"], "percent")))
 stopifnot(
-  # carbon: right direction at every member
+  # carbon: right direction at every member, and cover up from the archive
   all(model[c("cover_soc", "till_zero_soc", "till_reduced_soc"), "model_p05"] > 0),
+  model["cover_soc", "model_mean"] > model["cover_soc", "archive_value"],
   model["org_sub", "model_p05"] > 1,
   # rice: the flooded reference makes almost no methane, so no ratio is formed
   stats::median(rice_ch4) < 1, mean(rice_ch4 == 0) > 0.5,
   # no tillage N2O-N falls, against a positive short-duration target
   model["till_zero_n2o", "model_p95"] < 1, mean(nt$lrr < 0) > 0.9,
-  # emission factor: slope far below and level far above the targets
+  # emission factor: slope far below and level far above the targets; other crops' mean above their median
   model["minN_dEFdN_non_N_fixing_crops", "model_median_site_member"] <
     syn$target_center[ids == "minN_dEFdN_non_N_fixing_crops"] / 10,
+  model["minN_dEFdN_non_N_fixing_crops", "model_mean"] >
+    model["minN_dEFdN_non_N_fixing_crops", "model_median_site_member"],
   model["minN_dEFdN_N_fixing_crops", "model_median_site_member"] <
     syn$target_center[ids == "minN_dEFdN_N_fixing_crops"] / 5,
   model["minN_EF_level", "model_median_site_member"] > 5 * syn$target_center[ids == "minN_EF_level"])
