@@ -39,7 +39,13 @@ This section compares the December 2026 paired runs with the same synthesis
 targets (organization#288). Fifteen management arms were run at the 100 design
 points, or the 8 rice points for the rice arms, with 20 members each over
 2016–2023. Management comes from V5.5, the changed crop PFTs use the v1.6 priors,
-and no parameter is calibrated. Each treatment shares weather, initial conditions
+and no parameter is calibrated. The runs use SIPNET main (41b008e1, after v2.2.0)
+with the PEcAn develop SIPNET writer. Against the earlier December pass on v2.2.0
+this changes three things at once: harvested perennials such as alfalfa regrow
+after each harvest; a run stops when a stock goes negative (v2.2.0 reset it to
+zero) or when one day's harvests remove more than the whole pool; and
+soil organic N starts from the initial-condition files (median 660 g N/m², soil
+C:N about 10) instead of 135 g N/m² in every run (soil C:N about 48). Each treatment shares weather, initial conditions
 and parameter draws with its control and differs only in its events. Values are
 first averaged over the design points within each member, unweighted and with no
 area weights, and then summarized as the mean and the 5th to 95th percentile of
@@ -99,12 +105,10 @@ End-stock differences, end-stock ratios and yearly flux totals are kept in
 separate columns, over every site-member the run made (treated site-members only
 for cover). In PEcAn's SIPNET output `TotSoilCarb` is soil plus litter, so the
 end-stock difference is soil plus litter. Soil carbon alone is `TotSoilCarb`
-minus litter, which this run extracted only for the fertilizer arms and reduced
-tillage, whose control lacks it. The run's own summary labels the `TotSoilCarb`
-ratio as soil only and counts litter twice in its soil plus litter ratio; the
-values here use the corrected pools. Its N₂O slope on mineral N is an emission
-factor, the level quantity, not the change in emission factor with N rate that
-Shcherbak et al. (2014) report.
+minus `litter_carbon_content`, which this run extracted for every arm. The run's
+N₂O slope on mineral N (`ef_slope_mineral`) is an emission factor, the level
+quantity, not the change in emission factor with N rate that Shcherbak et al.
+(2014) report.
 
 {{< include generated/v55/model_quantities_table.md >}}
 
@@ -135,10 +139,27 @@ Shcherbak et al. (2014) report.
   standing vegetation only where that PFT is woody or grass, in every arm. An
   established alfalfa stand therefore starts bare until its first recorded
   planting.
-- **Excluded runs.** Two almond points in one member end with NaN soil C in
-  every non rice arm after the trees die in 2020, and two baseline runs, which no
-  comparison uses, do the same. These site-members are left out of the soil C
-  numbers and kept for N2O and CH4 (`generated/v55/excluded_runs.csv`).
+- **Crop growth.** Alfalfa now regrows after each harvest: at the alfalfa points
+  its 2016–2023 GPP is 2.4 times that of the earlier December pass, and its
+  maximum LAI is above 15 in 21 of 136 site-members (up to 35), well above field
+  values, which points at the alfalfa parameters. Grass starts with 2.08 times
+  the earlier leaf area (the develop writer computes it per kg C) and its GPP is
+  2.6 times higher.
+- **Soil N and N₂O.** Soil organic N from the initial-condition files is about
+  five times the earlier fixed value. Fertilizer reference N₂O-N over 2016–2023
+  rises from a site-member median of 78 to 154 kg N/ha (mean 280 to 698), and
+  every N₂O-N row carries that rise: the emission factor level moves from 12.8%
+  to 13.3% and both dEF/dN medians fall further below their targets. The soil N
+  initialization has not been checked against measured soil N.
+- **Excluded runs.** 1,837 of the 24,480 runs (7.5%) have no output and drop
+  their pairs from every number: 808 stop on a stock below zero by less than
+  1e-4, 119 on a negative stock where a plant dies, 690 at three points whose
+  events remove more than the whole pool on one day (107465, 15499, 237955), and
+  220 were never set up because the develop writer fails on a zero-length crop
+  segment at point 299613 (every arm but the baseline). Points 107465, 15499 and
+  237955 have no complete run in any arm; 237955 is the only eligible point
+  lost. No run ends with NaN soil C. Each run's cause, stock, value and date are
+  in `generated/v55/excluded_runs.csv`.
 - **Weights.** The curated targets do not record the study weights for Bai et
   al. (2023), Jiang et al. (2019) or van Kessel et al. (2013).
 

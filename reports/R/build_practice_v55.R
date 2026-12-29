@@ -19,6 +19,8 @@ dir.create(out, recursive = TRUE, showWarnings = FALSE)
 run_files <- c("contrast_summary.md", "contrast_by_site_member_v2.csv", "contrast_overall_v2.csv",
                "cover_per_site_year_v2.csv", "arm_totals_full.csv", "arm_totals_batch2.csv",
                "n2o_ef_by_site_member.csv", "n2o_ef_summary.csv", "events_identical.csv")
+# A run on SIPNET main lists its aborted and non finite runs, with the stock and date, in excluded_runs_main.csv.
+if (file.exists(file.path(inputs, "excluded_runs_main.csv"))) run_files <- c(run_files, "excluded_runs_main.csv")
 repo_files <- c("site_year_class_v55.csv", "eligible_pairs_v55.csv")
 sha <- function(f) digest::digest(file = f, algo = "sha256")
 manifest_file <- file.path(data_dir, "manifest.json")
@@ -77,9 +79,19 @@ batch2 <- read_run("arm_totals_batch2.csv")
 batch1[setdiff(names(batch2), names(batch1))] <- NA_real_
 tot <- rbind(batch1, batch2[names(batch1)])
 # A run that ends with NaN soil and litter C is left out of the soil C numbers, and so is its pair in
-# that contrast; its N2O and CH4 are finite and kept (SIPNET writes NaN soil C after tree mortality at
-# two almond site-members; see the run summary).
-excluded <- tot[tot$nonfinite > 0, c("arm", "member", "site_id")]
+# that contrast; its N2O and CH4 are finite and kept. A run without output (SIPNET main stops on a stock
+# below -1e-8 or on one day's harvests above the whole pool, or the run was never set up) drops its pairs
+# from every number. Both are listed in excluded_runs.csv (see the run summary).
+aborted <- tot$years_ok < 8
+nan_soil <- !aborted & !is.na(tot$nonfinite) & tot$nonfinite > 0
+excluded <- tot[aborted | nan_soil, c("arm", "member", "site_id")]
+excluded$reason <- ifelse(aborted[aborted | nan_soil], "aborted, no output", "NaN soil C, N2O and CH4 kept")
+if ("excluded_runs_main.csv" %in% run_files) {
+  detail <- utils::read.csv(file.path(inputs, "excluded_runs_main.csv"), colClasses = "character")
+  key <- function(x) paste(x$arm, x$member, x$site_id)
+  stopifnot(setequal(key(detail), key(excluded)))
+  excluded <- cbind(excluded, detail[match(key(excluded), key(detail)), c("cause", "stock", "value", "date")])
+}
 sm_bad <- !is.finite(sm$dsoc_MgC_ha)
 stopifnot(all(paste(sm$member[sm_bad], sm$site_id[sm_bad]) %in% paste(excluded$member, excluded$site_id)))
 sm <- sm[!sm_bad, ]
@@ -100,8 +112,8 @@ stopifnot(!anyDuplicated(ids), setequal(status$pair_id, ids), !anyDuplicated(sta
           all(nzchar(status$reason)), all(nzchar(status$follow_up)),
           !anyDuplicated(sm[c("contrast", "member", "site_id")]),
           !anyDuplicated(tot[c("arm", "member", "site_id")]),
-          all(tot$years_ok == 8), all(is.na(tot$soc_end_MgC_ha) == (tot$nonfinite > 0)),
-          all(is.finite(tot$n2o_kgN_ha)))
+          all(is.na(tot$soc_end_MgC_ha) == (aborted | nan_soil)),
+          all(is.finite(tot$n2o_kgN_ha[!aborted])))
 status <- status[match(ids, status$pair_id), ]
 members <- sort(unique(sm$member))
 n_members <- length(members)
@@ -117,11 +129,14 @@ alfalfa_years <- tapply(site_years$pft %in% "alfalfa", site_years$parcel_id, sum
 n_fixing_sites <- names(alfalfa_years)[alfalfa_years >= 5]
 rice_sites <- unique(tot$site_id[tot$arm == "rice_irrigated_reference"])
 recount <- function(k, col = "sites") eligible[[col]][eligible$contrast == k]
+# Sites with no complete run in any arm have no pairs left; they stay in the eligible counts.
+gone_sites <- names(which(tapply(tot$years_ok == 8, tot$site_id, sum) == 0))
 stopifnot(all(no_mineral_n %in% annual_sites),
           length(annual_sites) == recount("no_till"), length(annual_sites) == recount("cover"),
           length(organic_sites) == recount("organic_vs_mineral"),
           length(rice_sites) == recount("rice_one_dry"),
-          all(c(annual_sites, n_fixing_sites) %in% unique(sm$site_id)))
+          all(setdiff(c(annual_sites, n_fixing_sites), gone_sites) %in% unique(sm$site_id)))
+if (length(gone_sites)) message("sites with no complete run in any arm: ", paste(gone_sites, collapse = ", "))
 
 # Each value is summarized once per member over the sites, then across the members.
 over_members <- function(x, member, back = identity) {
@@ -136,6 +151,7 @@ pair <- function(treatment, control, sites = NULL) {
   ctl <- ctl[match(paste(trt$member, trt$site_id), paste(ctl$member, ctl$site_id)), ]
   stopifnot(nrow(trt) > 0, !anyNA(ctl$site_id))
   keep <- if (is.null(sites)) rep(TRUE, nrow(trt)) else trt$site_id %in% sites
+  keep <- keep & trt$years_ok == 8 & ctl$years_ok == 8  # an aborted run drops its pair
   list(t = trt[keep, ], c = ctl[keep, ])
 }
 contrast <- function(k, sites = NULL) {
@@ -156,7 +172,14 @@ for (k in c("cover", "tillage_zero", "tillage_reduced", "organic_substitution", 
   stopifnot(abs(over_members(contrast(k)$dsoc_MgC_ha, contrast(k)$member)[["mean"]] -
                   run_value(k, "dsoc_MgC_ha")) < 1e-5)
 }
-stopifnot(completed("cover_annual", "cover_none") == sum(contrast("cover")$no_treatment == 0))
+# Completed pairs whose treatment or control run is excluded have no row left in the run's contrast table.
+dropped <- function(treatment, control) {
+  x <- ident[ident$treatment == treatment & ident$control == control & ident$identical == 0, ]
+  bad <- paste(excluded$arm, excluded$member, excluded$site_id)
+  sum(paste(treatment, x$member, x$site_id) %in% bad | paste(control, x$member, x$site_id) %in% bad)
+}
+stopifnot(completed("cover_annual", "cover_none") - dropped("cover_annual", "cover_none") ==
+            sum(contrast("cover")$no_treatment == 0))
 
 rows <- list()
 add <- function(id, scale, value, median = NA_real_, eligible_n = NA, completed_n = NA, used_n = NA) {
@@ -189,6 +212,8 @@ for (k in c("tillage_zero", "tillage_reduced")) {
 
 # Organic substitution: soil C alone. TotSoilCarb is soil plus litter, so litter is subtracted.
 og <- pair("organic_substitution", "fertilizer_reference", organic_sites)
+og_ok <- is.finite(og$t$soc_end_MgC_ha) & is.finite(og$c$soc_end_MgC_ha)  # NaN soil C runs drop their pair
+og <- list(t = og$t[og_ok, ], c = og$c[og_ok, ])
 stopifnot(!anyNA(og$t$litter_end_MgC_ha), !anyNA(og$c$litter_end_MgC_ha))
 soil_ratio <- (og$t$soc_end_MgC_ha - og$t$litter_end_MgC_ha) / (og$c$soc_end_MgC_ha - og$c$litter_end_MgC_ha)
 add("org_sub", "ratio", over_members(log(soil_ratio), og$t$member, exp), stats::median(soil_ratio),
@@ -199,7 +224,7 @@ org_n_multiple <- stats::median((og$t$fert_orgN_kgN_ha + og$t$fert_minN_kgN_ha) 
                                   (og$c$fert_orgN_kgN_ha + og$c$fert_minN_kgN_ha))
 
 # Rice methane: a ratio needs methane in the flooded reference.
-rice_ref <- tot[tot$arm == "rice_irrigated_reference", ]
+rice_ref <- tot[tot$arm == "rice_irrigated_reference" & tot$years_ok == 8, ]
 for (k in c("rice_one_dry", "rice_two_dry")) {
   id <- c(rice_one_dry = "rice_one_ch4", rice_two_dry = "rice_two_ch4")[[k]]
   add(id, "ratio", c(mean = NA_real_, p05 = NA_real_, p95 = NA_real_), NA_real_,
