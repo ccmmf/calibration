@@ -2,6 +2,7 @@
 title: "Benchmarking management responses across California growing conditions"
 subtitle: "Paired simulations at the statewide design points"
 date: 2026-09-22
+date-modified: 2026-12-29
 format:
   html:
     toc: true
