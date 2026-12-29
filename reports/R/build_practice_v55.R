@@ -5,7 +5,8 @@
 # <analysis_dir> is the analysis/ folder of a paired contrast run (fullrun_* on SCC, or a local copy).
 # Without --freeze the files are checked against reports/data/statewide_v55/manifest.json and the build
 # stops on any difference. --freeze records a new run's checksums, with <source_dir> as their origin,
-# then builds: swapping in a rerun is that one command. No model is run.
+# then builds. Before freezing a new run, update the excluded-run counts checked after the site sets and
+# the excluded-runs bullet in statewide_effects.qmd to that run, or the build stops. No model is run.
 args <- commandArgs(trailingOnly = TRUE)
 freeze <- sub("^--freeze=", "", grep("^--freeze=", args, value = TRUE))
 inputs <- grep("^--", args, value = TRUE, invert = TRUE)
@@ -134,7 +135,8 @@ stopifnot(all(no_mineral_n %in% annual_sites),
           length(rice_sites) == recount("rice_one_dry"),
           all(setdiff(c(annual_sites, n_fixing_sites), gone_sites) %in% unique(sm$site_id)))
 if (length(gone_sites)) message("sites with no complete run in any arm: ", paste(gone_sites, collapse = ", "))
-# The excluded-runs bullet in statewide_effects.qmd quotes these counts; update it when a new run is frozen.
+# The excluded-runs bullet in statewide_effects.qmd quotes these counts. Before freezing a new run, update
+# them here and in that bullet; otherwise the build stops here after --freeze has rewritten the manifest.
 stopifnot(nrow(tot) == 24480, nrow(excluded) == 1837, !any(nan_soil),
           sum(grepl("^rounding size negative", excluded$cause)) == 808,
           sum(grepl("^negative stock at plant death", excluded$cause)) == 119,

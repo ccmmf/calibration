@@ -365,9 +365,10 @@ The [December comparison](#v55) has its own
 repository; the manifest records their source on SCC and their checksums, and
 the generator takes their folder as an argument:
 `Rscript reports/R/build_practice_v55.R <analysis_dir>`. It stops if any file
-differs from the manifest. To use a new run, add
-`--freeze=<source_dir>`, which records that run's checksums and rebuilds the
-tables, figure and headline in one step.
+differs from the manifest. To use a new run, first update the excluded-run
+counts that the generator checks, and the excluded-runs bullet above, to that
+run; then add `--freeze=<source_dir>`, which records the run's checksums and
+rebuilds the tables, figure and headline.
 
 Raw model outputs remain on Geo. The staging manifest describes `setup_v1`,
 whereas the reported numerical outputs come from `pecan_v1`; those identities
