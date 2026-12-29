@@ -1,0 +1,36 @@
+### A: one value changed in excluded_runs_main.csv, build without --freeze
+Error: /tmp/nmv55-37MR/runA/excluded_runs_main.csv does not match the manifest; for a new run use --freeze=<source_dir>
+Execution halted
+exit=1
+outputs unchanged after A: yes
+### B: trailing line appended to repo file eligible_pairs_v55.csv, build without --freeze
+Error: reports/data/statewide_v55/eligible_pairs_v55.csv does not match the manifest
+Execution halted
+exit=1
+### B2: same repo-file change, build with --freeze (kept repo checksums must still stop it)
+Error: reports/data/statewide_v55/eligible_pairs_v55.csv does not match the manifest
+Execution halted
+exit=1
+### C: --freeze on the unchanged run copy
+sites with no complete run in any arm: 107465, 15499, 237955
+exit=0
+C: generated/v55 vs committed:
+  comparison.csv identical
+  comparison_table.md identical
+  effects.png identical
+  excluded_runs.csv identical
+  headline.md identical
+  model_quantities.csv identical
+  model_quantities_table.md identical
+  sources_table.md identical
+  status_table.md identical
+  verification.txt identical
+C: manifest diff vs committed (expect only frozen_utc):
+  identical apart from frozen_utc
+### D: --freeze on a run copy with one extra aborted run (tillage_zero/001/102480, 1,838 excluded)
+sites with no complete run in any arm: 107465, 15499, 237955
+Error: nrow(excluded) == 1837 is not TRUE
+Execution halted
+exit=1
+D: generated/v55 unchanged: yes
+D: manifest rewritten by --freeze before the guard (documented): yes

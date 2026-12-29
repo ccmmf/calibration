@@ -1,0 +1,12 @@
+## git status --porcelain after rebuild (empty = byte identical)
+## sha256 of reports/generated/v55 vs committed blobs
+reports/generated/v55/comparison.csv worktree=d58533918cbb72be HEAD=d58533918cbb72be
+reports/generated/v55/comparison_table.md worktree=50283c535aa02ad9 HEAD=50283c535aa02ad9
+reports/generated/v55/effects.png worktree=ab8ae95fbcfa61ed HEAD=ab8ae95fbcfa61ed
+reports/generated/v55/excluded_runs.csv worktree=6dd698efd680d331 HEAD=6dd698efd680d331
+reports/generated/v55/headline.md worktree=7f7ff7949e605316 HEAD=7f7ff7949e605316
+reports/generated/v55/model_quantities.csv worktree=32733b3a07f08b40 HEAD=32733b3a07f08b40
+reports/generated/v55/model_quantities_table.md worktree=699614efb185b686 HEAD=699614efb185b686
+reports/generated/v55/sources_table.md worktree=96f8f9d25af7a8cd HEAD=96f8f9d25af7a8cd
+reports/generated/v55/status_table.md worktree=3ab115fe9dfceb88 HEAD=3ab115fe9dfceb88
+reports/generated/v55/verification.txt worktree=fffaac91534cd423 HEAD=fffaac91534cd423
