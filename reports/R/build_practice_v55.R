@@ -18,9 +18,8 @@ out <- "reports/generated/v55"
 dir.create(out, recursive = TRUE, showWarnings = FALSE)
 run_files <- c("contrast_summary.md", "contrast_by_site_member_v2.csv", "contrast_overall_v2.csv",
                "cover_per_site_year_v2.csv", "arm_totals_full.csv", "arm_totals_batch2.csv",
-               "n2o_ef_by_site_member.csv", "n2o_ef_summary.csv", "events_identical.csv")
-# A run on SIPNET main lists its aborted and non finite runs, with the stock and date, in excluded_runs_main.csv.
-if (file.exists(file.path(inputs, "excluded_runs_main.csv"))) run_files <- c(run_files, "excluded_runs_main.csv")
+               "n2o_ef_by_site_member.csv", "n2o_ef_summary.csv", "events_identical.csv",
+               "excluded_runs_main.csv")
 repo_files <- c("site_year_class_v55.csv", "eligible_pairs_v55.csv")
 sha <- function(f) digest::digest(file = f, algo = "sha256")
 manifest_file <- file.path(data_dir, "manifest.json")
@@ -86,12 +85,10 @@ aborted <- tot$years_ok < 8
 nan_soil <- !aborted & !is.na(tot$nonfinite) & tot$nonfinite > 0
 excluded <- tot[aborted | nan_soil, c("arm", "member", "site_id")]
 excluded$reason <- ifelse(aborted[aborted | nan_soil], "aborted, no output", "NaN soil C, N2O and CH4 kept")
-if ("excluded_runs_main.csv" %in% run_files) {
-  detail <- utils::read.csv(file.path(inputs, "excluded_runs_main.csv"), colClasses = "character")
-  key <- function(x) paste(x$arm, x$member, x$site_id)
-  stopifnot(setequal(key(detail), key(excluded)))
-  excluded <- cbind(excluded, detail[match(key(excluded), key(detail)), c("cause", "stock", "value", "date")])
-}
+detail <- utils::read.csv(file.path(inputs, "excluded_runs_main.csv"), colClasses = "character")
+key <- function(x) paste(x$arm, x$member, x$site_id)
+stopifnot(setequal(key(detail), key(excluded)))
+excluded <- cbind(excluded, detail[match(key(excluded), key(detail)), c("cause", "stock", "value", "date")])
 sm_bad <- !is.finite(sm$dsoc_MgC_ha)
 stopifnot(all(paste(sm$member[sm_bad], sm$site_id[sm_bad]) %in% paste(excluded$member, excluded$site_id)))
 sm <- sm[!sm_bad, ]
@@ -274,6 +271,7 @@ stopifnot(max(abs(ef_pct[, "fertilizer_reference"] / 100 - ef$`ef_above_zeroN_1.
           abs(stats::median(ef$ef_slope_mineral) -
                 ef_summary$site_member_median[ef_summary$quantity == "ef_slope_mineral"]) < 1e-6)
 fix <- ef$site_id %in% n_fixing_sites
+ladder_sites <- unique(tot$site_id[tot$arm == "fertilizer_reference"])
 # Completed: site-members where all three changed N rates differ from the reference events.
 ladder_completed <- function(sites) {
   x <- ident[ident$control == "fertilizer_reference" & ident$site_id %in% sites &
@@ -283,14 +281,14 @@ ladder_completed <- function(sites) {
 add("minN_dEFdN_N_fixing_crops", "slope", over_members(slope[fix], ef$member[fix]),
     stats::median(slope[fix]), NA, ladder_completed(n_fixing_sites), sum(fix))
 add("minN_dEFdN_non_N_fixing_crops", "slope", over_members(slope[!fix], ef$member[!fix]),
-    stats::median(slope[!fix]), NA, ladder_completed(setdiff(ef$site_id, n_fixing_sites)), sum(!fix))
+    stats::median(slope[!fix]), NA, ladder_completed(setdiff(ladder_sites, n_fixing_sites)), sum(!fix))
 # EF level as the target's operator: N weighted over the panel, per member.
 induced <- ladder$fertilizer_reference$n2o_kgN_ha - ladder$mineral_N_zero$n2o_kgN_ha
 level <- tapply(induced, ef$member, sum) / tapply(ladder$fertilizer_reference$fert_minN_kgN_ha, ef$member, sum)
 add("minN_EF_level", "percent",
     c(mean = 100 * mean(level), p05 = 100 * stats::quantile(level, 0.05, names = FALSE),
       p95 = 100 * stats::quantile(level, 0.95, names = FALSE)),
-    stats::median(ef_pct[, "fertilizer_reference"]), NA, ladder_completed(ef$site_id), nrow(ef))
+    stats::median(ef_pct[, "fertilizer_reference"]), NA, ladder_completed(ladder_sites), nrow(ef))
 
 model <- do.call(rbind, rows)[ids, ]
 

@@ -11,6 +11,9 @@ format:
 
 ## What this benchmark shows
 
+This summary describes the September 2026 archive. The December 2026 paired
+V5.5 ensemble is in [its own section](#v55), which follows.
+
 Across California growing conditions and crop systems represented by the fixed
 statewide design, does the model reproduce the direction and approximate
 magnitude of practice effects reported in the literature? This report evaluates
@@ -150,7 +153,8 @@ quantity, not the change in emission factor with N rate that Shcherbak et al.
   rises from a site-member median of 78 to 154 kg N/ha (mean 280 to 698), and
   every N₂O-N row carries that rise: the emission factor level moves from 12.8%
   to 13.3% and both dEF/dN medians fall further below their targets. The soil N
-  initialization has not been checked against measured soil N.
+  initialization has not been checked against measured soil N, and no N₂O-N row
+  should be relied on until it is.
 - **Excluded runs.** 1,837 of the 24,480 runs (7.5%) have no output and drop
   their pairs from every number: 808 stop on a stock below zero by less than
   1e-4, 119 on a negative stock where a plant dies, 690 at three points whose
