@@ -1,0 +1,4 @@
+Run fullrun_main_20261224, 20 members; all 18 manifest checksums verified.
+Reproduced from the run's rows: overall soil C change for five contrasts, cover per eligible year, EF slope median.
+Reproduced from both passes' arm totals: compare_main.py's all-sites and alfalfa levels of the arm without cover, EF at the reference rate.
+Synthesis targets and archived scorecard checked against the archived manifest.
