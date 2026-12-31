@@ -34,23 +34,32 @@ event remains the preferred implementation.
 | Field precedent below `fAnoxia` | Met for severe stress | A USDA Arkansas field treatment reached 15% VWC, equivalent to an available-water ratio of 0.117 |
 | Combined field timing and below-threshold endpoint | Demonstrated as a prescribed trajectory, not as model hydrology | Timing and severity both match field bounds, but SIPNET does not produce that trajectory after a one-time drain |
 | Model-supported drainage process | Not met | Water is removed through explicit restart-state edits because SIPNET has no drain event |
-| Methane response | Met as a deterministic diagnostic | Dry-period methane falls 94%–96%; seasonal methane falls 8%–11%, including the model-evolved one-time-drain path |
+| Methane response | Met as a deterministic diagnostic | Dry-period methane falls 94.4%–96.6%; seasonal methane falls 8.4%–10.6%, including the model-evolved one-time-drain path |
 
 ## Evidence
 
-The archived pilot omits 1 cm/day irrigation for 14 days. With the source
-`waterDrainFrac` of 0.05355/day, the minimum soil-water ratios are 1.002 and
-0.816 at locations 413887 and 535358, respectively. Neither location reaches
-the source-run `fAnoxia` value of 0.286 in any of the eight forcing years. Seasonal
+The archived pilot omits 1 cm/day irrigation for 14 days, June 15–28. With the
+source `waterDrainFrac` of 0.05355/day, the minimum soil-water ratios inside that
+window are 1.279 and 1.048 at locations 413887 and 535358, respectively
+([run diagnostics](results/run_diagnostics.csv)). The lower minima of 1.002 and
+0.816 in the [candidate results](results/rice_drydown_followup.csv) are identical
+in the continuous-irrigation baseline; the daily diagnostics place that low at
+the May 15, 2021 season start, outside the omission, so it does not measure the
+omission. Neither location reaches the source-run `fAnoxia` value of 0.286 in
+any of the eight forcing years. Seasonal
 methane ratios are 0.999995 and 0.999935. The original result is therefore a
 failure to realize sustained drainage, not evidence that SIPNET methane is
 insensitive to soil water.
 
 A local sensitivity run set `waterDrainFrac` to 1, so all water above holding
 capacity could drain each day. This is a diagnostic proxy, not an event-specific
-management representation. With the same 14-day omission, minimum water ratios
-fall to 0.756 and 0.610, still above `fAnoxia`, while seasonal methane ratios
-fall to 0.865 and 0.833 relative to matching continuous-irrigation baselines.
+management representation. With the same 14-day omission, the season minimum
+water ratios are 0.756 and 0.610, still above `fAnoxia`. Unlike the source-run
+minima above, these sit below the season minima of the matching rapid-drain
+continuous-irrigation baselines, 0.939 and 0.768. Each pair shares restart,
+configuration, climate, crop operations, and parameters and differs only in the
+omitted irrigation, so the lower minima can be attributed to the omission.
+Seasonal methane ratios fall to 0.865 and 0.833 relative to those baselines.
 The methane formulation responds before the water state reaches `fAnoxia`.
 
 Longer fixed omissions do not repair the experiment. A 42-day sensitivity
@@ -119,10 +128,12 @@ cannot establish a realistic experiment without first resolving crop
 establishment and canopy water use.
 
 On the June reflood date, minimum ratios return to 1.452 and 1.418; the July
-path returns to 1.458 and 1.446. Baseline and all four treatments use the same
-restart segmentation, retain 2,922 complete days and eight subdaily steps per
-day, and have identical 23,376-row time support. Each treatment matches its
-baseline before its first dry-down.
+path returns to 1.458 and 1.446. The baseline restarts daily over June 19–28,
+the same segmentation as the two June treatments; the two July treatments
+restart daily over July 15–24 instead. All five runs retain 2,922 complete days
+and eight subdaily steps per day, and have identical 23,376-row time support.
+Each treatment matches its baseline before its first dry-down; for the July
+treatments that span includes the baseline's June 2016 restarts.
 
 Methane responds strongly without threshold crossing. In the field-reference
 path, dry-down-period methane ratios are 0.0480 at location 413887 and 0.0420 at
@@ -280,6 +291,7 @@ The [candidate results](results/rice_drydown_followup.csv),
 [one-timestep response](results/methane_moisture_response.csv), and
 [original provenance record](results/rice_drydown_provenance.json) retain the
 earlier bounds. The [forced-run summary](results/forced_drydown_summary.csv),
+[daily output](results/forced_drydown_daily.csv),
 [realized trajectory](results/forced_drydown_trajectory.csv),
 [external water ledger](results/forced_water_adjustments.csv),
 [log audit](results/forced_drydown_log_audit.csv),
@@ -298,6 +310,20 @@ earlier bounds. The [forced-run summary](results/forced_drydown_summary.csv),
 retain the new support checks, inputs, revisions, comparators, and diagnostic
 status. These local runs did not submit cluster jobs and do not replace the
 archived controlled-benchmark results.
+
+Of the follow-up files listed above, only the forced-run files have a committed
+generator. `run_forced_rice_drydown.py` writes the forced-run summary, daily
+output, trajectory, water ledger, log audit, methane-window bounds, storage-loss
+gap and provenance, and its SHA-256 matches the `script_sha256` recorded in that
+provenance. No script in this repository writes the candidate results, the
+one-timestep response, the original provenance record, the parameter sensitivity
+and its provenance, the field-moisture bounds and provenance, the site and
+field-site soil mappings and the site soil provenance, or the field-severity
+mapping and provenance, so these files cannot be regenerated from the
+repository. The `script_sha256` recorded in the parameter-audit provenance
+(`f74a960d…`) matches no script in the repository or its history.
+`rice_drydown_diagnostics.py` checks these frozen files for internal
+consistency; it does not recreate them.
 
 ## Field interpretation and revised acceptance criteria
 
