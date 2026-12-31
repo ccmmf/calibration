@@ -1,0 +1,24 @@
+$ python3 -m unittest discover -s examples/4_controlled_benchmark -p "test_*.py" -v  (git-archive copy of a9f6931)
+test_field_and_threshold_schedules_have_distinct_endpoints (test_forced_rice_drydown.TestForcedRiceDrydown.test_field_and_threshold_schedules_have_distinct_endpoints) ... ok
+test_field_timing_contract (test_forced_rice_drydown.TestForcedRiceDrydown.test_field_timing_contract) ... ok
+test_natural_drydown_gap_uses_endpoint_storage_change (test_forced_rice_drydown.TestForcedRiceDrydown.test_natural_drydown_gap_uses_endpoint_storage_change) ... ok
+test_one_time_drain_uses_model_evolved_drydown (test_forced_rice_drydown.TestForcedRiceDrydown.test_one_time_drain_uses_model_evolved_drydown) ... ok
+test_reproductive_field_timing_contract (test_forced_rice_drydown.TestForcedRiceDrydown.test_reproductive_field_timing_contract) ... ok
+test_restart_edit_is_surgical (test_forced_rice_drydown.TestForcedRiceDrydown.test_restart_edit_is_surgical) ... ok
+test_cover_keeps_cash_management (test_pilot.TestCalendar.test_cover_keeps_cash_management) ... ok
+test_irrigation_is_only_rice_change (test_pilot.TestCalendar.test_irrigation_is_only_rice_change) ... ok
+test_no_change_control (test_pilot.TestCalendar.test_no_change_control) ... ok
+test_order_and_leap_dates (test_pilot.TestCalendar.test_order_and_leap_dates) ... ok
+test_planting_has_required_live_pools (test_pilot.TestCalendar.test_planting_has_required_live_pools) ... ok
+test_counts_sipnet_warning_lines (test_pilot.TestLogAudit.test_counts_sipnet_warning_lines) ... ok
+test_field_vwc_mapping_requires_explicit_residual (test_rice_drydown.TestRiceDrydownDiagnostics.test_field_vwc_mapping_requires_explicit_residual) ... ok
+test_frozen_followup_results (test_rice_drydown.TestRiceDrydownDiagnostics.test_frozen_followup_results) ... ok
+test_methane_moisture_endpoints (test_rice_drydown.TestRiceDrydownDiagnostics.test_methane_moisture_endpoints) ... ok
+test_near_saturation_response_is_sharp (test_rice_drydown.TestRiceDrydownDiagnostics.test_near_saturation_response_is_sharp) ... ok
+test_soil_rice_posterior_comparator_is_less_sharp (test_rice_drydown.TestRiceDrydownDiagnostics.test_soil_rice_posterior_comparator_is_less_sharp) ... ok
+
+----------------------------------------------------------------------
+Ran 17 tests in 0.059s
+
+OK
+exit=0

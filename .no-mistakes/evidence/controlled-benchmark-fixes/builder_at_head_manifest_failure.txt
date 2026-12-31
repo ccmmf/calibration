@@ -1,0 +1,10 @@
+$ git rev-parse HEAD  # a9f6931 (target)
+$ Rscript reports/R/build_controlled_benchmark.R   (disposable git-archive copy of HEAD, run from repo root)
+Error: identical(digest::digest(file = file.path(base, record$file),  .... is not TRUE
+Execution halted
+exit=1
+
+manifest pin for test_pilot.py: 0b2eb7218f3eea75843218b900f16659a8541da9b36fd581abad827a489aa2b3
+sha256 test_pilot.py @86ddeec base : 0b2eb7218f3eea75843218b900f16659a8541da9b36fd581abad827a489aa2b3
+sha256 test_pilot.py @4cb4c13      : 0b2eb7218f3eea75843218b900f16659a8541da9b36fd581abad827a489aa2b3
+sha256 test_pilot.py @a9f6931 HEAD : 0663d0709f68011cc94ac01d64e310f506c4a526c04f58329575765d1d6d5928

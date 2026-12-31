@@ -1,0 +1,22 @@
+=== Case A: HEAD builder with the Feb 29 drop line removed (reintroduces the original bug) ===
+remaining drop lines: 0
+$ Rscript reports/R/build_controlled_benchmark.R   # in guardA
+Error: all(a$years == n_years) is not TRUE
+Execution halted
+exit status: 1
+
+=== Case B: HEAD builder, one annual year missing for one plotted calendar day (site 14, cover, 2018 day 100) ===
+rows removed: 1
+disposable manifest re-pinned for results/daily_diagnostics.csv
+$ Rscript reports/R/build_controlled_benchmark.R   # in guardB
+Error: all(a$years == n_years) is not TRUE
+Execution halted
+exit status: 1
+
+=== Case C: HEAD builder, one rice year missing for one plotted calendar day (rice, baseline, 2019 June 20) ===
+rows removed: 2
+disposable manifest re-pinned for results/daily_diagnostics.csv
+$ Rscript reports/R/build_controlled_benchmark.R   # in guardC
+Error: all(rice_sum$years == n_years) is not TRUE
+Execution halted
+exit status: 1

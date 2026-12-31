@@ -1,0 +1,21 @@
+$ git rev-parse HEAD
+dfa4bca04fc108a1735226c5aad242f0814046e3
+$ sha256sum reports/generated/controlled/* (before)
+2940d84185a6282ce4549ac5ad0403585ba1060a331e8d38f660bc0755e4743d  reports/generated/controlled/annual_growth.png
+8244344126c8015d64ff7bf64a986ee6d25b89ad65f516febbad8670f2e06b0b  reports/generated/controlled/baseline.md
+43e94b61081472466edba8e616663105decb1cff7291e693c4162bada86fed4b  reports/generated/controlled/effects.md
+4835c92f67dad4e9fde39706209bd119cfe1c94bd53952762df59b38f6c3fc57  reports/generated/controlled/rice_water.png
+83c4df7bc78ea81ed37889debb8ba11b043a8ac0bef25a12faf093a74ee47962  reports/generated/controlled/water.md
+$ Rscript reports/R/build_controlled_benchmark.R
+exit status: 0
+$ sha256sum reports/generated/controlled/* (after)
+2940d84185a6282ce4549ac5ad0403585ba1060a331e8d38f660bc0755e4743d  reports/generated/controlled/annual_growth.png
+8244344126c8015d64ff7bf64a986ee6d25b89ad65f516febbad8670f2e06b0b  reports/generated/controlled/baseline.md
+43e94b61081472466edba8e616663105decb1cff7291e693c4162bada86fed4b  reports/generated/controlled/effects.md
+d02f1dfa20f0bc8ec1eb3a333addfe1bf418ec54425130850cb1d5b72888c724  reports/generated/controlled/rice_water.png
+83c4df7bc78ea81ed37889debb8ba11b043a8ac0bef25a12faf093a74ee47962  reports/generated/controlled/water.md
+$ git status --porcelain (empty = every committed output byte identical)
+ M reports/generated/controlled/rice_water.png
+--- end of git status ---
+$ git diff --quiet 86ddeec HEAD -- examples/4_controlled_benchmark/test_pilot.py examples/4_controlled_benchmark/results/manifest.json
+exit status: 0 (0 = test_pilot.py and manifest.json unchanged from base)

@@ -1,0 +1,11 @@
+$ Rscript reports/R/build_controlled_benchmark.R   (git-archive copy of HEAD a9f6931, from repo root, as documented at reports/controlled_benchmark.qmd:355)
+Error: identical(digest::digest(file = file.path(base, record$file),  .... is not TRUE
+Execution halted
+exit=1
+
+Manifest records (examples/4_controlled_benchmark/results/manifest.json) whose sha256 differs from the file at HEAD:
+  records checked: 23  source_pr_revision: 70987abaecf787331b970e52ac0710b41f98384b
+  test_pilot.py: pinned 0b2eb7218f3eea75..., actual 0663d0709f68011c...
+
+Same command at 4cb4c13 (Drop leap day commit; builder identical to HEAD, test_pilot.py not yet changed):
+exit=0

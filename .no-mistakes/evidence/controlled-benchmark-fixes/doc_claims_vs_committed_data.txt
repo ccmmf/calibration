@@ -1,0 +1,64 @@
+# Item 1: 14-day omission (June 15-28) minima
+  run_diagnostics one_interruption site 413887: min_water_ratio_interruption=1.2788
+  run_diagnostics one_interruption site 535358: min_water_ratio_interruption=1.0485
+  rice_drydown_followup 413887 source_baseline: minimum_water_ratio=1.00225
+  rice_drydown_followup 413887 rapid_drain_baseline: minimum_water_ratio=0.93925
+  rice_drydown_followup 535358 source_baseline: minimum_water_ratio=0.8163333333333332
+  rice_drydown_followup 535358 rapid_drain_baseline: minimum_water_ratio=0.7678333333333334
+  daily site 413887 baseline: season-low 1.0084 on 2021-05-15; min inside Jun15-28 = 1.9683
+  daily site 413887 one_interruption: season-low 1.0084 on 2021-05-15; min inside Jun15-28 = 1.2969
+  daily site 535358 baseline: season-low 0.8212 on 2021-05-15; min inside Jun15-28 = 1.8175
+  daily site 535358 one_interruption: season-low 0.8212 on 2021-05-15; min inside Jun15-28 = 1.0603
+# Item 3: forced dry-down methane decreases
+  scenarios=16 dry-period decrease 94.45%..96.64%  seasonal decrease 8.39%..10.65%
+# Item 2: restart segmentation by scenario (summary) 
+  413887_prep8 field_reference_drydown: dry 06-19..06-28 days=2922 steps/day=8 rows=23376 pre-identical=True
+  413887_prep8 threshold_stress_drydown: dry 06-19..06-28 days=2922 steps/day=8 rows=23376 pre-identical=True
+  413887_prep8 reproductive_severe_field_drydown: dry 07-15..07-24 days=2922 steps/day=8 rows=23376 pre-identical=True
+  413887_prep8 reproductive_one_time_drain: dry 07-15..07-24 days=2922 steps/day=8 rows=23376 pre-identical=True
+  413887_prep16 field_reference_drydown: dry 06-19..06-28 days=2922 steps/day=8 rows=23376 pre-identical=True
+  413887_prep16 threshold_stress_drydown: dry 06-19..06-28 days=2922 steps/day=8 rows=23376 pre-identical=True
+  413887_prep16 reproductive_severe_field_drydown: dry 07-15..07-24 days=2922 steps/day=8 rows=23376 pre-identical=True
+  413887_prep16 reproductive_one_time_drain: dry 07-15..07-24 days=2922 steps/day=8 rows=23376 pre-identical=True
+  535358_prep8 field_reference_drydown: dry 06-19..06-28 days=2922 steps/day=8 rows=23376 pre-identical=True
+  535358_prep8 threshold_stress_drydown: dry 06-19..06-28 days=2922 steps/day=8 rows=23376 pre-identical=True
+  535358_prep8 reproductive_severe_field_drydown: dry 07-15..07-24 days=2922 steps/day=8 rows=23376 pre-identical=True
+  535358_prep8 reproductive_one_time_drain: dry 07-15..07-24 days=2922 steps/day=8 rows=23376 pre-identical=True
+  535358_prep16 field_reference_drydown: dry 06-19..06-28 days=2922 steps/day=8 rows=23376 pre-identical=True
+  535358_prep16 threshold_stress_drydown: dry 06-19..06-28 days=2922 steps/day=8 rows=23376 pre-identical=True
+  535358_prep16 reproductive_severe_field_drydown: dry 07-15..07-24 days=2922 steps/day=8 rows=23376 pre-identical=True
+  535358_prep16 reproductive_one_time_drain: dry 07-15..07-24 days=2922 steps/day=8 rows=23376 pre-identical=True
+# Item 4: provenance hashes
+  forced provenance script_sha256: ['f5912bb8bf27c16bacbfcb4b552ce0f7ca1285bd68a8ce34ff9410d91cf20c4f']  actual run_forced_rice_drydown.py: f5912bb8bf27c16bacbfcb4b552ce0f7ca1285bd68a8ce34ff9410d91cf20c4f
+  parameter-audit provenance script_sha256: ['f74a960d49fddc9e72d24c9bc12b7969a9c019b0f25f7566524e654ad4ce902b']
+  script blobs (.py/.R/.sh/.sge) across all git history hashed: 319; any match f74a960d...: False
+# Item 5: log_audit.csv
+  rows=36 clamp_warnings all 0: True  carbon all 0: True  warnings==2*nitrogen in every row: True  max nitrogen delta: 0.004162
+dry-period decrease min/max 94.4489 96.6361 ; seasonal min/max 8.3944 10.6458
+# Item 4: which repo scripts reference each follow-up output (write sites)
+  rice_drydown_followup -> examples/4_controlled_benchmark/rice_drydown_diagnostics.py 
+  methane_moisture_response -> examples/4_controlled_benchmark/rice_drydown_diagnostics.py 
+  rice_drydown_provenance -> <no script>
+  anaerobic_exponent_audit -> examples/4_controlled_benchmark/rice_drydown_diagnostics.py 
+  field_moisture_mapping -> examples/4_controlled_benchmark/rice_drydown_diagnostics.py 
+  site_soil_hydraulic_mapping -> examples/4_controlled_benchmark/rice_drydown_diagnostics.py 
+  field_site_soil_hydraulic_mapping -> examples/4_controlled_benchmark/rice_drydown_diagnostics.py 
+  field_severity_comparators -> examples/4_controlled_benchmark/rice_drydown_diagnostics.py 
+  forced_drydown_summary -> examples/4_controlled_benchmark/rice_drydown_diagnostics.py examples/4_controlled_benchmark/run_forced_rice_drydown.py 
+  forced_drydown_daily -> examples/4_controlled_benchmark/run_forced_rice_drydown.py 
+  forced_drydown_trajectory -> examples/4_controlled_benchmark/rice_drydown_diagnostics.py examples/4_controlled_benchmark/run_forced_rice_drydown.py 
+  forced_water_adjustments -> examples/4_controlled_benchmark/rice_drydown_diagnostics.py examples/4_controlled_benchmark/run_forced_rice_drydown.py 
+  forced_drydown_log_audit -> examples/4_controlled_benchmark/rice_drydown_diagnostics.py examples/4_controlled_benchmark/run_forced_rice_drydown.py 
+  methane_window_upper_bounds -> examples/4_controlled_benchmark/rice_drydown_diagnostics.py examples/4_controlled_benchmark/run_forced_rice_drydown.py 
+  natural_drydown_gap -> examples/4_controlled_benchmark/rice_drydown_diagnostics.py examples/4_controlled_benchmark/run_forced_rice_drydown.py 
+  forced_drydown_provenance -> examples/4_controlled_benchmark/rice_drydown_diagnostics.py examples/4_controlled_benchmark/run_forced_rice_drydown.py 
+# Item 2: segmentation constants in run_forced_rice_drydown.py
+25:DRYDOWN_START = "06-19"  # 35 days after planting
+26:DRYDOWN_END = "06-28"
+28:REPRODUCTIVE_DRYDOWN_START = "07-15"
+29:REPRODUCTIVE_DRYDOWN_END = "07-24"
+647:        drydown_start=DRYDOWN_START,
+# Markdown link targets in RICE_DRYDOWN_FOLLOWUP.md
+  results/run_diagnostics.csv exists
+  results/rice_drydown_followup.csv exists
+# rice_drydown_diagnostics.py write calls: 0

@@ -1,0 +1,6 @@
+Builder @4cb4c13 (builder identical to HEAD) regenerated outputs vs committed files at HEAD:
+  baseline.md: byte-identical to committed
+  effects.md: byte-identical to committed
+  water.md: byte-identical to committed
+  rice_water.png: differs from committed (161390 vs 161928 bytes)
+  annual_growth.png: byte-identical to committed

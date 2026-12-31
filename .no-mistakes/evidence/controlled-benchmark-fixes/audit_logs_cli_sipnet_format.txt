@@ -1,0 +1,12 @@
+$ python3 examples/4_controlled_benchmark/audit_logs.py <synthetic workspace>
+--- baseline/run.log
+[WARNING] Nitrogen balance check failed (delta=-0.002000, Y: 2016 D: 100 T: 0.00)
+[WARNING] preTot 12.5000000 postTot 12.4980000 input 0.0000000 output 0.0000000 clamped 0.0000000 delta -0.0020000
+[WARNING] Non-negative stock constraint applied for soilC (value -0.00123 set to zero) year 2016 day 100 time 12.000
+[WARNING] Non-negative stock constraint applied for litterC (value -0.00000 set to zero) year 2016 day 101 time 12.000
+exit=0
+--- summary/log_audit.csv
+site_id,prep_years,variant,warnings,carbon_balance_warnings,max_carbon_delta,nitrogen_balance_warnings,max_nitrogen_delta,clamp_warnings,max_reported_clamp
+14,8,preparation,4,0,0,2,0.004162,0,0
+14,8,baseline,4,0,0,1,0.002,2,0.00123
+14,8,carbon_case,1,1,0.0005,0,0,0,0

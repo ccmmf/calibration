@@ -1,0 +1,42 @@
+=== Mutant leap-blind calendar (calendar() converts dates with a common year 2017): in prepare_pilot.py replace [rows.append((doy(year, date), len(rows), typ, list(vals)))] -> [rows.append((doy(2017, date), len(rows), typ, list(vals)))] ===
+--- python3 -m unittest test_pilot_checks -> exit 1
+FAIL: test_order_and_leap_dates (test_pilot_checks.TestCalendarChronology.test_order_and_leap_dates)
+AssertionError: 0 != 1 : ('annual', 'baseline', 2016, ('04-15', 'till'))
+Ran 2 tests in 0.004s
+FAILED (failures=1)
+--- python3 -m unittest test_pilot -> exit 0
+Ran 5 tests in 0.043s
+OK
+
+=== Mutant unsorted calendar (calendar() drops sorted()): in prepare_pilot.py replace [for day, _, typ, vals in sorted(rows)]] -> [for day, _, typ, vals in rows]] ===
+--- python3 -m unittest test_pilot_checks -> exit 1
+FAIL: test_order_and_leap_dates (test_pilot_checks.TestCalendarChronology.test_order_and_leap_dates)
+AssertionError: Lists differ: [26, 0, 1, 2, 3, 28] != [0, 1, 2, 3, 26, 28]
+Ran 2 tests in 0.006s
+FAILED (failures=1)
+--- python3 -m unittest test_pilot -> exit 1
+FAIL: test_order_and_leap_dates (test_pilot.TestCalendar.test_order_and_leap_dates)
+AssertionError: Lists differ: [106, 122, 274, 275, 122, 167, 122, 129, 136, 143, 1[73 chars] 255] != [106, 122, 122, 122, 129, 136, 143, 150, 157, 164, 1[73 chars] 275]
+Ran 5 tests in 0.019s
+FAILED (failures=1)
+
+=== Mutant clamp regex that misses SIPNET's clamp line: in audit_logs.py replace [Non-negative stock constraint applied.*?value] -> [Non-negative constraint applied.*?value] ===
+--- python3 -m unittest test_pilot_checks -> exit 1
+FAIL: test_counts_sipnet_warning_lines (test_pilot_checks.TestLogAudit.test_counts_sipnet_warning_lines)
+AssertionError: Lists differ: ['3', '1', '0'] != ['3', '1', '1']
+Ran 2 tests in 0.038s
+FAILED (failures=1)
+--- python3 -m unittest test_pilot -> exit 0
+Ran 5 tests in 0.042s
+OK
+
+=== Mutant clamp magnitude without abs(): in audit_logs.py replace [clamps=[abs(float(x))] -> [clamps=[(float(x))] ===
+--- python3 -m unittest test_pilot_checks -> exit 1
+FAIL: test_counts_sipnet_warning_lines (test_pilot_checks.TestLogAudit.test_counts_sipnet_warning_lines)
+AssertionError: -0.00123 != 0.00123 within 7 places (0.00246 difference)
+Ran 2 tests in 0.037s
+FAILED (failures=1)
+--- python3 -m unittest test_pilot -> exit 0
+Ran 5 tests in 0.042s
+OK
+

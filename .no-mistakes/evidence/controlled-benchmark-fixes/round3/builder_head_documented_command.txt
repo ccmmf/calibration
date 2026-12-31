@@ -1,0 +1,4 @@
+$ Rscript reports/R/build_controlled_benchmark.R  (git-archive copy of a9f6931, run from repo root, as documented in reports/controlled_benchmark.qmd)
+Error: identical(digest::digest(file = file.path(base, record$file),  .... is not TRUE
+Execution halted
+exit=1

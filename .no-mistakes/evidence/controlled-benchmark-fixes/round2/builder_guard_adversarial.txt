@@ -1,0 +1,10 @@
+(a) fixed builder with the line `daily <- daily[daily$month_day != "02-29", ]` deleted (guard kept):
+Error: all(a$years == n_years) is not TRUE
+Execution halted
+exit=1
+
+(b) fixed builder, one 2019 row (site 14, annual, cover, prep 8, day 152) removed from daily_diagnostics.csv; manifest re-pinned for that CSV in this disposable copy only:
+rows dropped: 1
+Error: all(a$years == n_years) is not TRUE
+Execution halted
+exit=1

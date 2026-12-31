@@ -1,0 +1,12 @@
+(a) HEAD builder with the line `daily <- daily[daily$month_day != "02-29", ]` deleted (n_years guard kept), disposable copy:
+Error: all(a$years == n_years) is not TRUE
+Execution halted
+exit=1
+
+(b) HEAD builder unchanged; one 2019 row (site 14, annual, cover, prep 8, day 152) removed from daily_diagnostics.csv; manifest re-pinned for that CSV in this disposable copy only:
+rows dropped: 1
+Error: all(a$years == n_years) is not TRUE
+Execution halted
+exit=1
+
+(control) same copy without either mutation (HEAD tree, test_pilot.py re-pinned): exit=0, see builder_regen_compare.txt

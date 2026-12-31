@@ -1,0 +1,50 @@
+# Item 1: omission minima (RICE_DRYDOWN_FOLLOWUP.md Evidence)
+PASS - 413887 14-day omission minimum equals continuous-irrigation baseline :: baseline=1.00225 omission=1.00225
+PASS - 535358 14-day omission minimum equals continuous-irrigation baseline :: baseline=0.8163333333333332 omission=0.8163333333333332
+PASS - 413887 window minimum (run_diagnostics one_interruption) rounds to 1.279 :: values=[1.27875, 1.27875]
+PASS - 535358 window minimum (run_diagnostics one_interruption) rounds to 1.048 :: values=[1.0485, 1.0485]
+PASS - water.md lists 1.279 and 1.048 for one_interruption :: generated table
+      info: 413887 archived daily_diagnostics whole-year argmin 2021-05-09 (0.57922) is pre-season (before the May 15 planting); in-season argmin 2021-05-15 (1.00843)
+PASS - 413887 archived daily diagnostics: in-season (May 15-Sep 10) baseline low is at the May 15, 2021 season start :: (datetime.date(2021, 5, 15), 1.0084270833333333)
+PASS - 413887 forced_drydown_daily baseline minimum equals candidate minimum and falls on 2021-05-15 :: min=1.0022499999999999 on 2021-05-15
+      info: 413887 one_interruption daily mean-ratio minimum within Jun 15-28 = 1.2969
+      info: 535358 archived daily_diagnostics whole-year argmin 2021-05-09 (0.42072) is pre-season (before the May 15 planting); in-season argmin 2021-05-15 (0.82117)
+PASS - 535358 archived daily diagnostics: in-season (May 15-Sep 10) baseline low is at the May 15, 2021 season start :: (datetime.date(2021, 5, 15), 0.8211666666666667)
+PASS - 535358 forced_drydown_daily baseline minimum equals candidate minimum and falls on 2021-05-15 :: min=0.8163333333333332 on 2021-05-15
+      info: 535358 one_interruption daily mean-ratio minimum within Jun 15-28 = 1.0603
+PASS - note quotes window minima 1.279 and 1.048 and explains 1.002/0.816 :: text present in note
+
+# Item 3: methane percentages (acceptance table)
+PASS - dry-period decrease range = 94.4%-96.6% :: 94.449%..96.636% over 16 rows
+PASS - seasonal decrease range = 8.4%-10.6% :: 8.394%..10.646%
+PASS - acceptance table states 94.4%–96.6% and 8.4%–10.6% :: table row text
+
+# Item 2: restart segmentation (forced runs)
+      info: field_reference_drydown external adjustment month-days 06-19..06-29
+      info: reproductive_one_time_drain external adjustment month-days 07-15..07-25
+      info: reproductive_severe_field_drydown external adjustment month-days 07-15..07-25
+      info: threshold_stress_drydown external adjustment month-days 06-19..06-29
+      info: baseline daily restart segments in 2016 = ('06-19', '06-28', 10)
+      info: field_reference_drydown daily restart segments in 2016 = ('06-19', '06-28', 10)
+      info: threshold_stress_drydown daily restart segments in 2016 = ('06-19', '06-28', 10)
+      info: reproductive_severe_field_drydown daily restart segments in 2016 = ('07-15', '07-24', 10)
+      info: reproductive_one_time_drain daily restart segments in 2016 = ('07-15', '07-24', 10)
+PASS - baseline restarts daily over June 19-28 :: ('06-19', '06-28', 10)
+PASS - two June treatments share the baseline segmentation; two July treatments restart July 15-24 :: june=['field_reference_drydown', 'threshold_stress_drydown'] july=['reproductive_severe_field_drydown', 'reproductive_one_time_drain']
+PASS - forced summary: all 5-run support is 2922 days x 8 steps = 23376 rows, identical :: 16 rows
+
+# Item 4: generator provenance
+PASS - run_forced_rice_drydown.py sha256 matches forced provenance script_sha256 :: f5912bb8bf27c16b
+      info: parameter-audit provenance script_sha256 = ['f74a960d49fddc9e72d24c9bc12b7969a9c019b0f25f7566524e654ad4ce902b']
+PASS - f74a960d... matches no script blob in repository history :: 408 script blobs hashed across all refs; matches=[]
+PASS - parameter-audit provenance JSON untouched vs base :: git diff --quiet
+PASS - no committed results CSV/JSON edited by the change :: changed results files=[]
+
+# Item 5: clamp sentence (controlled_benchmark.qmd)
+PASS - log_audit.csv has 36 rows, clamp_warnings 0 in all :: rows=36
+PASS - carbon_balance_warnings 0 in all rows :: 
+PASS - [WARNING] count is exactly 2x nitrogen-balance count in every log :: examples=[('16', '8'), ('16', '8'), ('16', '8')]
+PASS - max nitrogen residual 0.004162 :: 
+PASS - qmd no longer claims clamps round to zero; says no clamp logged :: 
+
+OVERALL: PASS

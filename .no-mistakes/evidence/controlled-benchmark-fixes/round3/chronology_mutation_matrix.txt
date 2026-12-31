@@ -1,0 +1,29 @@
+Mutations of prepare_pilot.calendar() in disposable copies: leap = events placed with doy(2017, date) (ignores leap years; module doy() unchanged); nosort = rows returned unsorted.
+test_pilot_old = test_pilot.py at base 86ddeec; test_pilot = test_pilot.py at HEAD a9f6931. Bytecode caching disabled.
+=== calendar=orig  test=test_pilot_old.TestCalendar.test_order_and_leap_dates
+Ran 1 test in 0.028s
+OK
+exit=0
+=== calendar=orig  test=test_pilot.TestCalendar.test_order_and_leap_dates
+Ran 1 test in 0.038s
+OK
+exit=0
+=== calendar=leap  test=test_pilot_old.TestCalendar.test_order_and_leap_dates
+Ran 1 test in 0.027s
+OK
+exit=0
+=== calendar=leap  test=test_pilot.TestCalendar.test_order_and_leap_dates
+AssertionError: 0 != 1 : ('annual', 'baseline', 2016, ('04-15', 'till'))
+Ran 1 test in 0.002s
+FAILED (failures=1)
+exit=1
+=== calendar=nosort  test=test_pilot_old.TestCalendar.test_order_and_leap_dates
+AssertionError: Lists differ: [106, 122, 274, 275, 122, 167, 122, 129, 136, 143, 1[73 chars] 255] != [106, 122, 122, 122, 129, 136, 143, 150, 157, 164, 1[73 chars] 275]
+Ran 1 test in 0.002s
+FAILED (failures=1)
+exit=1
+=== calendar=nosort  test=test_pilot.TestCalendar.test_order_and_leap_dates
+AssertionError: Lists differ: [26, 0, 1, 2, 3, 28] != [0, 1, 2, 3, 26, 28]
+Ran 1 test in 0.004s
+FAILED (failures=1)
+exit=1

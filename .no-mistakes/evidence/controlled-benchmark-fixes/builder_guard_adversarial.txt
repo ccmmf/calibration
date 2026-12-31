@@ -1,0 +1,9 @@
+(a) fixed builder with the Feb-29 drop line removed (guard retained):
+Error: all(a$years == n_years) is not TRUE
+Execution halted
+exit=1
+
+(b) fixed builder, daily_diagnostics.csv missing 2019 day 152 for site 14 annual cover (manifest re-pinned in the disposable copy):
+Error: all(a$years == n_years) is not TRUE
+Execution halted
+exit=1

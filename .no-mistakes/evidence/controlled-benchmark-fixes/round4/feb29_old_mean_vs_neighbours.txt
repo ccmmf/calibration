@@ -1,0 +1,17 @@
+Mean cover-variant leaf C (g C/m2) per calendar day, annual system, 8 prep years, committed daily_diagnostics.csv
+(base builder averaged each calendar day over whatever years had it; Feb 29 exists only in 2016 and 2020)
+ site_id month_day  leaf years
+      14     02-26 0.155     8
+      14     02-27 0.155     8
+      14     02-28 0.155     8
+      14     02-29 0.085     2
+      14     03-01 0.155     8
+      14     03-02 0.155     8
+      14     03-03 0.158     8
+   54800     02-26 0.180     8
+   54800     02-27 0.180     8
+   54800     02-28 0.181     8
+   54800     02-29 0.100     2
+   54800     03-01 0.182     8
+   54800     03-02 0.184     8
+   54800     03-03 0.185     8

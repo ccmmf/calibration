@@ -1,0 +1,15 @@
+--- synthetic SIPNET v2.2.0-format logs ---
+## preparation/run.log
+[WARNING] Nitrogen balance check failed (delta=-0.004162, Y: 2016 D: 275 T: 0.00)
+[WARNING] preTot 12.5000000 postTot 12.4958380 input 0.0000000 output 0.0000000 clamped 0.0000000 delta -0.0041620
+## baseline/run.log
+[WARNING] Nitrogen balance check failed (delta=-0.004162, Y: 2016 D: 275 T: 0.00)
+[WARNING] preTot 12.5000000 postTot 12.4958380 input 0.0000000 output 0.0000000 clamped 0.0000000 delta -0.0041620
+[WARNING] Non-negative stock constraint applied for soilC (value -0.00123 set to zero) year 2016 day 100 time 12.000
+
+$ python3 {run-worktree}/examples/4_controlled_benchmark/audit_logs.py <workspace>
+exit=0
+--- summary/log_audit.csv (log_sha256 column omitted) ---
+site_id,prep_years,variant,warnings,carbon_balance_warnings,max_carbon_delta,nitrogen_balance_warnings,max_nitrogen_delta,clamp_warnings,max_reported_clamp
+14,8,preparation,2,0,0,1,0.004162,0,0
+14,8,baseline,3,0,0,1,0.004162,1,0.00123

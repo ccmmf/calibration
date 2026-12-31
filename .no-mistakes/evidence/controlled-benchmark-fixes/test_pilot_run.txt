@@ -1,0 +1,11 @@
+test_cover_keeps_cash_management (test_pilot.TestCalendar.test_cover_keeps_cash_management) ... ok
+test_irrigation_is_only_rice_change (test_pilot.TestCalendar.test_irrigation_is_only_rice_change) ... ok
+test_no_change_control (test_pilot.TestCalendar.test_no_change_control) ... ok
+test_order_and_leap_dates (test_pilot.TestCalendar.test_order_and_leap_dates) ... ok
+test_planting_has_required_live_pools (test_pilot.TestCalendar.test_planting_has_required_live_pools) ... ok
+test_counts_sipnet_warning_lines (test_pilot.TestLogAudit.test_counts_sipnet_warning_lines) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.060s
+
+OK

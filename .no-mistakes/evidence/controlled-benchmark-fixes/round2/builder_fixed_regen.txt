@@ -1,0 +1,8 @@
+$ git rev-parse 4cb4c13 tree; builder identical to HEAD
+$ Rscript reports/R/build_controlled_benchmark.R  (git-archive copy of 4cb4c13, manifest matches)
+exit=0
+  baseline.md: byte-identical to committed HEAD
+  effects.md: byte-identical to committed HEAD
+  water.md: byte-identical to committed HEAD
+  rice_water.png: differs from committed HEAD (161390 vs 161928 bytes)
+  annual_growth.png: byte-identical to committed HEAD

@@ -1,0 +1,51 @@
+Claim checks at HEAD a9f6931, computed read-only from committed CSV/JSON outputs (git-archive copy)
+
+Item 1: 14-day omission June 15-28 (note now cites 1.279 / 1.048; 1.002 / 0.816 identical in baseline, May 15 2021)
+  run_diagnostics one_interruption site 413887 prep 8: min water ratio during interruption = 1.279
+  run_diagnostics one_interruption site 413887 prep 16: min water ratio during interruption = 1.279
+  run_diagnostics one_interruption site 535358 prep 8: min water ratio during interruption = 1.048
+  run_diagnostics one_interruption site 535358 prep 16: min water ratio during interruption = 1.048
+  rice_drydown_followup site 413887: candidates/min water ratio = {'source_baseline': 1.002, 'source_14_day': 1.002, 'rapid_drain_baseline': 0.939, 'rapid_drain_14_day': 0.756, 'rapid_drain_42_day': 0.435, 'rapid_drain_70_day': 0.233, 'rapid_drain_full_season': 0.091}
+  rice_drydown_followup site 535358: candidates/min water ratio = {'source_baseline': 0.816, 'source_14_day': 0.816, 'rapid_drain_baseline': 0.768, 'rapid_drain_14_day': 0.61, 'rapid_drain_42_day': 0.262, 'rapid_drain_70_day': 0.028, 'rapid_drain_full_season': 0.0}
+  daily_diagnostics rice baseline site 413887: lowest water_ratio within May 15-Sep 10 = 1.008 on 2021-05-15
+  daily_diagnostics rice baseline site 535358: lowest water_ratio within May 15-Sep 10 = 0.821 on 2021-05-15
+
+Item 3: forced dry-down methane decreases (forced_drydown_summary.csv) [note: 94.4%-96.6% dry period; 8.4%-10.6% seasonal]
+  16 rows: dry-period decrease 94.4%-96.6%; seasonal decrease 8.4%-10.6%
+
+Item 2: restart segmentation (forced_drydown_summary.csv)
+  field_reference_drydown: dry-down 06-19..06-28
+  reproductive_one_time_drain: dry-down 07-15..07-24
+  reproductive_severe_field_drydown: dry-down 07-15..07-24
+  threshold_stress_drydown: dry-down 06-19..06-28
+  all time_support_identical=True, initial_pre_treatment_rows_identical=True, days={'2922'}, rows={'23376'}
+
+Item 4: provenance hashes
+  anaerobic_exponent_audit_provenance script_sha256 f74a960d49fddc9e... matches any of 319 script blobs (.py/.R/.sh/.sge) reachable in history: False   [note: matches none]
+  forced_drydown_provenance script_sha256 == sha256(run_forced_rice_drydown.py at HEAD): True   [note: matches]
+
+Item 5: log audit (reports/controlled_benchmark.qmd: no carbon-balance warnings, no clamps, [WARNING] = 2 x nitrogen, max 0.004162)
+  log_audit.csv rows=36; clamp_warnings!=0: 0; carbon_balance_warnings!=0: 0
+  rows with warnings == 2*nitrogen_balance_warnings: 36/36; max_nitrogen_delta=0.004162
+
+Generated outputs changed by this branch (git diff --stat 86ddeec..a9f6931): only annual_growth.png; no CSV/JSON edited
+ .../RICE_DRYDOWN_FOLLOWUP.md                       |  39 +++++++++++----
+ examples/4_controlled_benchmark/test_pilot.py      |  54 +++++++++++++++++++--
+ reports/R/build_controlled_benchmark.R             |  10 +++-
+ reports/controlled_benchmark.qmd                   |   7 ++-
+ reports/generated/controlled/annual_growth.png     | Bin 94277 -> 93073 bytes
+ 5 files changed, 94 insertions(+), 16 deletions(-)
+
+Item 2 supporting source lines (run_forced_rice_drydown.py at HEAD; the generator of forced_drydown_summary.csv):
+25:DRYDOWN_START = "06-19"  # 35 days after planting
+26:DRYDOWN_END = "06-28"
+28:REPRODUCTIVE_DRYDOWN_START = "07-15"
+29:REPRODUCTIVE_DRYDOWN_END = "07-24"
+308:def summarize(rows, params, drydown_start=None, drydown_end=None):
+502:def run_segmented_scenario(
+637:    baseline_rows, baseline_adjustments = run_segmented_scenario(
+647:        drydown_start=DRYDOWN_START,
+648:        drydown_end=DRYDOWN_END,
+673:        treatment_rows, scenario_adjustments = run_segmented_scenario(
+683:            drydown_start=drydown_start,
+684:            drydown_end=drydown_end,

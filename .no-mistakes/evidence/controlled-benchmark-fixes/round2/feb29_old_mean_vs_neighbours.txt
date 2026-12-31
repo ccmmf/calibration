@@ -1,0 +1,6 @@
+Mean leaf C (g C/m2) per calendar day, annual system, 8 prep years (committed daily_diagnostics.csv)
+site variant   02-27   02-28   02-29   03-01   03-02   years-on-02-29
+  14 baseline   0.000   0.000   0.000   0.000   0.000   2016,2020
+  14 cover      0.155   0.155   0.085   0.155   0.155   2016,2020
+54800 baseline   0.000   0.000   0.000   0.000   0.000   2016,2020
+54800 cover      0.180   0.181   0.100   0.182   0.184   2016,2020

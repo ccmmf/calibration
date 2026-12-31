@@ -1,0 +1,22 @@
+columns: ['site_id', 'system', 'prep_years', 'variant', 'year', 'day', 'soil_C_Mg_ha', 'litter_C_Mg_ha', 'water_ratio', 'leaf_C_g_m2', 'fine_root_C_g_m2', 'gpp_g_C_m2', 'ch4_kg_C_ha']
+Base-builder grouping (Feb 29 kept): mean daily max leaf C across years per calendar day
+('14', 'baseline', '02-27') n_years=8 years=[2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023] mean=0.000
+('14', 'baseline', '02-28') n_years=8 years=[2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023] mean=0.000
+('14', 'baseline', '02-29') n_years=2 years=[2016, 2020] mean=0.000
+('14', 'baseline', '03-01') n_years=8 years=[2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023] mean=0.000
+('14', 'baseline', '03-02') n_years=8 years=[2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023] mean=0.000
+('14', 'cover', '02-27') n_years=8 years=[2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023] mean=0.155
+('14', 'cover', '02-28') n_years=8 years=[2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023] mean=0.155
+('14', 'cover', '02-29') n_years=2 years=[2016, 2020] mean=0.085
+('14', 'cover', '03-01') n_years=8 years=[2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023] mean=0.155
+('14', 'cover', '03-02') n_years=8 years=[2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023] mean=0.155
+('54800', 'baseline', '02-27') n_years=8 years=[2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023] mean=0.000
+('54800', 'baseline', '02-28') n_years=8 years=[2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023] mean=0.000
+('54800', 'baseline', '02-29') n_years=2 years=[2016, 2020] mean=0.000
+('54800', 'baseline', '03-01') n_years=8 years=[2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023] mean=0.000
+('54800', 'baseline', '03-02') n_years=8 years=[2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023] mean=0.000
+('54800', 'cover', '02-27') n_years=8 years=[2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023] mean=0.180
+('54800', 'cover', '02-28') n_years=8 years=[2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023] mean=0.181
+('54800', 'cover', '02-29') n_years=2 years=[2016, 2020] mean=0.100
+('54800', 'cover', '03-01') n_years=8 years=[2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023] mean=0.182
+('54800', 'cover', '03-02') n_years=8 years=[2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023] mean=0.184

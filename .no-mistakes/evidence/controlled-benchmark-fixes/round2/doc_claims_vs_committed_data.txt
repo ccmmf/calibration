@@ -1,0 +1,20 @@
+Claim checks at HEAD a9f6931, computed from committed CSVs/JSON (read-only)
+
+Item 1: 14-day omission June 15-28 (= first interruption in pilot_spec.json rice "interruptions")
+  run_diagnostics one_interruption site 413887: min water ratio in window = 1.279   [note: 1.279 / 1.048]
+  run_diagnostics one_interruption site 535358: min water ratio in window = 1.048   [note: 1.279 / 1.048]
+  rice_drydown_followup site 413887: source_14_day min=1.002, continuous-irrigation source_baseline min=1.002  identical=True   [note: 1.002 / 0.816 identical in baseline]
+  rice_drydown_followup site 535358: source_14_day min=0.816, continuous-irrigation source_baseline min=0.816  identical=True   [note: 1.002 / 0.816 identical in baseline]
+  daily_diagnostics baseline site 413887: lowest water_ratio within May 15-Sep 10 seasons on 2021-05-15 (1.008)   [note: May 15, 2021 season start]
+  daily_diagnostics baseline site 535358: lowest water_ratio within May 15-Sep 10 seasons on 2021-05-15 (0.821)   [note: May 15, 2021 season start]
+
+Item 3: forced dry-down methane decreases
+  16 rows: dry-period 94.4%-96.6%; seasonal 8.4%-10.6%   [note: 94.4%-96.6%; 8.4%-10.6%]
+
+Item 4: provenance hashes
+  parameter-audit script_sha256 f74a960d49fddc9e... matches any of 319 script blobs in history: False   [note: matches none]
+  forced_drydown_provenance script_sha256 == sha256(run_forced_rice_drydown.py): True   [note: matches]
+
+Item 5: log audit (controlled_benchmark.qmd paragraph)
+  log_audit.csv rows=36; clamp_warnings!=0: 0; carbon_balance_warnings!=0: 0
+  rows with warnings == 2*nitrogen_balance_warnings: 36/36; max_nitrogen_delta=0.004162
