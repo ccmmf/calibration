@@ -1,0 +1,643 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="" xml:lang="">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>RICE_DRYDOWN_FOLLOWUP.md (HEAD 6b7e624)</title>
+  <style>
+    html {
+      color: #1a1a1a;
+      background-color: #fdfdfd;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    @media print {
+      html {
+        background-color: white;
+      }
+      body {
+        background-color: transparent;
+        color: black;
+        font-size: 12pt;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a {
+      color: #1a1a1a;
+    }
+    a:visited {
+      color: #1a1a1a;
+    }
+    img {
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid #e6e6e6;
+      color: #606060;
+    }
+    code {
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      background-color: #1a1a1a;
+      border: none;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid #1a1a1a;
+      border-bottom: 1px solid #1a1a1a;
+    }
+    th {
+      border-top: 1px solid #1a1a1a;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+  </style>
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">RICE_DRYDOWN_FOLLOWUP.md (HEAD 6b7e624)</h1>
+</header>
+<h1 id="rice-dry-down-and-methane-follow-up">Rice dry-down and methane
+follow-up</h1>
+<h2 id="decision">Decision</h2>
+<p>Do not lengthen the archived irrigation-omission calendar. That would
+create a 42- to 70-day drought sensitivity, not a California mid-season
+drain. Retain that run as evidence that omission alone does not realize
+the intended hydrologic treatment. The new experiment separates a
+California field-reference trajectory, a California-timed
+threshold-crossing stress test, a calendar-matched reproductive-stage
+severe-field trajectory, and a one-time drain followed by SIPNET's own
+water balance. The prescribed trajectories are suitable
+methane-formulation diagnostics. The one-time-drain result directly
+tests the available hydrologic mechanism, but none is a validated field
+simulation.</p>
+<p>This change cannot be implemented faithfully in the calibration
+repository alone. SIPNET v2.2.0 has irrigation inputs and a global
+drainage parameter, but no event that drains a field. The PEcAn SIPNET
+event writer likewise translates irrigation only as a positive water
+addition. A model-supported drain event is therefore the next
+implementation check. Until that exists, a forced water-state experiment
+can test the methane equation but must remain labeled as a formulation
+diagnostic rather than a field treatment. A model-supported drain event
+remains the preferred implementation.</p>
+<h2 id="acceptance-status">Acceptance status</h2>
+<table>
+<thead>
+<tr class="header">
+<th>Criterion</th>
+<th>Status</th>
+<th>Evidence</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>California timing and duration</td>
+<td>Met</td>
+<td>One June 19–28 interruption, followed by June 29 reflood</td>
+</tr>
+<tr class="even">
+<td>Reproductive severe-field timing and duration</td>
+<td>Met</td>
+<td>The July 15–24 model interval starts 61 days after planting and
+lasts 10 days; observed first cycles started 57–66 days after sowing and
+lasted 7–13 days before reflooding</td>
+</tr>
+<tr class="odd">
+<td>Realized water trajectory below <code>fAnoxia</code></td>
+<td>Met only when prescribed</td>
+<td>June ratios reach 0.238 and 0.232 and reproductive-stage ratios
+reach 0.240 and 0.231 for two days per year</td>
+</tr>
+<tr class="even">
+<td>One-time drain followed by model-evolved drying</td>
+<td>Does not meet threshold</td>
+<td>Removing water above <code>soilWHC</code> once yields minima of
+0.838 and 0.698, with no threshold crossings</td>
+</tr>
+<tr class="odd">
+<td>Endpoint above permanent wilting</td>
+<td>Supported, not validated</td>
+<td>SSURGO available-water mapping places stress minima at VWC
+0.287–0.286 and 0.181–0.182, above mapped 15-bar values</td>
+</tr>
+<tr class="even">
+<td>Field precedent below <code>fAnoxia</code></td>
+<td>Met for severe stress</td>
+<td>A USDA Arkansas field treatment reached 15% VWC, equivalent to an
+available-water ratio of 0.117</td>
+</tr>
+<tr class="odd">
+<td>Combined field timing and below-threshold endpoint</td>
+<td>Demonstrated as a prescribed trajectory, not as model hydrology</td>
+<td>Timing and severity both match field bounds, but SIPNET does not
+produce that trajectory after a one-time drain</td>
+</tr>
+<tr class="even">
+<td>Model-supported drainage process</td>
+<td>Not met</td>
+<td>Water is removed through explicit restart-state edits because SIPNET
+has no drain event</td>
+</tr>
+<tr class="odd">
+<td>Methane response</td>
+<td>Met as a deterministic diagnostic</td>
+<td>Dry-period methane falls 94.4%–96.6%; seasonal methane falls
+8.4%–10.6%, including the model-evolved one-time-drain path</td>
+</tr>
+</tbody>
+</table>
+<h2 id="evidence">Evidence</h2>
+<p>The archived pilot omits 1 cm/day irrigation for 14 days, June 15–28.
+With the source <code>waterDrainFrac</code> of 0.05355/day, the minimum
+soil-water ratios inside that window are 1.279 and 1.048 at locations
+413887 and 535358, respectively (<a
+href="results/run_diagnostics.csv">run diagnostics</a>). The lower
+minima of 1.002 and 0.816 in the <a
+href="results/rice_drydown_followup.csv">candidate results</a> are
+identical in the continuous-irrigation baseline; the daily diagnostics
+place that low at the May 15, 2021 season start, outside the omission,
+so it does not measure the omission. Neither location reaches the
+source-run <code>fAnoxia</code> value of 0.286 in any of the eight
+forcing years. Seasonal methane ratios are 0.999995 and 0.999935. The
+original result is therefore a failure to realize sustained drainage,
+not evidence that SIPNET methane is insensitive to soil water.</p>
+<p>A local sensitivity run set <code>waterDrainFrac</code> to 1, so all
+water above holding capacity could drain each day. This is a diagnostic
+proxy, not an event-specific management representation. With the same
+14-day omission, the season minimum water ratios are 0.756 and 0.610,
+still above <code>fAnoxia</code>. Unlike the source-run minima above,
+these sit below the season minima of the matching rapid-drain
+continuous-irrigation baselines, 0.939 and 0.768. Each pair shares
+restart, configuration, climate, crop operations, and parameters and
+differs only in the omitted irrigation, so the lower minima can be
+attributed to the omission. Seasonal methane ratios fall to 0.865 and
+0.833 relative to those baselines. The methane formulation responds
+before the water state reaches <code>fAnoxia</code>.</p>
+<p>Longer fixed omissions do not repair the experiment. A 42-day
+sensitivity reaches <code>fAnoxia</code> in zero of eight years at
+location 413887 and two of eight years at location 535358. A 70-day
+sensitivity reaches it in four and seven years, respectively. Only the
+full-season no-irrigation bound reaches it in all years. Under that
+bound, the first crossing occurs 30 to 80 days after May 15. These
+durations do not represent the intended field practice.</p>
+<p>The one-timestep response test independently verifies the methane
+calculation for the archived source-run parameters. With
+<code>fAnoxia = 0.28624</code> and
+<code>anaerobicTransExp = 99.98298</code>, the implemented moisture
+multiplier is 1 at saturation, 0.244 at a water ratio of 0.99, and
+0.000702 at 0.95. The pinned SIPNET run reproduces the 0.99 response
+within its printed output precision and prints zero by 0.95. At or below
+<code>fAnoxia</code>, the multiplier is exactly zero. This separates
+methane-formulation response from the hydrologic failure in the archived
+pilot.</p>
+<h2 id="field-timed-drainage-and-state-forcing-experiment">Field-timed
+drainage and state-forcing experiment</h2>
+<p>The bounded follow-up starts one dry-down on June 19, 35 days after
+the May 15 planting date, and refloods on June 29, 45 days after
+planting. This matches the California timing window. A
+reproductive-stage path starts July 15, reaches its endpoint July 24 at
+70 days after planting, and refloods July 25. This timing is directly
+bracketed by the Arkansas field protocol: first cycles began 57–66 days
+after May 9 sowing and lasted 7–13 days before reflooding. During each
+prescribed ten-day dry-down, the script changes only
+<code>envi.soilWater</code> in daily restart checkpoints and omits
+scheduled irrigation. A fourth treatment removes only ponded excess at
+the July start, then lets SIPNET evaporation and transpiration determine
+the trajectory until the same reflood date. All paths reflood to holding
+capacity plus 5 cm.</p>
+<p>The primary field-reference path declines from a ratio of 1.0 to a
+target of 0.595, the upper end of the 0.48–0.596 dry/flood VWC ratio
+reported for the severe California AWD25 treatment. A stronger
+soil-based comparison uses the published field coordinates and mapped
+available water: the observed 24%–28% VWC corresponds to 0.469–0.719 of
+available water. Subsequent model losses produce realized daily minima
+of 0.528 at location 413887 and 0.477 at location 535358, both within
+that observed field range under the survey mapping. Neither location
+crosses <code>fAnoxia</code>. The separate severe-stress diagnostic
+continues to 0.25 and realizes minima of 0.238 and 0.232. It crosses
+<code>fAnoxia</code> on exactly two days in every year. The
+reproductive-stage severe-field path uses the same target schedule and
+realizes minima of 0.240 and 0.231, also crossing <code>fAnoxia</code>
+on exactly two days in every year. These endpoints remain above mapped
+15-bar water content at both modeled sites. They are drier than the
+Carrijo observations and are treated as severe-stress diagnostics, not
+safe AWD.</p>
+<p>The one-time-drain comparator does not reproduce the field severity.
+After water above <code>soilWHC</code> is removed once, ten
+irrigation-free days reach minimum ratios of only 0.838 and 0.698.
+Neither site crosses <code>fAnoxia</code>. This is stronger evidence
+than the earlier omission-only run: even explicit initial removal of
+ponded excess leaves SIPNET's modeled evaporation and transpiration too
+small to produce the observed severe dry-down with these crop states and
+parameters. Reaching the 0.25 target from <code>soilWHC</code> requires
+9 cm of net storage loss, or 0.9 cm/day. The maximum realized losses are
+only 1.94 and 3.63 cm, equivalent to 0.19 and 0.36 cm/day. The required
+loss is therefore 4.63 and 2.48 times the maximum modeled loss at the
+two sites. This is a net storage comparison, not a partitioned flux
+budget.</p>
+<p>The flux diagnostics identify the associated crop-state limitation.
+Mean dry-period evapotranspiration is 0.170 and 0.268 cm/day, but
+transpiration is only 0.0034 and 0.0008 cm/day—2.0% and 0.3% of
+evapotranspiration. Simulated LAI ranges from 0.030 to 0.072 m²/m². The
+current crop state therefore contributes almost no transpiration to the
+dry-down. A drainage-event implementation alone cannot establish a
+realistic experiment without first resolving crop establishment and
+canopy water use.</p>
+<p>On the June reflood date, minimum ratios return to 1.452 and 1.418;
+the July path returns to 1.458 and 1.446. The baseline restarts daily
+over June 19–28, the same segmentation as the two June treatments; the
+two July treatments restart daily over July 15–24 instead. All five runs
+retain 2,922 complete days and eight subdaily steps per day, and have
+identical 23,376-row time support. Each treatment matches its baseline
+before its first dry-down; for the July treatments that span includes
+the baseline's June 2016 restarts.</p>
+<p>Methane responds strongly without threshold crossing. In the
+field-reference path, dry-down-period methane ratios are 0.0480 at
+location 413887 and 0.0420 at location 535358, decreases of about 95%.
+May 15–September 10 ratios are 0.9082–0.9083 and 0.8966–0.8967 across
+the two preparation lengths, seasonal decreases of 9.2%–10.3%.
+Continuing to the June 0.25 threshold-stress endpoint changes the
+seasonal ratios only to 0.9057–0.9058 and 0.8935–0.8937. Moving the same
+severe schedule to July gives dry-down methane ratios of 0.0475–0.0476
+and 0.0336–0.0337, decreases of 95.2% and 96.6%, and seasonal ratios of
+0.9057–0.9058 and 0.8945–0.8946. These are deterministic responses to
+prescribed state paths and the archived parameter files, not estimated
+field effects.</p>
+<p>The model-evolved one-time-drain path still produces a strong methane
+response without approaching <code>fAnoxia</code>. Dry-period methane
+ratios are 0.0555 at location 413887 and 0.0368 at location 535358,
+decreases of 94.4% and 96.3%. Seasonal ratios are 0.9161 and 0.9068
+across preparation lengths, decreases of 8.4% and 9.3%. With the
+source-run transition exponent near 100, crossing <code>fAnoxia</code>
+is not required for near-complete dry-period suppression.</p>
+<p>Parameter provenance materially qualifies those methane magnitudes.
+The archived PFT bundle and statewide experiment configuration
+explicitly fix <code>anaerobicTransExp = 99.98298</code> as a common
+soil value. The configuration writes that value into
+<code>sipnet.default.param</code>; the runner removes
+<code>anaerobic_trans_exp</code> from the PFT samples so PEcAN cannot
+overwrite it. This is a documented modeling decision, not a fitted value
+or an accidental <code>woodCN</code> substitution. The exact package
+build used on September 17 was later replaced, but the archived default,
+generated parameter files, configuration, and runner agree on the
+fixed-parameter contract.</p>
+<p>The same archived <code>soil_rice</code> posterior retains a
+lognormal <code>anaerobic_trans_exp</code> distribution with a median of
+9.97418. An exact sensitivity rerun used that posterior median on the
+threshold-stress path while changing no other input. The realized water
+trajectory was unchanged. Dry-down methane ratios increased to
+0.111–0.116, an 88.4%–88.9% decrease rather than the 95.2%–95.8%
+decrease under the source-run value. Seasonal methane ratios became
+0.900–0.912, an 8.8%–10.0% decrease. The source-run exponent therefore
+sharpens the diagnosed methane response, but resolving it does not close
+the field comparison gap. The posterior-median value is a comparator,
+not an accepted correction or calibrated replacement. The remaining
+provenance question is the unrecorded exact PEcAn package build, not the
+source experiment's intent; the remaining scientific question is whether
+the fixed exponent is defensible.</p>
+<p>The field-reference seasonal response is substantially smaller than
+the closest California field comparison. Perry et al. (2022) tested
+single drains lasting about 5, 8, or 12 days and starting 34–49 or 45–59
+days after seeding; seasonal methane fell 38%–66% relative to continuous
+flooding. Those plots and soils are an external comparator, not
+validation data for these two model locations. Within the same
+field-supported 34–49 day start range, only 4.4%–11.4% of baseline
+SIPNET seasonal methane occurs in the best 5–12 day window. Even forcing
+methane to zero only within the best window therefore cannot reproduce
+the field seasonal response. The current methane calculation depends on
+the current soil water ratio, temperature, and carbon pools, with no
+explicit redox or microbial state that preserves suppression after
+reflooding. Changing the drain date alone cannot resolve this
+discrepancy. See the <a
+href="https://doi.org/10.1016/j.fcr.2021.108312">field study</a> and the
+<a href="results/methane_window_upper_bounds.csv">window upper
+bounds</a>.</p>
+<p>The intervention is intentionally explicit about its hydrologic
+limitation. Across eight years the field-reference path externally
+removes 125–136 cm of water and adds 85–87 cm at reflooding; the June
+threshold-stress path removes 153–166 cm and adds 113 cm. The
+reproductive-stage path removes 159–177 cm and adds about 113 cm. The
+one-time-drain path removes 101–113 cm and adds 54–61 cm across eight
+years. The largest single removal is 14.4 cm because the archived state
+begins the interruption far above holding capacity. Those adjustments
+are not SIPNET fluxes or a validated water budget. The one-time drain
+isolates the remaining model-evolved loss, while the prescribed paths
+show the methane response to field-supported endpoints.</p>
+<p>The archived source run uses <code>soilWHC = 12 cm</code> and does
+not identify a depth-resolved soil-physics file. SIPNET v2.2.0 documents
+<code>soilWater</code> as plant-available soil water and
+<code>soilWHC</code> as its cap, so a ratio of zero should be
+interpreted as the wilting-point end of the available-water range rather
+than zero absolute VWC. Even so, the integrated
+<code>soilWater / soilWHC</code> ratio is not a direct measurement of
+0–15 cm VWC because the configured storage depth and site hydraulic
+profile are absent. The survey-based conversions below are therefore
+physical plausibility checks, not site calibrations.</p>
+<p>Current PEcAn interfaces do not resolve that missing contract
+consistently. The generic water-balance code defines holding capacity as
+field capacity minus wilting point, but the SIPNET configuration writer
+integrates saturation VWC when a soil profile is supplied, and the
+output adapter labels SIPNET's available-water fraction as
+<code>SoilMoistFrac</code>. The archived runs supplied no soil profile
+and retained the fixed 12 cm value, so the adapter behavior does not
+change their interpretation. It is an integration issue to resolve
+before a production hydrology experiment.</p>
+<p>A bounded conversion check makes that mismatch explicit. Carrijo et
+al. (2018) reported 47%–50% VWC under continuous flooding and minimum
+0–15 cm VWC ranges of 41%–44%, 30%–33%, and 24%–28% for increasingly
+severe dry-downs lasting about 3, 7, and 11 days. Dividing dry by
+flooded VWC without a residual-water correction gives ratios of
+0.82–0.94, 0.60–0.70, and 0.48–0.60. Those are useful zero-residual
+sensitivity bounds, not the documented SIPNET available-water
+mapping.</p>
+<p>A point query to USDA SSURGO adds site-specific survey bounds, not
+field validation. The dominant surface component at location 413887 is
+mapped as Rindge muck, with available water of 0.270 and 15-bar VWC of
+0.222. Location 535358 is mapped as Tehama silt loam, with available
+water of 0.210 and 15-bar VWC of 0.133. Using the documented
+available-water interpretation,
+<code>theta = theta_15bar + ratio * AWC</code>, maps
+<code>fAnoxia</code> to VWC of 0.299 and 0.193. The 0.25 target maps to
+0.290 and 0.186. The realized June stress minima map to 0.286 and 0.182,
+and the reproductive-stage minima map to 0.287 and 0.181. All are above
+the mapped 15-bar values.</p>
+<p>The published Carrijo field coordinate maps to an Esquon surface
+horizon with 47% clay, close to the paper's reported 45%, 15-bar VWC of
+0.165, and available water of 0.160. The observed 24%–28% VWC therefore
+maps to available-water ratios of 0.469–0.719. Both field-reference
+minima fall within that interval; the threshold-stress minima fall below
+it. At this field site, <code>fAnoxia</code> maps to VWC 0.211 and the
+0.25 target maps to 0.205, 3–8 percentage points below the observed
+minima. The observed AWD25 treatment reached approximately −69 to −73
+kPa and did not reduce yield, but it does not support the drier modeled
+endpoint. The old zero-based saturation calculation is retained in the
+evidence table as an alternative interpretation, but it maps
+<code>fAnoxia</code> below wilting and conflicts with the fixed-WHC
+run's documented plant-available-water semantics. SSURGO describes
+mapped components rather than sampled field soil, and the source run did
+not use these values, so the result establishes physical plausibility
+rather than validating hydrology. See the <a
+href="https://doi.org/10.1016/j.fcr.2018.02.026">field study</a> and <a
+href="results/field_moisture_mapping.csv">conversion bounds</a>, plus
+the <a href="results/site_soil_hydraulic_mapping.csv">site soil
+mapping</a> and <a
+href="results/field_site_soil_hydraulic_mapping.csv">field-site soil
+mapping</a>.</p>
+<p>A second field comparison establishes a more severe bound. USDA
+experiments at the Dale Bumpers National Rice Research Center identify
+the soil as Dewitt silt loam. The mapped surface horizon has 15-bar VWC
+of 0.129 and available water of 0.180. One four-cycle AWD30 experiment
+reached minimum 5-cm VWC of 0.23, an available-water ratio of 0.561,
+still above <code>fAnoxia</code>. A separate two-year severity
+experiment reached approximately 0.30, 0.21, and 0.15 VWC under low,
+medium, and high reproductive-stage AWD stress. Using a facility-point
+SSURGO mapping that returns the same Dewitt series, these map to
+available-water ratios of 0.95, 0.45, and 0.117. The high field
+treatment therefore crossed the equivalent SIPNET threshold; the current
+0.25 target is bracketed by the medium and high field severities. The
+precise experimental plot coordinate is not reported, so this is
+evidence that the endpoint is field attainable as severe stress, not a
+site calibration or evidence that it is safe AWD: high stress reduced
+rice and red-rice yields by as much as 50% and 60%. The separate July
+model path starts 61 days after planting and lasts 10 days, within the
+observed first-cycle ranges of 57–66 days after sowing and 7–13 days
+from drain to reflood. Exact emergence and plot-coordinate information
+remain unavailable. See the <a
+href="https://www.ars.usda.gov/research/publications/publication/?seqNo115=370626">timing
+record</a>, <a
+href="https://www.ars.usda.gov/research/publications/publication/?seqNo115=378751">severity
+record</a>, <a href="https://doi.org/10.3389/fpls.2020.612054">AWD30
+study</a>, and <a
+href="results/field_severity_comparators.csv">field-severity
+mapping</a>.</p>
+<p>SIPNET reports one nitrogen-balance warning per harvest year in the
+baseline and all four treatment runs. The counts and maximum absolute
+deltas match within each task (maximum 0.004162), with no carbon-balance
+warnings or error lines. This makes the warnings pre-existing rather
+than specific to the forced dry-down, but it does not resolve them.</p>
+<p>The <a href="results/rice_drydown_followup.csv">candidate
+results</a>, <a
+href="results/methane_moisture_response.csv">one-timestep response</a>,
+and <a href="results/rice_drydown_provenance.json">original provenance
+record</a> retain the earlier bounds. The <a
+href="results/forced_drydown_summary.csv">forced-run summary</a>, <a
+href="results/forced_drydown_daily.csv">daily output</a>, <a
+href="results/forced_drydown_trajectory.csv">realized trajectory</a>, <a
+href="results/forced_water_adjustments.csv">external water ledger</a>,
+<a href="results/forced_drydown_log_audit.csv">log audit</a>, <a
+href="results/methane_window_upper_bounds.csv">methane-window
+bounds</a>, <a href="results/natural_drydown_gap.csv">model-evolved
+storage-loss gap</a>, <a
+href="results/forced_drydown_provenance.json">forced-run provenance</a>,
+<a href="results/anaerobic_exponent_audit.csv">parameter
+sensitivity</a>, and <a
+href="results/anaerobic_exponent_audit_provenance.json">parameter-audit
+provenance</a>, <a
+href="results/field_moisture_mapping.csv">field-moisture bounds</a>, and
+<a href="results/field_moisture_mapping_provenance.json">field-moisture
+provenance</a>, <a href="results/site_soil_hydraulic_mapping.csv">site
+soil mapping</a>, and <a
+href="results/field_site_soil_hydraulic_mapping.csv">field-site soil
+mapping</a>, and <a
+href="results/field_severity_comparators.csv">field-severity mapping</a>
+with its <a
+href="results/field_severity_comparators_provenance.json">provenance</a>,
+and <a href="results/site_soil_hydraulic_mapping_provenance.json">site
+soil provenance</a> retain the new support checks, inputs, revisions,
+comparators, and diagnostic status. These local runs did not submit
+cluster jobs and do not replace the archived controlled-benchmark
+results.</p>
+<p>Of the follow-up files listed above, only the forced-run files have a
+committed generator. <code>run_forced_rice_drydown.py</code> writes the
+forced-run summary, daily output, trajectory, water ledger, log audit,
+methane-window bounds, storage-loss gap and provenance, and its SHA-256
+matches the <code>script_sha256</code> recorded in that provenance. No
+script in this repository writes the candidate results, the one-timestep
+response, the original provenance record, the parameter sensitivity and
+its provenance, the field-moisture bounds and provenance, the site and
+field-site soil mappings and the site soil provenance, or the
+field-severity mapping and provenance, so these files cannot be
+regenerated from the repository. The <code>script_sha256</code> recorded
+in the parameter-audit provenance (<code>f74a960d…</code>) matches no
+script in the repository or its history.
+<code>rice_drydown_diagnostics.py</code> checks these frozen files for
+internal consistency; it does not recreate them.</p>
+<h2 id="field-interpretation-and-revised-acceptance-criteria">Field
+interpretation and revised acceptance criteria</h2>
+<p>UC ANR guidance for California rice recommends one mid-season drain,
+beginning about 35–40 days after planting and reflooding around 45–50
+days after planting. The field should remain dry for about 7–10 days
+after it is no longer flooded; reported total drain periods are commonly
+8–12 days. Multiple dry-downs are not the preferred California
+comparison. See <a
+href="https://ucanr.edu/sites/default/files/2026-04/February%202025%231.pdf">Agronomy
+Fact Sheet 23</a> and the <a
+href="https://rice.ucanr.edu/files/288574.pdf">California Rice
+Production Workshop manual</a>.</p>
+<p>The next rice experiment should therefore require all of the
+following before methane magnitude is interpreted:</p>
+<ol type="1">
+<li>one mid-season drain in the California timing window;</li>
+<li>explicit removal of ponded excess rather than only omission of
+future inputs;</li>
+<li>7–10 realized days below saturation before reflooding, with the
+endpoint checked against a field-supported dry/flood moisture
+ratio;</li>
+<li>prompt return to the flooded state after the dry period;</li>
+<li>matched initial state, weather, crop operations, and methane
+parameters;</li>
+<li>daily and subdaily water-ratio, anaerobic-index, and methane
+diagnostics.</li>
+</ol>
+<p>Crossing <code>fAnoxia</code> should remain a reported severe-stress
+test, not the field-practice acceptance threshold. The corrected
+available-water mapping shows that both threshold-stress paths are above
+permanent wilting, and the Arkansas high-stress experiment demonstrates
+that a rice field can pass the equivalent threshold. That treatment
+imposed reproductive-stage stress and a large yield penalty. The July
+path matches the first-cycle field timing range, but only the prescribed
+path reaches the observed severity. The one-time drain does not, so
+timing agreement does not validate SIPNET hydrology or the
+California-timed modeled path. With the deliberately fixed source-run
+transition exponent near 100, SIPNET methane is already strongly
+suppressed just below saturation. The state-forced run crosses the
+threshold within the field timing window only because the water path is
+prescribed. The one-time-drain comparator confirms that the current
+water balance does not produce that normalized value.</p>
+<h2 id="next-check">Next check</h2>
+<p>Do not encode drainage as negative irrigation. SIPNET v2.2.0 accepts
+a negative soil-method irrigation amount and records negative
+<code>eventSoilWater</code>, but the documented interface defines
+irrigation as water added, and the PEcAN adapter does not define this as
+a drain. Using that behavior would exploit missing input validation
+rather than establish a supported management contract.</p>
+<p>A defensible next experiment needs four ordered prerequisites:
+credible rice establishment, canopy growth, and evapotranspiration under
+the flooded baseline; a site- and depth-specific mapping between SIPNET
+storage, residual water, and measured volumetric water content; a
+model-supported event that removes ponded water and reports its
+destination; and an explicit decision about whether post-drain methane
+suppression requires a redox or microbial state. The first check should
+trace why a 1 g C/m² leaf planting event produces July LAI below 0.08
+rather than tuning water parameters to compensate for the sparse canopy.
+Only after those gates should the two-location pilot be repeated and
+compared with the state-forced diagnostic. A parameter ensemble or
+statewide experiment would otherwise propagate known structural and
+parameter-justification gaps. Before that repeat, decide whether the
+common fixed <code>anaerobicTransExp</code> is scientifically justified
+or whether the rice-soil posterior should govern the experiment, and
+record the exact installed package revision with the regenerated
+configurations.</p>
+</body>
+</html>

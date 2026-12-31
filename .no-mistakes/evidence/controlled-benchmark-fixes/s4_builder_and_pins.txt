@@ -1,0 +1,42 @@
+$ git archive HEAD (6b7e624) | tar -x -C $TMP && cd $TMP && Rscript reports/R/build_controlled_benchmark.R
+
+real	0m2.060s
+user	0m1.860s
+sys	0m0.201s
+exit=0
+
+Regenerated vs committed reports/generated/controlled:
+  IDENTICAL reports/generated/controlled/annual_growth.png
+  IDENTICAL reports/generated/controlled/baseline.md
+  IDENTICAL reports/generated/controlled/effects.md
+  DIFFERS   reports/generated/controlled/rice_water.png
+  IDENTICAL reports/generated/controlled/water.md
+
+rice_water.png changed on branch 86ddeec..HEAD? no
+
+manifest pins: 23
+  OK  audit_logs.py  sha-match=True changed-on-branch=False
+  OK  calibrated_process_ensemble.csv  sha-match=True changed-on-branch=False
+  OK  calibrated_process_ensemble.csv.provenance.txt  sha-match=True changed-on-branch=False
+  OK  candidate_comparisons.csv  sha-match=True changed-on-branch=False
+  OK  convert.sge  sha-match=True changed-on-branch=False
+  OK  convert_pilot.R  sha-match=True changed-on-branch=False
+  OK  converter_provenance.txt  sha-match=True changed-on-branch=False
+  OK  ensemble_summary.R  sha-match=True changed-on-branch=False
+  OK  export_ensemble.R  sha-match=True changed-on-branch=False
+  OK  input_manifest.json  sha-match=True changed-on-branch=False
+  OK  pilot.sge  sha-match=True changed-on-branch=False
+  OK  pilot_spec.json  sha-match=True changed-on-branch=False
+  OK  prepare_pilot.py  sha-match=True changed-on-branch=False
+  OK  results/conversion_checks.csv  sha-match=True changed-on-branch=False
+  OK  results/daily_diagnostics.csv  sha-match=True changed-on-branch=False
+  OK  results/log_audit.csv  sha-match=True changed-on-branch=False
+  OK  results/paired_effects.csv  sha-match=True changed-on-branch=False
+  OK  results/run_diagnostics.csv  sha-match=True changed-on-branch=False
+  OK  run_pilot.py  sha-match=True changed-on-branch=False
+  OK  submission.txt  sha-match=True changed-on-branch=False
+  OK  summarize_pilot.py  sha-match=True changed-on-branch=False
+  OK  test_ensemble.R  sha-match=True changed-on-branch=False
+  OK  test_pilot.py  sha-match=True changed-on-branch=False
+files changed on branch: ['examples/4_controlled_benchmark/README.md', 'examples/4_controlled_benchmark/RICE_DRYDOWN_FOLLOWUP.md', 'examples/4_controlled_benchmark/test_pilot_checks.py', 'reports/R/build_controlled_benchmark.R', 'reports/controlled_benchmark.qmd', 'reports/generated/controlled/annual_growth.png']
+RESULT: ALL PINS MATCH, NONE TOUCHED

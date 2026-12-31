@@ -1,0 +1,63 @@
+rendered 34 links, 27 relative
+  PASS [run diagnostics] -> results/run_diagnostics.csv (6850 bytes)
+  PASS [candidate results] -> results/rice_drydown_followup.csv (2772 bytes)
+  PASS [window upper
+bounds] -> results/methane_window_upper_bounds.csv (2134 bytes)
+  PASS [conversion bounds] -> results/field_moisture_mapping.csv (497 bytes)
+  PASS [site soil
+mapping] -> results/site_soil_hydraulic_mapping.csv (1561 bytes)
+  PASS [field-site soil
+mapping] -> results/field_site_soil_hydraulic_mapping.csv (755 bytes)
+  PASS [field-severity
+mapping] -> results/field_severity_comparators.csv (1664 bytes)
+  PASS [candidate
+results] -> results/rice_drydown_followup.csv (2772 bytes)
+  PASS [one-timestep response] -> results/methane_moisture_response.csv (667 bytes)
+  PASS [original provenance
+record] -> results/rice_drydown_provenance.json (1970 bytes)
+  PASS [forced-run summary] -> results/forced_drydown_summary.csv (5699 bytes)
+  PASS [daily output] -> results/forced_drydown_daily.csv (2930850 bytes)
+  PASS [realized trajectory] -> results/forced_drydown_trajectory.csv (18844 bytes)
+  PASS [external water ledger] -> results/forced_water_adjustments.csv (138354 bytes)
+  PASS [log audit] -> results/forced_drydown_log_audit.csv (1402 bytes)
+  PASS [methane-window
+bounds] -> results/methane_window_upper_bounds.csv (2134 bytes)
+  PASS [model-evolved
+storage-loss gap] -> results/natural_drydown_gap.csv (1193 bytes)
+  PASS [forced-run provenance] -> results/forced_drydown_provenance.json (6794 bytes)
+  PASS [parameter
+sensitivity] -> results/anaerobic_exponent_audit.csv (1645 bytes)
+  PASS [parameter-audit
+provenance] -> results/anaerobic_exponent_audit_provenance.json (4520 bytes)
+  PASS [field-moisture bounds] -> results/field_moisture_mapping.csv (497 bytes)
+  PASS [field-moisture
+provenance] -> results/field_moisture_mapping_provenance.json (2749 bytes)
+  PASS [site
+soil mapping] -> results/site_soil_hydraulic_mapping.csv (1561 bytes)
+  PASS [field-site soil
+mapping] -> results/field_site_soil_hydraulic_mapping.csv (755 bytes)
+  PASS [field-severity mapping] -> results/field_severity_comparators.csv (1664 bytes)
+  PASS [provenance] -> results/field_severity_comparators_provenance.json (4368 bytes)
+  PASS [site
+soil provenance] -> results/site_soil_hydraulic_mapping_provenance.json (7468 bytes)
+
+'daily output' link target:
+  hrefs: ['results/forced_drydown_daily.csv']
+  19040 rows; columns: ['task', 'scenario', 'year', 'date', 'minimum_water_ratio', 'mean_water_ratio', 'maximum_water_ratio', 'ch4_kg_C_ha', 'evapotranspiration_cm', 'transpiration_cm', 'minimum_lai', 'maximum_lai', 'reaches_f_anoxia']
+  160 task/scenario/year series; distinct dates per series: [119]
+  scenarios: ['baseline', 'field_reference_drydown', 'reproductive_one_time_drain', 'reproductive_severe_field_drydown', 'threshold_stress_drydown']
+
+generator sentence vs listed files:
+  generator writes: ['forced-run summary', 'daily output', 'trajectory', 'water ledger', 'log audit', 'methane-window bounds', 'storage-loss gap', 'provenance']
+  PASS 'forced-run summary' listed above as [forced-run summary] -> results/forced_drydown_summary.csv
+  PASS 'daily output' listed above as [daily output] -> results/forced_drydown_daily.csv
+  PASS 'trajectory' listed above as [realized trajectory] -> results/forced_drydown_trajectory.csv
+  PASS 'water ledger' listed above as [external water ledger] -> results/forced_water_adjustments.csv
+  PASS 'log audit' listed above as [log audit] -> results/forced_drydown_log_audit.csv
+  PASS 'methane-window bounds' listed above as [methane-window bounds] -> results/methane_window_upper_bounds.csv
+  PASS 'storage-loss gap' listed above as [model-evolved storage-loss gap] -> results/natural_drydown_gap.csv
+  PASS 'provenance' listed above as [forced-run provenance] -> results/forced_drydown_provenance.json
+  PASS run_forced_rice_drydown.py sha256 f5912bb8bf27c16b... == provenance script_sha256 f5912bb8bf27c16b...
+
+RESULT: ALL CHECKS PASS
+exit=0

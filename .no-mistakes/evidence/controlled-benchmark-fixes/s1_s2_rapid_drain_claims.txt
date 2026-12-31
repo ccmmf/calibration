@@ -1,0 +1,52 @@
+PARAGRAPH UNDER TEST:
+A local sensitivity run set `waterDrainFrac` to 1, so all water above holding
+capacity could drain each day. This is a diagnostic proxy, not an event-specific
+management representation. With the same 14-day omission, the season minimum
+water ratios are 0.756 and 0.610, still above `fAnoxia`. Unlike the source-run
+minima above, these sit below the season minima of the matching rapid-drain
+continuous-irrigation baselines, 0.939 and 0.768. Each pair shares restart,
+configuration, climate, crop operations, and parameters and differs only in the
+omitted irrigation, so the lower minima can be attributed to the omission.
+Seasonal methane ratios fall to 0.865 and 0.833 relative to those baselines.
+The methane formulation responds before the water state reaches `fAnoxia`.
+
+numbers quoted in paragraph: [0.756, 0.61, 0.939, 0.768, 0.865, 0.833]
+
+[1] quoted numbers vs results/rice_drydown_followup.csv
+  PASS 413887 rapid_drain_14_day season minimum: doc 0.756 vs csv 0.7564166666666666 (rounded 0.756)
+  PASS 413887 rapid_drain_baseline season minimum: doc 0.939 vs csv 0.93925 (rounded 0.939)
+  PASS 413887 rapid_drain_14_day seasonal CH4 ratio: doc 0.865 vs csv 0.86511587 (rounded 0.865)
+  PASS 413887 CH4 ratio recomputed from kg C/ha totals: doc 0.865 vs csv 0.8651158714197018 (rounded 0.865)
+  PASS 535358 rapid_drain_14_day season minimum: doc 0.61 vs csv 0.6104166666666667 (rounded 0.61)
+  PASS 535358 rapid_drain_baseline season minimum: doc 0.768 vs csv 0.7678333333333334 (rounded 0.768)
+  PASS 535358 rapid_drain_14_day seasonal CH4 ratio: doc 0.833 vs csv 0.83299712 (rounded 0.833)
+  PASS 535358 CH4 ratio recomputed from kg C/ha totals: doc 0.833 vs csv 0.8329971214422897 (rounded 0.833)
+
+[2] structural claims
+  PASS 413887: omission minimum still above fAnoxia
+  PASS 413887: omission minimum sits below rapid-drain baseline minimum
+  PASS 413887: 'Unlike the source-run minima': source omission minimum == source baseline minimum
+  PASS 413887: pair shares waterDrainFrac=1
+  PASS 413887: pair differs only in omission window (baseline has none, omission 06-15..06-28)
+  PASS 413887: pair shares prep_years and fAnoxia
+  PASS 535358: omission minimum still above fAnoxia
+  PASS 535358: omission minimum sits below rapid-drain baseline minimum
+  PASS 535358: 'Unlike the source-run minima': source omission minimum == source baseline minimum
+  PASS 535358: pair shares waterDrainFrac=1
+  PASS 535358: pair differs only in omission window (baseline has none, omission 06-15..06-28)
+  PASS 535358: pair shares prep_years and fAnoxia
+
+[3] candidate_contract: All candidates use the same source restart, configuration, climate, crop operations, and methane parameters within a site. Source candidates retain waterDrainFrac=0.0535520521170028. Rapid-drain sensitivity candidates set waterDrainFrac=1 for the entire evaluation and are hydrologic diagnostics, not event-specific field representations.
+  PASS contract covers shared 'restart' named in doc
+  PASS doc names shared 'restart'
+  PASS contract covers shared 'configuration' named in doc
+  PASS doc names shared 'configuration'
+  PASS contract covers shared 'climate' named in doc
+  PASS doc names shared 'climate'
+  PASS contract covers shared 'crop operations' named in doc
+  PASS doc names shared 'crop operations'
+  PASS contract covers shared 'parameters' named in doc
+  PASS doc names shared 'parameters'
+
+RESULT: ALL CHECKS PASS
+exit=0
