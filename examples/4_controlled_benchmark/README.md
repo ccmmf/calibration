@@ -123,7 +123,7 @@ in sign or magnitude with the literature is not an expansion condition.
 From the repository root:
 
 ```sh
-python3 -m unittest discover -s examples/4_controlled_benchmark -p test_pilot.py
+python3 -m unittest discover -s examples/4_controlled_benchmark -p 'test_pilot*.py'
 Rscript examples/4_controlled_benchmark/test_ensemble.R
 Rscript reports/R/build_controlled_benchmark.R
 quarto render reports/controlled_benchmark.qmd
