@@ -2,7 +2,7 @@
 title: "Benchmarking management responses across California growing conditions"
 subtitle: "Paired simulations at the statewide design points"
 date: 2026-09-22
-date-modified: 2026-12-29
+date-modified: 2026-12-31
 format:
   html:
     toc: true
@@ -37,25 +37,31 @@ infrastructure. It identifies crop-growth and rice-drying requirements to resolv
 before propagating the calibrated parameter ensemble. Agreement with the
 literature is an outcome of that test, not a condition for retaining a result.
 
-## Paired V5.5 ensemble, December 2026 {#v55}
+## Paired V5.5 ensemble, December 2026 (preliminary) {#v55}
 
 This section compares the December 2026 paired runs with the same synthesis
-targets (organization#288). Fifteen management arms were run at the 100 design
-points, or the 8 rice points for the rice arms, with 20 members each over
-2016–2023. Management comes from V5.5, the changed crop PFTs use the v1.6 priors,
-and no parameter is calibrated. The runs use SIPNET main (41b008e1, after v2.2.0)
-with the PEcAn develop SIPNET writer. Against the earlier December pass on v2.2.0
-this changes three things at once: harvested perennials such as alfalfa regrow
-after each harvest; a run stops when a stock goes negative (v2.2.0 reset it to
-zero) or when one day's harvests remove more than the whole pool; and
-soil organic N starts from the initial-condition files (median 660 g N/m², soil
-C:N about 10) instead of 135 g N/m² in every run (soil C:N about 48). Each treatment shares weather, initial conditions
-and parameter draws with its control and differs only in its events. Values are
-first averaged over the design points within each member, unweighted and with no
-area weights, and then summarized as the mean and the 5th to 95th percentile of
-the 20 member values. That interval spans parameter, weather and
-initial-condition draws together; it is not a calibrated posterior. The September
-archive in the sections after this one is unchanged and is kept for reference.
+targets (organization#288). The results are preliminary: the soil N start and
+the soil carbon loss of the control arms described below are not checked yet.
+Fifteen management arms were run at the 100 design points, or the 8 rice points
+for the rice arms, with 20 members each over 2016–2023. Management comes from
+V5.5, the changed crop PFTs use the v1.6 priors, and no parameter is calibrated.
+The runs use SIPNET main (41b008e1, after v2.2.0) with the SIPNET writer from
+PEcAn develop (6dcf0f47). Against the earlier December pass on v2.2.0 this
+changes three things at once: harvested perennials such as alfalfa regrow after
+each harvest; a run stops when a stock goes negative (v2.2.0 reset it to zero)
+or when one day's harvests remove more than the whole pool; and soil organic N
+starts from the initial-condition files instead of one fixed value in every run.
+The develop writer also starts grass with more leaf area and merges consecutive
+segments of the same PFT; a restart test found merged and split runs identical.
+Each treatment shares weather, initial conditions and parameter draws with its
+control and differs only in its events. Values are first averaged over the
+design points within each member, with no area weights, and then summarized as
+the mean and the 5th to 95th percentile of the 20 member values. That interval
+spans parameter, weather and initial-condition draws together; it is not a
+calibrated posterior. Each point counts equally, except that cover pools each
+member's site-members per cover year and the emission factor level weights them
+by applied N. The September archive in the sections after this one is
+unchanged and is kept for reference.
 
 Each comparison uses the design points that the V5.5 recount makes eligible:
 cover and tillage where a crop year is annual or rice (59 points), organic
@@ -72,12 +78,14 @@ control's, and used in the estimate.
 {{< include generated/v55/comparison_table.md >}}
 
 The model column gives the mean of the 20 member values and their 5th to 95th
-percentile; the site median is the median over all site-members used. Ratios
+percentile; the site-member median is the median over all site-members used. Ratios
 are treatment over control, averaged on the log scale. The synthesis spread
 keeps the curated label: an SD describes variation among plots or sites, an SE
 the precision of a synthesis mean, and an assumed spread is a sensitivity scale
 for a sign check. The archive column is the September value at one member, with
 the number of locations it used.
+
+{{< include generated/v55/site_sets.md >}}
 
 ![Paired V5.5 practice effects (blue) against the synthesis targets (orange), with the archived September values (grey circles). Blue bars span the 5th to 95th percentile of the 20 member means and triangles mark the site-member median. Orange bars are one SD for the carbon rates and mean ± 1.96 SE elsewhere; there is no bar where the spread is assumed. Each panel has its own quantity and units.](generated/v55/effects.png){#fig-v55 width=100% fig-alt="Six panels. Carbon: the cover model mean is above the synthesis centre and the tillage means are below it. Organic amendments: the model soil carbon ratio is slightly above the synthesis ratio. Methane: no model ratio because the flooded reference makes almost no methane. N2O-N ratios sit near one while the synthesis ratios are above one. The emission factor level is far above the synthesis, and the dEF/dN medians are far below it."}
 
@@ -139,34 +147,13 @@ quantity, not the change in emission factor with N rate that Shcherbak et al.
   recorded harvest.
 - **Uncertainty.** The model interval covers 20 prior draws at fixed points, and
   the nitrogen parameters are not calibrated.
+- **Weights.** The curated targets do not record the study weights for Bai et
+  al. (2023), Jiang et al. (2019) or van Kessel et al. (2013).
 - **Start of the run.** Each point starts on the PFT of its first V5.5 crop, with
   standing vegetation only where that PFT is woody or grass, in every arm. An
   established alfalfa stand therefore starts bare until its first recorded
   planting.
-- **Crop growth.** Alfalfa now regrows after each harvest: at the alfalfa points
-  its 2016–2023 GPP is 2.4 times that of the earlier December pass, and its
-  maximum LAI is above 15 in 21 of 136 site-members (up to 35), well above field
-  values, which points at the alfalfa parameters. Grass starts with 2.08 times
-  the earlier leaf area (the develop writer computes it per kg C) and its GPP is
-  2.6 times higher.
-- **Soil N and N₂O.** Soil organic N from the initial-condition files is about
-  five times the earlier fixed value. Fertilizer reference N₂O-N over 2016–2023
-  rises from a site-member median of 78 to 154 kg N/ha (mean 280 to 698), and
-  every N₂O-N row carries that rise: the emission factor level moves from 12.8%
-  to 13.3% and both dEF/dN medians fall further below their targets. The soil N
-  initialization has not been checked against measured soil N, and no N₂O-N row
-  should be relied on until it is.
-- **Excluded runs.** 1,837 of the 24,480 runs (7.5%) have no output and drop
-  their pairs from every number: 808 stop on a stock below zero by less than
-  1e-4, 119 on a negative stock where a plant dies, 690 at three points whose
-  events remove more than the whole pool on one day (107465, 15499, 237955), and
-  220 were never set up because the develop writer fails on a zero-length crop
-  segment at point 299613 (every arm but the baseline). Points 107465, 15499 and
-  237955 have no complete run in any arm; 237955 is the only eligible point
-  lost. No run ends with NaN soil C. Each run's cause, stock, value and date are
-  in `generated/v55/excluded_runs.csv`.
-- **Weights.** The curated targets do not record the study weights for Bai et
-  al. (2023), Jiang et al. (2019) or van Kessel et al. (2013).
+{{< include generated/v55/run_notes.md >}}
 
 ## Comparisons and coverage
 
@@ -366,10 +353,13 @@ The [December comparison](#v55) has its own
 repository; the manifest records their source on SCC and their checksums, and
 the generator takes their folder as an argument:
 `Rscript reports/R/build_practice_v55.R <analysis_dir>`. It stops if any file
-differs from the manifest. To use a new run, first update the excluded-run
-counts that the generator checks, and the excluded-runs bullet above, to that
-run; then add `--freeze=<source_dir>`, which records the run's checksums and
-rebuilds the tables, figure and headline.
+differs from the manifest. Every number the section quotes from the run is
+generated, so a new run needs only `--freeze=<source_dir>`: the generator runs
+every check on that run, rebuilds the tables, figure and text, and writes the
+new checksums to the manifest last, once the whole build has passed.
+[`R/v55/`](R/v55/README.md) holds copies of the scripts that wrote the run's
+analysis folder, the run record with their checksums, and the V5.5 recount that
+wrote the eligibility tables.
 
 Raw model outputs remain on Geo. The staging manifest describes `setup_v1`,
 whereas the reported numerical outputs come from `pecan_v1`; those identities

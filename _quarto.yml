@@ -14,6 +14,8 @@ project:
     - reports/data/statewide/**
     - reports/data/statewide_v55/**
     - reports/R/*.R
+    - reports/R/v55/*
+    - reports/generated/v55/excluded_runs.csv
     - examples/4_controlled_benchmark/*.csv
     - examples/4_controlled_benchmark/*.json
     - examples/4_controlled_benchmark/*.txt
