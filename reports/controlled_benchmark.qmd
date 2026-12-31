@@ -367,7 +367,10 @@ does not expose a methane variable.
 
 The log audit records nitrogen-balance warnings, with maximum reported absolute
 residual 0.004162 g N/m² per affected step across preparation and evaluation.
-There are no reported carbon-balance warnings; displayed carbon clamps round to
-zero at the log's precision. These observations are not proof of exact mass
+There are no carbon-balance warnings and no logged non-negative stock clamps.
+In every log the `[WARNING]` count is exactly twice the nitrogen-balance count,
+matching the two lines SIPNET v2.2.0 writes per nitrogen-balance failure, so no
+other warning was written; SIPNET logs a clamp only when the clipped value
+exceeds 10⁻⁸ in magnitude. These observations are not proof of exact mass
 conservation. The warnings remain part of the numerical-quality assessment and
 are not hidden by successful execution or file conversion.
