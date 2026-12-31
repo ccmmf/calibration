@@ -42,16 +42,21 @@ write_table(data.frame(Location = water$site_id,
   check.names = FALSE), "water.md")
 
 # Plot calendar-aligned daily means and ranges across eight forcing years.
+# February 29 occurs in only two of them (2016, 2020), so a mean for that
+# calendar day would not be comparable with its neighbours; drop it.
 daily$date <- as.Date(sprintf("%d-01-01", daily$year)) + daily$day - 1
 daily$month_day <- format(daily$date, "%m-%d")
+daily <- daily[daily$month_day != "02-29", ]
 daily$plot_day <- as.numeric(as.Date(paste0("2000-", daily$month_day)))
+n_years <- length(unique(daily$year))
 rice <- daily[daily$system == "rice" & daily$prep_years == 8 &
                 daily$variant != "no_change" & daily$month_day >= "05-01" &
                 daily$month_day <= "08-31", ]
 rice_sum <- rice |>
   dplyr::group_by(site_id, variant, plot_day) |>
   dplyr::summarise(mean = mean(water_ratio), low = min(water_ratio),
-                   high = max(water_ratio), .groups = "drop")
+                   high = max(water_ratio), years = dplyr::n(), .groups = "drop")
+stopifnot(all(rice_sum$years == n_years))
 rice_sum$variant <- factor(rice_sum$variant,
   levels = c("baseline", "one_interruption", "two_interruptions"),
   labels = c("Baseline", "One interruption", "Two interruptions"))
@@ -75,7 +80,8 @@ ggplot2::ggsave(file.path(out, "rice_water.png"), p, width = 9, height = 6.5, dp
 annual <- daily[daily$system == "annual" & daily$prep_years == 8 & daily$variant != "no_change", ]
 a <- annual |>
   dplyr::group_by(site_id, variant, plot_day) |>
-  dplyr::summarise(leaf = mean(leaf_C_g_m2), .groups = "drop")
+  dplyr::summarise(leaf = mean(leaf_C_g_m2), years = dplyr::n(), .groups = "drop")
+stopifnot(all(a$years == n_years))
 p <- ggplot2::ggplot(a, ggplot2::aes(plot_day, leaf, colour = variant, linetype = variant)) +
   ggplot2::geom_line(linewidth = 0.8) + ggplot2::facet_wrap(~ site_id, ncol = 1, labeller = ggplot2::label_both) +
   ggplot2::scale_x_continuous(breaks = as.numeric(as.Date(paste0("2000-", c("01-01", "04-01", "07-01", "10-01")))),
