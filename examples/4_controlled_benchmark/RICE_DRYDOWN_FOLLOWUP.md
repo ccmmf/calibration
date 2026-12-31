@@ -53,9 +53,13 @@ insensitive to soil water.
 
 A local sensitivity run set `waterDrainFrac` to 1, so all water above holding
 capacity could drain each day. This is a diagnostic proxy, not an event-specific
-management representation. With the same 14-day omission, minimum water ratios
-fall to 0.756 and 0.610, still above `fAnoxia`, while seasonal methane ratios
-fall to 0.865 and 0.833 relative to matching continuous-irrigation baselines.
+management representation. With the same 14-day omission, the season minimum
+water ratios are 0.756 and 0.610, still above `fAnoxia`. Unlike the source-run
+minima above, these sit below the season minima of the matching rapid-drain
+continuous-irrigation baselines, 0.939 and 0.768. Each pair shares restart,
+configuration, climate, crop operations, and parameters and differs only in the
+omitted irrigation, so the lower minima can be attributed to the omission.
+Seasonal methane ratios fall to 0.865 and 0.833 relative to those baselines.
 The methane formulation responds before the water state reaches `fAnoxia`.
 
 Longer fixed omissions do not repair the experiment. A 42-day sensitivity
@@ -287,6 +291,7 @@ The [candidate results](results/rice_drydown_followup.csv),
 [one-timestep response](results/methane_moisture_response.csv), and
 [original provenance record](results/rice_drydown_provenance.json) retain the
 earlier bounds. The [forced-run summary](results/forced_drydown_summary.csv),
+[daily output](results/forced_drydown_daily.csv),
 [realized trajectory](results/forced_drydown_trajectory.csv),
 [external water ledger](results/forced_water_adjustments.csv),
 [log audit](results/forced_drydown_log_audit.csv),
