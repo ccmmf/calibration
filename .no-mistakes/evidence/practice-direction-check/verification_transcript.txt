@@ -1,0 +1,21 @@
+$ grep cover_annual reports/data/statewide/coverage.csv
+treatment,sites,files,prepared,not_yet_prepared,inapplicable,model_unsupported
+cover_annual,100,66,66,0,0,34
+
+$ distinct cover_annual sites and reasons in reports/data/statewide/remaining_combinations.csv
+distinct sites: 34
+('model_unsupported', 'Standing woody/perennial forage vegetation plus understory requires two vegetation populations')
+
+$ manifest entries (sha256 checked by build_statewide_report.R)
+['coverage.csv', 'remaining_combinations.csv']
+
+$ Rscript reports/R/build_statewide_report.R  (clean copy from git archive HEAD, reports/generated/* deleted first)
+exit 0
+$ diff -r <worktree>/reports/generated <rebuilt>/reports/generated
+no differences
+
+$ quarto render reports/statewide_effects.qmd -> exit 0; rendered cover paragraph:
+Cover crops are evaluated at 65 locations. Mixed perennial–understory systems are uncommon in CADWR land-use data and were not included in the CARB-provided scenarios. The model runs cannot represent them yet: cover under standing woody or perennial forage vegetation needs two concurrent vegetation populations, so the cover scenario is model unsupported at 34 locations (coverage). Unprepared scenarios are not treated as zero effects.
+
+old claim \"although the model can represent them\" in rendered HTML:
+0
