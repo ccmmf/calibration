@@ -53,7 +53,10 @@ these existing runs.
 
 Cover crops are evaluated at 65 locations. Mixed perennial–understory systems
 are uncommon in CADWR land-use data and were not included in the CARB-provided
-scenarios, although the model can represent them. Unprepared scenarios are not
+scenarios. The model runs cannot represent them yet: cover under standing woody
+or perennial forage vegetation needs two concurrent vegetation populations, so
+the cover scenario is model unsupported at 34 locations
+([coverage](data/statewide/coverage.csv)). Unprepared scenarios are not
 treated as zero effects.
 
 ## Estimated responses
