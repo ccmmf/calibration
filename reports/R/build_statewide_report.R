@@ -338,7 +338,7 @@ write_table(data.frame(Practice = unname(practice_names[evidence$practice]),
 judged <- directions$agreement %in% verdicts
 flip_text <- vapply(c(0.005, 0.02), function(b) {
   alt <- direction_rows(b)
-  hit <- alt$agreement != directions$agreement & (judged | alt$agreement %in% verdicts)
+  hit <- judged & alt$agreement != directions$agreement
   if (!any(hit)) {
     return(sprintf("With a %.1f%% band, none of the %d verdicts changes.", 100 * b, sum(judged)))
   }
