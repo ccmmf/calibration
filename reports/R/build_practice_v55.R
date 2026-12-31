@@ -62,13 +62,22 @@ for (f in c("summarized_targets.csv", "original_scorecard.csv")) {
   stopifnot(identical(sha(file.path(archive_dir, f)), archive$sha256[archive$file == f]))
 }
 
+# Numeric columns: R writes a missing value as NA, Python as nan or an empty field. Any other token that
+# is not a number stops the build instead of turning into NA.
+text_cols <- c("contrast", "subset", "variable", "group", "quantity", "arm", "member", "site_id", "treatment",
+               "control", "year", "start", "harvest", "label", "first_nonfinite_soc")
 read_run <- function(f) {
   x <- utils::read.csv(file.path(inputs, f), check.names = FALSE, stringsAsFactors = FALSE,
                        colClasses = "character")
-  num <- setdiff(names(x), c("contrast", "subset", "variable", "group", "quantity", "arm", "member",
-                             "site_id", "treatment", "control", "year", "start", "harvest",
-                             grep("_methods$", names(x), value = TRUE)))
-  x[num] <- lapply(x[num], function(v) suppressWarnings(as.numeric(v)))
+  num <- setdiff(names(x), c(text_cols, grep("_methods$", names(x), value = TRUE)))
+  x[num] <- lapply(num, function(n) {
+    v <- x[[n]]
+    y <- suppressWarnings(as.numeric(v))
+    y[v == "nan"] <- NaN
+    bad <- is.na(y) & !is.na(v) & !v %in% c("", "nan", "NaN")  # read.csv already reads NA as missing
+    if (any(bad)) stop(f, ", column ", n, ": not a number: ", v[bad][1])
+    y
+  })
   x
 }
 sm <- read_run("contrast_by_site_member_v2.csv")
